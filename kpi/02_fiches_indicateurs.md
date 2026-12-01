@@ -172,7 +172,7 @@ Indicateur : **nombre de feux partis les jours d'indice bas, pour la cause, la c
 | Paramètres | [N], le même seuil que G2 (`kpi/objectifs.md`), pas encore fixé. Testé ici à N = 2 (bas = niveau 1 seul) et comparé à N = 3 (niveau 1 et 2). Fenêtre de publication de la Météo des forêts (juin-septembre 2024 et 2025) |
 | Périmètre, période, granularité, fréquence | Seine-et-Marne (77), pas de secteur (décision 003). 2024 et 2025, seules années où la Météo des forêts et la BDIFF se croisent (décision 002) ; 2024 sans variation de niveau (niveau 1 toute l'année), donc en pratique 2025 seul exploitable. Granularité : un feu, c'est-à-dire une fiche BDIFF (décision 006). Recalcul à chaque campagne BDIFF publiée |
 | Source et champs | BDIFF, export CSV du portail, Département = 77, 2007-2025 (`docs/sources/fiche-bdiff.md`) : Date de première alerte, Code INSEE, Nom de la commune, Nature, Surface parcourue (m2). Météo des forêts, archives data.gouv.fr (`mdf_2024.csv`, `mdf_2025.csv`) : date, num_dep, niveau_j1 (`docs/sources/fiche-meteo-des-forets.md`). Jointure : département + jour, même convention que G2 (voir Proxy et biais) |
-| Lignes utilisables | 36 / 36 (100 %) fiches BDIFF du 77 tombant dans la fenêtre de l'indice (6 en 2024, 30 en 2025) : Code INSEE et Date de première alerte toujours remplis, aucune marquée « données partielles ou non valides ». Cause (Nature) vide pour 17 des 30 feux de 2025 (57 %), et pour 10 des 20 feux de niveau 1 (50 %) : le sous-groupe « cause connue » parmi les feux de jours bas est petit (10 feux sur 2025) |
+| Lignes utilisables | 36 / 36 (100 %) fiches BDIFF du 77 tombant dans la fenêtre de l'indice 2024-2025 (6 en 2024, 30 en 2025), confirmé par `data/gold/feux_de_foret.parquet` et recoupé avec `suivi_journalier_departement` : Code INSEE et Date de première alerte toujours remplis. Cause (Nature) vide pour 23 des 36 feux de niveau bas (64 %), et pour 16 des 26 feux de niveau 1 seul (62 %) : le sous-groupe « cause connue » parmi les feux de jours bas reste petit (13 feux sur 36) |
 | Proxy et biais | Voir ci-dessous |
 | Décision éclairée | Si un point commun net ressort (cause, commune ou période), informe une mesure ciblée hors indice. Contribue aussi à fixer [N] avec G2, puisque cet effectif est exactement le garde-fou que G2 utilise (les feux des jours de niveau < N) |
 | Propriétaire | Calcul : Harold. Relecture : [responsable qualité et conformité] |
@@ -185,6 +185,22 @@ Indicateur : **nombre de feux partis les jours d'indice bas, pour la cause, la c
 | « Feu » | Une fiche BDIFF, donc un feu de forêt (décision 006) | Les feux de végétation hors forêt (champs, haies, bords de route) n'y sont pas, alors qu'ils peuvent aussi partir les jours d'indice bas | Sous-estime le phénomène |
 | « Point commun » | Cause (`Nature`), commune (`Nom de la commune` / `Code INSEE`), période (mois, jour de semaine) des feux de niveau < N | La cause est inconnue pour la moitié des feux de niveau bas (10/20 en 2025) : le point commun « cause » ne peut être jugé que sur un sous-groupe très réduit | Peut manquer un point commun réel si les causes inconnues diffèrent des causes connues |
 | « Indice bas » | `niveau_j1` au département (pas de découpage par secteur, décision 003) | Le niveau peut être bas pour tout le département alors qu'un secteur précis est sec | Sens inconnu |
+
+### Résultats
+
+Sur les deux saisons où l'indice et la BDIFF se croisent (2024-2025, 36 feux dans la fenêtre) :
+
+| | Niveau bas (1-2, n = 36) | Tout le 77 (n = 251) |
+|---|---|---|
+| Part de Fontainebleau | 41,7 % | 49,0 % |
+| Cause inconnue | 63,9 % (23/36) | 52,6 % (132/251) |
+| Surface médiane | 7,5 m² | 50,0 m² |
+
+Aucun feu n'est tombé un jour de niveau élevé (3 ou 4) sur ces deux saisons — mais il n'y a eu qu'**un seul jour de niveau 3** sur la période (2025) : ce n'est pas une preuve que l'indice élevé prévient les feux, l'échantillon est trop petit pour trancher (la plupart des jours de niveau élevé, 27 sur 28, sont en 2026, où la BDIFF n'est pas encore publiée).
+
+**Verdict :** la commune (Fontainebleau) et la surface (plus petite) sont les deux points qui ressortent, mais la commune reflète surtout la concentration déjà connue par G1 (49 % des feux du 77 à Fontainebleau), pas un trait propre aux jours bas. La cause reste trop souvent inconnue (23/36) pour conclure sur un profil de cause.
+
+Détail : `notebooks/05_etude_g3_indice_bas.ipynb`.
 
 ### Changer un paramètre
 
