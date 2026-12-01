@@ -204,10 +204,10 @@ Détail : `notebooks/05_etude_g3_indice_bas.ipynb`.
 
 ### Changer un paramètre
 
-On fait passer N de 2 (bas = niveau 1 seul) à 3 (bas = niveau 1 et 2). Sur la fenêtre de l'indice 2025 (30 feux) : N = 2 donne 20 feux sur 30, soit **66,7 %** ; N = 3 donne 30 feux sur 30, soit **100 %**.
+On fait passer N de 2 (bas = niveau 1 seul) à 3 (bas = niveau 1 et 2). Sur toute la fenêtre de l'indice 2024-2025 (36 feux) : N = 2 donne 26 feux sur 36, soit **72,2 %** ; N = 3 donne 36 feux sur 36, soit **100 %**.
 
 **Ce qui change :**
-- **Le numérateur et la part :** + 10 feux, + 33,3 points, jusqu'à devenir égal au dénominateur.
+- **Le numérateur et la part :** + 10 feux, + 27,8 points, jusqu'à devenir égal au dénominateur.
 - **La lisibilité :** avec N = 3, plus aucun feu de la fenêtre n'est hors du groupe « bas » (aucun feu le seul jour de niveau 3 de 2025) : la part ne distingue plus rien, l'indicateur devient trivial.
 - **Le lien avec G2 :** G2 utilise exactement ce même effectif comme garde-fou (feux des jours de niveau < N). Si N monte ici, le garde-fou de G2 s'élargit aussi et devient moins sélectif.
 
