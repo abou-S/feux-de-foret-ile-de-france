@@ -85,12 +85,12 @@ Une entrée par décision. Les entrées 001 à 005 sont des propositions issues 
 - **Date :** 2026-11-20
 - **Auteurs :** Aboubacrine Seck (proposition, à valider par le groupe)
 
-## 009 — G2 : une page par échelle de danger dans le tableau de bord
+## 009 — G2 et G3 : une page par échelle de danger dans le tableau de bord
 
 - **Question :** G2, comment présenter les deux échelles de danger (Météo des forêts et FWI Copernicus, décision 008) dans le tableau de bord ?
 - **Manque :** les deux échelles étaient sur la même page. Elles utilisent les mêmes mots (« modéré », « élevé ») avec des sens différents, et il n'existe aucune correspondance officielle entre elles. Lors d'une présentation, la personne ne savait pas de quel « élevé » on parlait.
-- **Décision :** une page par échelle. Page 3 : Météo des forêts seule (niveaux 1 à 4, étés 2024-2025). Page 4 : FWI EFFIS seul (6 classes, toute l'année, 2022-2025). Aucun visuel ne mélange les deux ; chaque page renvoie à l'autre.
+- **Décision :** une page par échelle, pour G2 et pour G3. G2 : page 3 Météo des forêts seule (niveaux 1 à 4, étés 2024-2025), page 4 FWI EFFIS seul (6 classes, toute l'année, 2022-2025). G3 : page 5 feux des jours de niveau 1 de la Météo des forêts, page 6 feux sous la classe EFFIS choisie (segment propre à G3, Modéré par défaut). Aucun visuel ne mélange les deux ; chaque page renvoie à l'autre.
 - **Raison :** critère Crédible de la méthode RACER : un indicateur doit être défini sans ambiguïté et compréhensible par un non-expert.
-- **Coût :** la comparaison entre les deux échelles demande de passer d'une page à l'autre. La page G3 (page 5) mélange encore les deux échelles : à trancher.
+- **Coût :** la comparaison entre les deux échelles demande de passer d'une page à l'autre. Les feux de printemps n'apparaissent que sur les pages FWI, la Météo des forêts n'étant publiée qu'en été.
 - **Date :** 2026-12-07
 - **Auteurs :** Aboubacrine Seck (#65, PR #71)
