@@ -12,6 +12,7 @@ build/
 develop-eggs/
 dist/
 downloads/
+Elements_cours/
 eggs/
 .eggs/
 lib/
