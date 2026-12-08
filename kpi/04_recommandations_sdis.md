@@ -2,6 +2,8 @@
 
 Ces recommandations découlent des objectifs SMART du tableau de bord (`kpi/03_objectifs_smart_dashboard.md`). Chaque chiffre est recalculé par `docs/analyse/objectifs_smart.py`, sur les données de la Seine-et-Marne : BDIFF 2016-2025, Météo des forêts aux étés 2024-2025, FWI Copernicus 2022-2025.
 
+**Vocabulaire :** un **feu couvert** est un feu parti un jour d'alerte, quand le dispositif renforcé était en place. La **zone surveillée** désigne les communes où le SDIS place patrouilles et guet : on ne cherche pas à y avoir plus de feux, on place la surveillance là où les feux partent.
+
 ## En bref
 
 1. **Placer patrouilles et guet fixes sur Fontainebleau, Noisy-sur-École et Nemours** : 51 % des feux, avec 3 communes.

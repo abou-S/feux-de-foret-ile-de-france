@@ -38,7 +38,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 1 : vue d'ensemble
 
-> **Objectif SMART :** en 2027, couvrir au moins 70 % des feux du 77 avec au plus 85 jours d'alerte par an, et faire partir au moins 50 % des feux dans la zone surveillée. Repère : 25 feux par an (2016-2025).
+> **Objectif SMART :** en 2027, déclencher l'alerte les jours où partent au moins 70 % des feux du 77 (au plus 85 jours d'alerte par an), et surveiller les communes d'où partent au moins 50 % des feux. Repère : 25 feux par an (2016-2025).
 
 | Critère | Contenu |
 |---|---|
@@ -52,7 +52,9 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 2 : où partent les feux ? (G1)
 
-> **Objectif SMART :** d'ici fin septembre 2027, faire partir au moins 50 % des feux du 77 dans la zone surveillée, avec 3 communes au plus. Aujourd'hui : 44,6 % avec Fontainebleau seule (2024-2025).
+> **Objectif SMART :** d'ici fin septembre 2027, placer patrouilles et guet sur 3 communes au plus, d'où partent au moins 50 % des feux du 77. Aujourd'hui : Fontainebleau seule = 44,6 % des feux (2024-2025).
+
+Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. Les feux partent où ils partent ; c'est **la surveillance qu'on place là où partent les feux**. Les 50 % mesurent si les moyens sont au bon endroit.
 
 | Critère | Contenu |
 |---|---|
@@ -66,7 +68,9 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 3 : déclencher selon la Météo des forêts (G2)
 
-> **Objectif SMART :** avant le 1er juin 2027, retenir un seuil qui couvre au moins 70 % des feux d'été du 77 avec au plus 85 jours d'alerte par an.
+> **Objectif SMART :** avant le 1er juin 2027, choisir un seuil tel qu'au moins 70 % des feux d'été du 77 partent un jour d'alerte, avec au plus 85 jours d'alerte par an.
+
+**Feu couvert** = feu parti un jour d'alerte : ce jour-là, le dispositif renforcé était en place.
 
 | Critère | Contenu |
 |---|---|
@@ -82,7 +86,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 4 : déclencher selon le FWI EFFIS (G2)
 
-> **Objectif SMART :** avant le 1er juin 2027, retenir la classe FWI qui couvre au moins 70 % des feux du 77 avec au plus 85 jours d'alerte par an.
+> **Objectif SMART :** avant le 1er juin 2027, choisir la classe FWI telle qu'au moins 70 % des feux du 77 partent un jour d'alerte, avec au plus 85 jours d'alerte par an.
 
 | Critère | Contenu |
 |---|---|
@@ -98,7 +102,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 5 : indice bas selon la Météo des forêts (G3)
 
-> **Objectif SMART :** d'ici fin septembre 2027, au plus 10 feux d'été du 77 partis un jour de niveau 1 (13 par été en 2024-2025), grâce à la prévention à Fontainebleau en juillet-août.
+> **Objectif SMART :** d'ici fin septembre 2027, réduire à 10 au plus les feux d'été du 77 partis un jour de niveau 1 (13 par été en moyenne en 2024-2025), par la prévention à Fontainebleau en juillet-août.
 
 | Critère | Contenu |
 |---|---|
@@ -112,7 +116,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 6 : indice bas selon le FWI EFFIS (G3)
 
-> **Objectif SMART :** du 1er mars au 31 mai 2027, au plus 5 feux du 77 partis avec un FWI faible (< 11,2), contre 12 au printemps 2025, grâce à la prévention auprès des promeneurs du massif.
+> **Objectif SMART :** du 1er mars au 31 mai 2027, réduire à 5 au plus les feux du 77 partis avec un FWI faible (< 11,2), contre 12 au printemps 2025, par la prévention auprès des promeneurs du massif.
 
 | Critère | Contenu |
 |---|---|
@@ -126,7 +130,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 7 : le 77 face à l'Île-de-France (G4)
 
-> **Objectif SMART :** avant le 1er juin 2027, fixer un seuil propre au 77 si, au même niveau, sa part de jours avec feu dépasse de 10 points ou plus celle des voisins (étés 2024-2025).
+> **Objectif SMART :** avant le 1er juin 2027, adopter un seuil propre au 77 si, à danger égal, le 77 a au moins 10 points de jours avec feu de plus que ses voisins (étés 2024-2025).
 
 | Critère | Contenu |
 |---|---|
@@ -142,7 +146,9 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 8 : les indices de danger (G5)
 
-> **Objectif SMART :** avant le 11 décembre 2026, trouver l'indice qui, avec 22 jours d'alerte comme le niveau 2, compte au moins 5 points de jours avec feu de plus que la Météo des forêts (27 %).
+> **Objectif SMART :** avant le 11 décembre 2026, trouver un indice dont les 22 jours les plus dangereux (autant que de jours de niveau 2) comptent au moins 32 % de jours avec feu, contre 27 % pour la Météo des forêts.
+
+Autrement dit : à budget égal (22 jours d'alerte), quel indice tombe le plus souvent sur un jour où un feu part ?
 
 | Critère | Contenu |
 |---|---|
@@ -152,7 +158,7 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 | R | Dit sur quel indice déclencher (G2) |
 | T | Rendu du 11 décembre 2026 |
 
-**Résultat :** objectif **atteint**. FFMC, DMC et BUI : 36,4 % (+9 points). FWI : 31,8 % (+5). DC et ISI : 18,2 %. À confirmer sur plus de saisons : 22 jours seulement.
+**Résultat :** objectif **atteint par DMC, BUI et FFMC** : 36,4 %. Le FWI, qui combine ces sous-indices, est juste sous la cible : 31,8 %. DC et ISI : 18,2 %. On garde le FWI pour déclencher, car il existe toute l'année et a des classes EFFIS reconnues, et on suit DMC et BUI en complément. À confirmer sur plus de saisons : 22 jours seulement.
 
 **Changement dans le tableau de bord :** aucun sur les graphiques. Ce calcul à nombre de jours égal demanderait une nouvelle mesure DAX : il est fait dans `docs/analyse/objectifs_smart.py`. Les six graphiques de moyennes restent comme contexte. Le sous-titre et la note donnent le résultat.
 
@@ -164,13 +170,13 @@ Pas d'objectif : c'est la page de documentation. La note « So what ? » devient
 
 | Page | Indicateur | Départ | Cible | Échéance | Atteint sur les données ? |
 |---|---|---|---|---|---|
-| 2 (G1) | Part des feux du 77 dans la zone surveillée | 44,6 % (1 commune) | ≥ 50 %, 3 communes au plus | 30/09/2027 | Oui : 50,8 % hors échantillon |
-| 3 (G2) | Feux couverts / jours d'alerte, Météo des forêts | 28 %, 11 j/an (niveau 2) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Non |
-| 4 (G2) | Feux couverts / jours d'alerte, FWI | 41 %, 36 j/an (Élevé) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Oui : Modéré, 70,3 %, 83 j/an |
+| 2 (G1) | Part des feux du 77 partis dans les communes surveillées | 44,6 % (1 commune) | ≥ 50 %, 3 communes au plus | 30/09/2027 | Oui : 50,8 % hors échantillon |
+| 3 (G2) | Feux partis un jour d'alerte / jours d'alerte, Météo des forêts | 28 %, 11 j/an (niveau 2) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Non |
+| 4 (G2) | Feux partis un jour d'alerte / jours d'alerte, FWI | 41 %, 36 j/an (Élevé) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Oui : Modéré, 70,3 %, 83 j/an |
 | 5 (G3) | Feux d'été partis au niveau 1 | 13 par été | ≤ 10 | 30/09/2027 | À mesurer en 2027 |
 | 6 (G3) | Feux de printemps à FWI faible | 12 (2025) | ≤ 5 | 31/05/2027 | À mesurer en 2027 |
 | 7 (G4) | Écart 77 / voisins, au même niveau | +10,5 pts (niv. 1), +23 pts (niv. 2) | ≥ 10 points | 01/06/2027 | Oui |
-| 8 (G5) | Jours avec feu à 22 jours d'alerte | 27,3 % (Météo des forêts) | ≥ +5 points | 11/12/2026 | Oui : DMC, BUI, FFMC +9 ; FWI +5 |
+| 8 (G5) | Jours avec feu à 22 jours d'alerte | 27,3 % (Météo des forêts) | ≥ 32 % | 11/12/2026 | Oui : DMC, BUI, FFMC 36,4 % ; FWI 31,8 % (de justesse sous 32 %) |
 
 ## 4. Limites
 
