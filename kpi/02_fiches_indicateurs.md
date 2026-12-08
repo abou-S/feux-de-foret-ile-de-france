@@ -60,13 +60,15 @@ On fait passer k de 3 à 5 (mesure hors échantillon 2024-2025).
 
 ### RACER
 
-| Critère | Jugement |
-|---|---|
-| Relevant | Oui : il répond directement au premier arbitrage de la commande, « où faut-il concentrer nos moyens » |
-| Accepted | À confirmer avec le SDIS, qui doit fournir la liste des communes couvertes aujourd'hui et le plafond k fixé par le budget |
-| Credible | Oui : k et les périodes sont fixés avant le calcul, et le résultat hors échantillon (50,8 %) reste proche du résultat sur toute la période (58,6 %) |
-| Easy | Oui pour le calcul : une seule source, des champs remplis à 100 %, quelques lignes de code. Non pour le suivi de 2027 : la BDIFF ne publie qu'avec un an de retard |
-| Robust | Moyen : il peut être gonflé en choisissant les communes après avoir vu les résultats ; la règle hors échantillon et les deux garde-fous le protègent |
+Grille du cours : `Elements_cours/3. Mesurer un indicateur.pdf`, slide 13.
+
+| Critère | Note | Pourquoi | Action pour passer à Oui |
+|---|---|---|---|
+| Pertinent | Oui | Il répond directement au premier arbitrage de la commande, « où faut-il concentrer nos moyens ». La réponse est stable dans le temps : Fontainebleau est dans le top 3 annuel dix années sur dix (2016-2025) | — |
+| Accepté | Partiel | La liste des communes couvertes aujourd'hui et le plafond k ne sont pas encore validés par le SDIS | Faire valider le plafond k par la direction du SDIS 77, qui arbitre le budget, et la liste des communes couvertes par les chefs de centre concernés, qui placent les patrouilles et le guet |
+| Crédible | Oui | « Part des feux dans la zone couverte » se lit sans être expert : un pourcentage de feux et une liste de communes, sans calcul caché | — |
+| Easy à monitorer | Partiel | Le calcul est simple : une seule source, des champs remplis à 100 %, un script court. Mais la BDIFF ne publie qu'avec un an de retard : le taux de 2027 ne peut pas être suivi pendant la saison | Obtenir du SDIS les relevés d'interventions de la saison en cours, avec la commune de départ, pour calculer le taux sans attendre la BDIFF |
+| Robuste | Partiel | Il peut être gonflé en choisissant les communes après avoir vu les résultats : pour k = 3, 58,6 % sur toute la période 2016-2025 contre 50,8 % hors échantillon (communes choisies sur 2016-2023, taux mesuré sur 2024-2025). La règle fixée d'avance et les deux garde-fous limitent ce risque. Chiffres reproductibles avec `docs/analyse/concentration_g1.py` | Faire valider la règle de sélection par le SDIS avant la saison 2027 et l'inscrire dans le journal des décisions, pour qu'elle ne puisse plus être changée après coup |
 
 ### Détournement, garde-fou, risque résiduel
 
