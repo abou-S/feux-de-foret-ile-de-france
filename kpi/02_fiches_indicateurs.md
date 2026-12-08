@@ -301,13 +301,15 @@ On fait passer N de 2 à 3.
 
 ### RACER
 
-| Critère | Jugement |
-|---|---|
-| Relevant | Oui : il répond à la demande de la direction de savoir « comment l'indice se comporte dans notre département et dans les autres départements de la région » |
-| Accepted | À confirmer avec le SDIS : la définition d'un feu (une fiche BDIFF) et le groupe de comparaison. « Jour avec feu » et « niveau de danger » sont encore « à vérifier » dans le glossaire |
-| Credible | Non en l'état : avec 3 feux chez les voisins, deux personnes peuvent tirer des conclusions opposées du même chiffre |
-| Easy | Oui pour le calcul : deux sources publiques et une jointure par département et par jour, déjà écrite. Non pour 2027 : la BDIFF publie avec un an de retard |
-| Robust | Faible : il dépend du choix de N et de la sous-saisie des feux chez les voisins. Voir garde-fous ci-dessous |
+Grille du cours : `Elements_cours/3. Mesurer un indicateur.pdf`, slide 13.
+
+| Critère | Note | Pourquoi | Action pour passer à Oui |
+|---|---|---|---|
+| Pertinent | Oui | Il répond à la demande de la direction de savoir « comment l'indice se comporte dans notre département et dans les autres départements de la région » | — |
+| Accepté | Non | Les collecteurs de la BDIFF dans le 78, le 91 et le 95 (SDIS, DDT et DRAAF, qui saisissent les feux) n'y ont enregistré que 3 feux en 2024-2025, aucun dans le 95 : une comparaison avec le 77 serait rejetée par le SDIS comme par ses voisins. La définition d'un feu (une fiche BDIFF) et le groupe de comparaison ne sont pas validés non plus | Faire confirmer par ces collecteurs que leurs saisies 2024-2025 sont complètes, puis faire valider par le SDIS 77 le groupe de comparaison : les voisins si leurs saisies sont complètes, sinon la France entière |
+| Crédible | Non | Avec 3 feux chez les voisins, deux personnes peuvent tirer des conclusions opposées du même chiffre | Ne lire la comparaison qu'au-dessus du seuil plancher ([10] feux et [20] jours d'alerte par département), quitte à passer à la France entière |
+| Easy à monitorer | Partiel | Le calcul sur l'Île-de-France est simple : deux sources publiques et une jointure département × jour déjà écrite. Mais les deux solutions de repli coûtent cher. L'export national BDIFF est à télécharger depuis le portail, à repasser au contrôle qualité (règles R1 à R3) et à joindre ; la Météo des forêts couvre déjà toute la France. La réconciliation avec la source Interventions SIS se fait à la main, département par département, une fois par an, avec un an et demi de retard et en ne donnant que des « feux de végétation ». Enfin, la BDIFF publie avec un an de retard : 2027 ne peut pas être suivi en saison | Choisir une seule solution de repli et l'automatiser : ajouter l'export national BDIFF à la couche bronze et à la jointure, plutôt qu'une réconciliation manuelle |
+| Robuste | Non | Il dépend du choix de N (de 2 à 3, le dénominateur du 77 tombe de 22 jours à 1) et de la sous-saisie des feux chez les voisins. Chiffres reproductibles avec `docs/analyse/fusion_bdiff.py` | Mettre en place les garde-fous ci-dessous (seuil plancher de volume, part des feux partis hors alerte, réconciliation avec la source Interventions SIS) et fixer N avant de voir les résultats |
 
 ### Détournement, garde-fou, risque résiduel
 
