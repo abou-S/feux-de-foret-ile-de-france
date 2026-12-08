@@ -34,7 +34,7 @@ Un objectif SMART est clair, concret et réutilisable. Il remplit cinq critères
 
 ## 2. Les objectifs reformulés
 
-Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMART. La note « So what ? » dit où l'on en est par rapport à la cible, puis la décision.
+Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMART. La note « So what ? » en bas de page dit où l'on en est par rapport à la cible, puis donne la recommandation chiffrée correspondante (R1 à R9, détaillées dans `kpi/04_recommandations_sdis.md`) avec sa case dans la matrice bénéfice / coût.
 
 ### Page 1 : vue d'ensemble
 
