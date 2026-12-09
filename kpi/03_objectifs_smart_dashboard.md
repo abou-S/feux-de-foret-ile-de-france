@@ -2,6 +2,8 @@
 
 Avec le professeur, nous avons relevé que les problématiques affichées sur les pages du tableau de bord (`dashboard/tableau_de_bord_sdis77.pbix`) ne sont pas des objectifs SMART. Ce document analyse chaque page, propose une formulation SMART et décrit ce qui a changé dans le tableau de bord pour la mesurer.
 
+**Deuxième retour du professeur :** les pages n'étaient pas assez explicites. Par exemple, « Où partent les feux ? » n'avait pas de contexte et ne suivait pas le principe d'entonnoir. Les objectifs n'étaient pas assez clairs ni assez approfondis, et ils ne proposaient pas de solution assez solide. La section 0 décrit la nouvelle structure des pages. Chaque objectif est maintenant écrit sous la forme **résultat + échéance + condition (garde-fou) + situation de référence**.
+
 Les objectifs de `kpi/objectifs.md` restent la référence. Ici, on remplace leurs valeurs entre crochets par les valeurs mesurées. Tous les chiffres sont recalculés par `docs/analyse/objectifs_smart.py`, à partir des CSV de `data/gold/csv/`.
 
 ## La méthode SMART
@@ -16,7 +18,25 @@ Un objectif SMART est clair, concret et réutilisable. Il remplit cinq critères
 | **R**éaliste (ou pertinent) | Sert-il la commande du SDIS 77 : où concentrer les moyens, quand déclencher ? |
 | **T**emporel | Pour quand ? |
 
-## 1. Diagnostic : les problématiques actuelles
+## 0. Structure de chaque page : l'entonnoir
+
+Chaque page suit les 6 étapes du cours de data storytelling. Elle se lit de haut en bas, du général au particulier :
+
+| Zone | Étape | Contenu |
+|---|---|---|
+| Titre | Message | Le titre donne la réponse, pas le sujet. Exemple : « Un feu sur deux part de Fontainebleau, et ce chaque année depuis 2016 » |
+| Bande du haut | ① Contexte | Qui décide, quelle contrainte, pourquoi la question se pose |
+| | ② Question clé | La question analytique, en une phrase |
+| | ③ Objectif SMART | Résultat chiffré, échéance, condition (garde-fou), situation de référence |
+| Milieu | Graphiques | La preuve : un graphique, une idée |
+| Bande du bas | ④ Faits marquants | 2 à 4 chiffres clés |
+| | ⑤ Insight | Ce que ça signifie pour le SDIS, en une ou deux phrases |
+| | ⑥ Recommandation et impact attendu | Une action principale : qui, quoi, où, quand, et son effet chiffré (fiche dans `kpi/04_recommandations_sdis.md`) |
+| Pied | Sources | Sources, périmètre et limites de lecture |
+
+La page « Où partent les feux ? » ajoute un **entonnoir géographique** en tête : Île-de-France (291 feux) → Seine-et-Marne (251) → 3 communes du massif (147) → Fontainebleau (123). Ces cartes suivent le segment Année : sur 2024-2025, on lit 71 → 65 → 33 → 29. La dernière page devient une **synthèse** : la commande, la réponse en une phrase, le calendrier 2027 et la matrice bénéfice / coût en trois colonnes.
+
+## 1. Diagnostic : les problématiques de départ
 
 | Page | Problématique affichée aujourd'hui | S | M | A | R | T | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -34,11 +54,13 @@ Un objectif SMART est clair, concret et réutilisable. Il remplit cinq critères
 
 ## 2. Les objectifs reformulés
 
-Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMART. La note « So what ? » en bas de page dit où l'on en est par rapport à la cible, puis donne la recommandation chiffrée correspondante (R1 à R9, détaillées dans `kpi/04_recommandations_sdis.md`) avec sa case dans la matrice bénéfice / coût.
+Chaque objectif s'affiche dans l'encadré ③ de sa page. Il est construit selon le modèle du cours : **« D'ici [échéance], faire passer [indicateur] de [référence] à [cible], sans [garde-fou] »**. Les recommandations R1 à R9 sont détaillées dans `kpi/04_recommandations_sdis.md`.
 
 ### Page 1 : vue d'ensemble
 
-> **Objectif SMART :** en 2027, déclencher l'alerte les jours où partent au moins 70 % des feux du 77 (au plus 85 jours d'alerte par an), et surveiller les communes d'où partent au moins 50 % des feux. Repère : 25 feux par an (2016-2025).
+> **Objectif SMART :** avant le 1er juin 2027, adopter un plan de saison qui fasse passer de 28 % à au moins 70 % la part des feux du 77 partis un jour d'alerte, sans dépasser 85 jours d'alerte par an, et qui place guet et patrouilles là où partent au moins 50 % des feux (pages 2 à 4).
+>
+> **Message :** 251 feux en 10 ans : le 77 porte 86 % des feux de forêt d'Île-de-France.
 
 | Critère | Contenu |
 |---|---|
@@ -52,7 +74,11 @@ Chaque page garde son titre (la question). Le sous-titre devient l'objectif SMAR
 
 ### Page 2 : où partent les feux ? (G1)
 
-> **Objectif SMART :** d'ici fin septembre 2027, placer patrouilles et guet sur 3 communes au plus, d'où partent au moins 50 % des feux du 77. Aujourd'hui : Fontainebleau seule = 44,6 % des feux (2024-2025).
+> **Objectif SMART :** d'ici le 30 septembre 2027, placer guet et patrouilles fixes sur 3 communes au plus d'où partent au moins 50 % des feux du 77 (44,6 % avec Fontainebleau seule en 2024-2025), sans que plus de 20 % de la surface brûlée parte hors de ces communes.
+>
+> **Message :** un feu sur deux part de Fontainebleau, et ce chaque année depuis 2016.
+
+**Contexte ajouté :** guet et patrouilles ne peuvent pas couvrir les 507 communes du 77, et 100 communes d'Île-de-France ont eu au moins un feu en 10 ans. Il faut choisir. **Garde-fou :** surface brûlée hors zone 12,9 % sur 2024-2025, sous les 20 %.
 
 Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. Les feux partent où ils partent ; c'est **la surveillance qu'on place là où partent les feux**. Les 50 % mesurent si les moyens sont au bon endroit.
 
@@ -68,7 +94,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 3 : déclencher selon la Météo des forêts (G2)
 
-> **Objectif SMART :** avant le 1er juin 2027, choisir un seuil tel qu'au moins 70 % des feux d'été du 77 partent un jour d'alerte, avec au plus 85 jours d'alerte par an.
+> **Objectif SMART :** avant le 1er juin 2027, choisir un seuil qui fasse passer de 28 % (niveau 2) à au moins 70 % la part des feux partis un jour d'alerte, sans dépasser 85 jours d'alerte par an ni 85 % d'alertes sans feu.
+>
+> **Message :** la Météo des forêts laisse passer 7 feux d'été sur 10 : elle ne peut pas servir seule de seuil.
 
 **Feu couvert** = feu parti un jour d'alerte : ce jour-là, le dispositif renforcé était en place.
 
@@ -86,7 +114,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 4 : déclencher selon le FWI EFFIS (G2)
 
-> **Objectif SMART :** avant le 1er juin 2027, choisir la classe FWI telle qu'au moins 70 % des feux du 77 partent un jour d'alerte, avec au plus 85 jours d'alerte par an.
+> **Objectif SMART :** avant le 1er juin 2027, retenir la classe FWI qui fasse passer de 28 % à au moins 70 % la part des feux partis un jour d'alerte, sans dépasser 85 jours d'alerte par an (mesure sur 2022-2025).
+>
+> **Message :** avec le FWI Modéré, 70 % des feux partent un jour d'alerte, pour 83 jours par an.
 
 | Critère | Contenu |
 |---|---|
@@ -102,7 +132,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 5 : indice bas selon la Météo des forêts (G3)
 
-> **Objectif SMART :** d'ici fin septembre 2027, réduire à 10 au plus les feux d'été du 77 partis un jour de niveau 1 (13 par été en moyenne en 2024-2025), par la prévention à Fontainebleau en juillet-août.
+> **Objectif SMART :** d'ici le 30 septembre 2027, faire passer de 13 à 10 au plus par été les feux du 77 partis un jour de niveau 1, sans déclencher le renfort ces jours-là, et connaître la cause d'au moins 75 % d'entre eux (38 % aujourd'hui).
+>
+> **Message :** 72 % des feux d'été partent un jour de danger « faible », souvent sans cause connue.
 
 | Critère | Contenu |
 |---|---|
@@ -116,7 +148,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 6 : indice bas selon le FWI EFFIS (G3)
 
-> **Objectif SMART :** du 1er mars au 31 mai 2027, réduire à 5 au plus les feux du 77 partis avec un FWI faible (< 11,2), contre 12 au printemps 2025, par la prévention auprès des promeneurs du massif.
+> **Objectif SMART :** du 1er mars au 31 mai 2027, faire passer de 12 (printemps 2025) à 5 au plus les feux du 77 partis avec un FWI faible (< 11,2), sans déclencher le renfort ces jours-là.
+>
+> **Message :** au printemps, les feux partent avant que l'indice ne monte : 12 en 2025.
 
 | Critère | Contenu |
 |---|---|
@@ -130,7 +164,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 7 : le 77 face à l'Île-de-France (G4)
 
-> **Objectif SMART :** avant le 1er juin 2027, adopter un seuil propre au 77 si, à danger égal, le 77 a au moins 10 points de jours avec feu de plus que ses voisins (étés 2024-2025).
+> **Objectif SMART :** avant le 1er juin 2027, adopter un seuil propre au 77 si, à danger égal, sa part de jours avec feu dépasse d'au moins 10 points celle de chaque voisin, sur au moins 15 jours connus par case.
+>
+> **Message :** à danger égal, le 77 a au moins 5 fois plus de jours avec feu que ses voisins.
 
 | Critère | Contenu |
 |---|---|
@@ -146,7 +182,9 @@ Attention au sens : on ne cherche pas à avoir plus de feux dans ces communes. L
 
 ### Page 8 : les indices de danger (G5)
 
-> **Objectif SMART :** avant le 11 décembre 2026, trouver un indice dont les 22 jours les plus dangereux (autant que de jours de niveau 2) comptent au moins 32 % de jours avec feu, contre 27 % pour la Météo des forêts.
+> **Objectif SMART :** avant le 11 décembre 2026, trouver un indice dont les 22 jours les plus dangereux (le budget du niveau 2) comptent au moins 32 % de jours avec feu, contre 27 % pour la Météo des forêts.
+>
+> **Message :** les jours de feu, le danger météo est 3 fois plus élevé : les indices chiffrés les repèrent mieux.
 
 Autrement dit : à budget égal (22 jours d'alerte), quel indice tombe le plus souvent sur un jour où un feu part ?
 
@@ -162,9 +200,9 @@ Autrement dit : à budget égal (22 jours d'alerte), quel indice tombe le plus s
 
 **Changement dans le tableau de bord :** aucun sur les graphiques. Ce calcul à nombre de jours égal demanderait une nouvelle mesure DAX : il est fait dans `docs/analyse/objectifs_smart.py`. Les six graphiques de moyennes restent comme contexte. Le sous-titre et la note donnent le résultat.
 
-### Page 9 : sources et limites
+### Page 9 : synthèse, sources et limites
 
-Pas d'objectif : c'est la page de documentation. La note « So what ? » devient la **synthèse chiffrée des recommandations** (détail dans `kpi/04_recommandations_sdis.md`).
+Pas d'objectif propre : c'est la conclusion de l'entonnoir. Message : « Notre réponse : surveiller le massif, déclencher sur le FWI, prévenir au printemps ». La page reprend la commande, la réponse en une phrase, le calendrier 2027 et les recommandations classées par bénéfice / coût.
 
 ## 3. Récapitulatif
 
@@ -173,7 +211,7 @@ Pas d'objectif : c'est la page de documentation. La note « So what ? » devient
 | 2 (G1) | Part des feux du 77 partis dans les communes surveillées | 44,6 % (1 commune) | ≥ 50 %, 3 communes au plus | 30/09/2027 | Oui : 50,8 % hors échantillon |
 | 3 (G2) | Feux partis un jour d'alerte / jours d'alerte, Météo des forêts | 28 %, 11 j/an (niveau 2) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Non |
 | 4 (G2) | Feux partis un jour d'alerte / jours d'alerte, FWI | 41 %, 36 j/an (Élevé) | ≥ 70 %, ≤ 85 j/an | 01/06/2027 | Oui : Modéré, 70,3 %, 83 j/an |
-| 5 (G3) | Feux d'été partis au niveau 1 | 13 par été | ≤ 10 | 30/09/2027 | À mesurer en 2027 |
+| 5 (G3) | Feux d'été partis au niveau 1 ; cause connue | 13 par été ; 38 % | ≤ 10 ; ≥ 75 % | 30/09/2027 | À mesurer en 2027 |
 | 6 (G3) | Feux de printemps à FWI faible | 12 (2025) | ≤ 5 | 31/05/2027 | À mesurer en 2027 |
 | 7 (G4) | Écart 77 / voisins, au même niveau | +10,5 pts (niv. 1), +23 pts (niv. 2) | ≥ 10 points | 01/06/2027 | Oui |
 | 8 (G5) | Jours avec feu à 22 jours d'alerte | 27,3 % (Météo des forêts) | ≥ 32 % | 11/12/2026 | Oui : DMC, BUI, FFMC 36,4 % ; FWI 31,8 % (de justesse sous 32 %) |
@@ -184,4 +222,4 @@ Pas d'objectif : c'est la page de documentation. La note « So what ? » devient
 - **Les objectifs de 2027 ne pourront pas être vérifiés avec la BDIFF**, qui publie avec un an de retard. Il faudra les relevés d'interventions du SDIS 77.
 - **Le FWI de Copernicus est une réanalyse**, pas la prévision reçue la veille : le seuil doit être traduit par Météo-France.
 - **Les cibles « 85 jours » et « 3 communes »** viennent des données, pas du budget du SDIS. La direction doit les valider.
-- **À vérifier dans Power BI Desktop :** les lignes d'objectif et les nouveaux visuels ont été ajoutés directement dans les fichiers du rapport (format PBIR). Ouvrir le `.pbix` et contrôler chaque page modifiée avant de le présenter.
+- **À vérifier dans Power BI Desktop :** les encadrés, l'entonnoir et les lignes d'objectif ont été ajoutés directement dans les fichiers du rapport (format PBIR). Les pages font maintenant 1280 × 1060. Ouvrir le `.pbix` et contrôler chaque page avant de le présenter.
