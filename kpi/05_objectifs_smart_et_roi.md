@@ -19,7 +19,7 @@ Avec une contrainte : il ne peut pas renforcer partout, tout le temps. Chaque jo
 |---|---|---|---|
 | Q1 | La gravité est-elle concentrée sur quelques feux ? | **Oui.** 10 % des feux font 73 % de la surface brûlée. Les feux de 1 000 m² ou plus (32 % des feux) font 98 % de la surface. | `feux_de_foret`, 251 feux du 77, 2016-2025 |
 | Q2 | Qu'ont en commun les feux graves ? | **L'heure.** 75 % des feux graves partent entre 13 h et 18 h, contre 43 % des petits feux. Le lieu (Fontainebleau : 49 % dans les deux groupes) et le mois ne les distinguent pas. La cause un peu : quand elle est connue, travaux et malveillance font 49 % des feux graves contre 21 % des petits, mais sur 29 feux graves seulement (64 % de causes inconnues). | `heure_alerte`, `code_insee`, `cause`, `date` |
-| Q3 | À partir de quel niveau de danger renforcer ? | **FWI prévu de 21,3**, de 13 h à 18 h. Ce créneau, environ 180 heures par an, concentre 59 % de la surface brûlée. La Météo des forêts de niveau 2 ou plus n'en couvre que 6 %. | `fwi_max_departement`, `suivi_journalier_departement.fwi_max` |
+| Q3 | À partir de quel niveau de danger renforcer ? | **FWI prévu de 21,3**, de 13 h à 18 h. Ce créneau, environ 180 heures par an, concentre 59 % de la surface brûlée. La Météo des forêts de niveau 2 ou plus n'en couvre que 6 % l'été, 1 % sur toute la saison (2024-2025). | `fwi_max_departement`, `suivi_journalier_departement.fwi_max` |
 | Q4 | Le renfort est-il rentable ? | **Oui, au-dessus de 21,3 ; non en dessous.** 1 € investi évite environ 4 € de pertes. En dessous de 21,3, 1 € n'en éviterait que 0,14. | Hypothèses de la section 5 |
 
 ### La courbe des seuils (FWI max du jour dans le 77, feux 2022-2025)
@@ -35,7 +35,7 @@ Passer de 21,3 à 11,2 ajoute 47 jours par an pour 28 points de surface, soit en
 ### Ce que le diagnostic écarte
 
 - **Compter les feux** : le nombre de feux varie de 5 à 35 par an selon l'activité humaine (2020 : déconfinement). Il ne dit rien de la gravité.
-- **La Météo des forêts comme déclencheur** : publiée de juin à septembre seulement, elle laisse de côté avril et mai (le premier jour à 21,3 en 2026 est le 22 avril) et ne couvre que 6 % de la surface. Elle reste l'outil d'information du public.
+- **La Météo des forêts comme déclencheur** : publiée de juin à septembre seulement, elle laisse de côté avril et mai (le premier jour à 21,3 en 2026 est le 22 avril) et ne couvre que 6 % de la surface l'été, 1 % sur toute la saison (2024-2025). Elle reste l'outil d'information du public.
 - **Cibler la cause comme levier principal** : elle est inconnue pour 64 % des feux graves. Parmi les causes connues, les travaux et la malveillance pèsent plus lourd chez les feux graves (49 % contre 21 %) : c'est un argument pour l'arrêté sur les travaux du palier extrême (R2), pas un indicateur mesurable.
 
 ## 3. Le dispositif proposé
@@ -48,55 +48,53 @@ Passer de 21,3 à 11,2 ajoute 47 jours par an pour 28 points de surface, soit en
 
 ## 4. Les objectifs SMART
 
-Chaque objectif est une **hypothèse à tester** : « en faisant X, l'indicateur passera de A à B d'ici telle date ». Chacun a :
+Les formulations (action, objectif, objectif SMART), la question et la décision de chaque objectif sont dans `kpi/objectifs.md`, section 3. Ici, chaque objectif est vérifié critère par critère. Le calcul des indicateurs, le bruit et les règles de lecture sont dans `kpi/02_fiches_indicateurs.md`.
 
-- un **indicateur de résultat**, qui dit si l'hypothèse est vraie ;
+Chaque objectif a :
+
+- un **indicateur de résultat**, qui dit si l'objectif est atteint ou raté ;
 - un **indicateur de mise en œuvre**, qui dit si l'action a bien été faite. Sans lui, un échec ne dit pas si c'est l'idée ou son exécution qui a manqué.
 
-### Objectif 1 · R1 · Diviser par 2 la surface brûlée les après-midi à risque
+Chaque cible est fixée **hors du bruit** : sans changement, elle a moins de 10 % de chances d'être atteinte, d'après l'historique 2022-2025.
 
-> En plaçant un groupe feux de forêt près du massif de 12 h à 19 h chaque jour où le FWI prévu atteint 21,3, le SDIS 77 ramènera la surface brûlée par après-midi de renfort de **787 m² (2022-2025) à 400 m² au plus**, sur la saison du 15 avril au 30 septembre 2027.
+### Objectif A · Q3 · R1 · Renforcer les jours où la surface brûle
 
-| Critère | Contenu |
-|---|---|
-| Spécifique | Une action (le renfort), un lieu (le massif), un créneau (12 h-19 h), un déclencheur (FWI prévu ≥ 21,3) |
-| Mesurable | Surface des feux partis de 13 h à 18 h un jour de FWI ≥ 21,3, divisée par le nombre de ces jours. Départ : 113 381 m² / 144 jours = 787 m² |
-| Atteignable | Le renfort raccourcit le délai d'attaque, ce qui réduit la surface des feux que l'on attrape tôt : c'est l'hypothèse « − 50 % » du ROI. Les jours sous 21,3, il brûle déjà 16 fois moins |
-| Réaliste | ≈ 45 jours par an, 80 k€ ; moins de 0,1 % du budget du SDIS |
-| Temporel | Saison 2027 (15 avril-30 septembre). Bilan le 31 octobre 2027 sur les relevés d'intervention (NexSIS), confirmé par la BDIFF 2027 |
-| Mise en œuvre | Renfort en place **au moins 95 % des jours** où le FWI prévu atteint 21,3 |
-
-**Pourquoi pas « 46 % → 30 % de feux graves l'après-midi » (version du pitch du 09/12) :** cette part a valu 17 % en 2024 et 8 % en 2025, sans aucune action. La cible aurait été atteinte par hasard. En rapportant la surface au nombre de jours à risque, l'indicateur ne dépend plus de la sévérité de l'année.
-
-**Limite :** l'indicateur varie beaucoup d'une année à l'autre (0 m² en 2024, 1 290 m² en 2022). Si 2027 compte moins de 10 feux l'après-midi de renfort, le verdict sera « tendance » et confirmé sur 2027-2028.
-
-### Objectif 2 · R2 · Aucun grand feu, même un jour extrême
-
-> En déclarant « jour extrême » tous les jours où le FWI prévu atteint 38, le SDIS 77 et la préfecture feront en sorte qu'**aucun feu ne dépasse 50 ha** dans le 77 en 2027 (1 960 ha en juillet 2026 ; aucun feu de plus de 5 ha de 2016 à 2025).
+Part de la surface brûlée partie un jour de renfort : de **1 % à au moins 60 %**, sans aucun jour de renfort sous 21,3.
 
 | Critère | Contenu |
 |---|---|
-| Spécifique | Un palier (extrême), un déclencheur (FWI ≥ 38), quatre mesures (second groupe, guet, arrêté travaux, sites fermés) |
-| Mesurable | Surface du plus gros feu de l'année dans le 77 |
-| Atteignable | Avant le feu du 12 juillet 2026, le FWI a dépassé 38 huit jours sur neuf (à partir du 4 juillet) : le palier aurait été actif bien avant le départ |
-| Réaliste | ≈ 11 jours par an, 55 k€ ; 36 jours (≈ 180 k€) dans une année comme 2026 |
-| Temporel | Année 2027, bilan au 31 octobre 2027 |
-| Mise en œuvre | Arrêté « jour extrême » pris **100 % des jours** où le FWI prévu atteint 38, au plus tard la veille à 18 h |
+| Spécifique | Un résultat (la part de la surface couverte par les jours de renfort), un déclencheur (FWI prévu de 21,3), une condition (aucun renfort sous 21,3) |
+| Mesurable | Surface des feux partis un jour de renfort / surface de tous les feux de la saison. Départ : 1 % avec la Météo des forêts de niveau 2 ou plus (524 m² sur 39 957 m², 65 feux de 2024-2025). Hors du bruit : avec l'ancien déclenchement, aucune saison simulée n'atteint 60 % (8 % au plus) |
+| Atteignable | Sur les mêmes feux de 2024-2025, le seuil de 21,3 aurait couvert 83 % ; sur 2022-2025, 67 %. Une saison au FWI atteint 60 % environ 6 fois sur 10 : le bilan est confirmé sur deux saisons |
+| Réaliste | Le nombre de jours dépend du FWI : 36 par an en moyenne sur 2022-2025, 79 en 2026. Le coût suit (section 5) |
+| Temporel | Saison 2027 (année civile, décision 015), bilan au 31 décembre 2027, confirmé sur 2027-2028 |
+| Mise en œuvre | Renfort en place **au moins 95 % des jours** où le FWI prévu atteint 21,3 ; **0 journée de renfort** sous 21,3 |
 
-**Limite :** sur une seule année, l'absence de grand feu peut tenir à la chance. C'est pourquoi l'indicateur de mise en œuvre compte autant que le résultat.
+### Objectif B · Q2 · R1 · Moins de feux qui deviennent graves l'après-midi
 
-### Objectif 3 · R3 · Tenir le budget en ne renforçant pas en dessous de 21,3
-
-> En ne déclenchant le renfort qu'à partir d'un FWI prévu de 21,3, le SDIS 77 tiendra le coût du dispositif à **140 k€ au plus en année normale** (330 k€ au plus dans une année comme 2026), voté avant le 1er juin 2027.
+Part des feux graves parmi les feux partis de 13 h à 18 h un jour à 21,3 ou plus : de **36 % à 15 % au plus**, sans hausse hors de ce créneau.
 
 | Critère | Contenu |
 |---|---|
-| Spécifique | Une règle (pas de renfort sous 21,3), un plafond de dépense |
-| Mesurable | Coût réel du dispositif 2027 (journées payées × coût par journée) ; nombre de journées de renfort payées un jour où le FWI prévu est sous 21,3 |
-| Atteignable | 45 × 1 800 € + 11 × 5 000 € ≈ 135 k€ en année moyenne ; 322 k€ avec les jours de 2026 |
-| Réaliste | Moins de 0,2 % du budget du SDIS. Renforcer aussi entre 11,2 et 21,3 coûterait 130 k€ de plus pour 18 k€ de pertes évitées |
-| Temporel | Budget voté avant le 1er juin 2027, bilan au 31 octobre 2027 |
-| Mise en œuvre | **0 journée de renfort** payée un jour où le FWI prévu est sous 21,3 |
+| Spécifique | Une population (les feux de l'après-midi un jour à risque), un seuil de gravité (1 000 m²), une condition (pas de hausse le matin et le soir) |
+| Mesurable | Feux de 1 000 m² ou plus / feux partis de 13 h à 18 h un jour où le FWI atteint 21,3. Départ : 36 % (8 sur 22, 2022-2025) ; hors créneau : 12 % (3 sur 26). Hors du bruit : sur 10 feux ou plus, 15 % n'est atteint par hasard que 7,3 % du temps au plus |
+| Atteignable | Le groupe placé près du massif raccourcit le délai d'attaque, ce qui empêche une partie des feux de dépasser 1 000 m². Cible ambitieuse : il faut diviser la part par plus de 2. Proposition de l'équipe, à valider avec le SDIS |
+| Réaliste | Le même groupe que l'objectif A, sans coût supplémentaire |
+| Temporel | Bilan au 31 décembre 2028, sur au moins 10 feux cumulés depuis 2027 (environ 5 par an) ; prolongé d'une saison s'il en manque |
+| Mise en œuvre | La même que l'objectif A |
+
+### Objectif C · Q3 · R2 · Aucun feu grave les jours extrêmes
+
+Part des jours extrêmes où un feu devient grave : de **17 % à 0**, sur au moins 15 jours extrêmes, avec un arrêté demandé chaque jour extrême.
+
+| Critère | Contenu |
+|---|---|
+| Spécifique | Un palier (extrême), un déclencheur (FWI prévu de 38), quatre mesures (second groupe, guet, arrêté sur les travaux, sites fermés) |
+| Mesurable | Jours extrêmes avec au moins un feu de 1 000 m² ou plus / jours extrêmes. Départ : 17 % (3 jours sur 18, 2022-2025). Hors du bruit : 0 sur 15 jours n'arrive par hasard que 6,5 % du temps |
+| Atteignable | Avant le feu du 12 juillet 2026, le FWI a dépassé 38 huit jours sur neuf : le palier aurait été actif avant le départ. Proposition de l'équipe, à valider avec le SDIS |
+| Réaliste | ≈ 11 jours par an, 55 k€. L'arrêté relève de la préfecture : l'objectif porte sur la demande du SDIS, pas sur la signature |
+| Temporel | Bilan au 31 décembre 2028, sur au moins 15 jours extrêmes cumulés depuis 2027 (0 à 36 par an sur 2022-2026) ; prolongé d'une saison s'il en manque |
+| Mise en œuvre | Arrêté demandé **100 % des jours** où le FWI prévu atteint 38, au plus tard la veille à 18 h |
 
 ## 5. Les recommandations et leur ROI
 
@@ -128,7 +126,7 @@ Chaque objectif est une **hypothèse à tester** : « en faisant X, l'indicateur
 | Valeur d'un hectare brûlé | 20 k€ | 10 à 40 k€ | Reconstitution 4 à 10 k€ par ha, services rendus par la forêt ≈ 970 € par ha et par an |
 | Catastrophe type 2026 | 50 M€ | — | 2 000 ha × 20 k€, plus ≈ 10 M€ de lutte. Aucun bilan officiel publié |
 | Fréquence | 1 fois tous les 30 ans | 20 à 50 ans | Aucun feu de plus de 5 ha en 2016-2025 |
-| Effet du renfort sur la surface | − 50 % | — | Hypothèse du groupe, testée par l'objectif 1 |
+| Effet du renfort sur la surface | − 50 % | — | Hypothèse du groupe, suivie par l'indicateur de contexte « surface par après-midi de renfort » (`kpi/02_fiches_indicateurs.md`, jeu v0) |
 | Effet sur le risque de catastrophe | R1 : − 10 % ; R2 : − 20 % | − 10 à − 30 % | Hypothèse du groupe, à confronter aux délais d'attaque NexSIS |
 
 ## 6. Limites
@@ -148,5 +146,7 @@ Chaque objectif est une **hypothèse à tester** : « en faisant X, l'indicateur
 | Pas d'heure dans l'analyse | Créneau 13 h-18 h au cœur de la réponse | 75 % des feux graves ; nouvelle colonne `heure_alerte` dans gold |
 | « ROI » = rapport de notes | ROI en euros, hypothèses affichées | Lisible par un financeur |
 | Pitch du 09/12 : objectif 1 « 46 % → 30 % » | « 787 → 400 m² par après-midi de renfort » | La part valait déjà 8 % en 2025 sans action |
+| Objectifs O1 à O3 (787 → 400 m² ; aucun feu de plus de 50 ha ; budget de 140 k€) | Objectifs A, B et C (`kpi/objectifs.md`, section 3) | O1 : cible atteinte sans action en 2023 et 2024 (48 et 0 m²). O2 : aucun feu de plus de 5 ha en 2016-2025, cible atteinte par hasard 9 ans sur 10. O3 : départ calculé par le plan lui-même, donc atteint dès qu'on l'applique ; le budget devient la condition de A. Les nouvelles cibles sont fixées hors du bruit (décision 015) |
+| Objectifs d'analyse « Mesurer, Comparer, Calculer, Chiffrer… d'ici le 11/12/2026 » | Retirés : ce sont les réponses aux questions Q1 à Q4 (section 2) | Une question reçoit une réponse, un objectif est atteint ou raté |
 | Pitch du 09/12 : R3 « 130 k€ économisés » | ≈ 110 k€ | 130 k€ était le coût évité ; il faut retirer les 18 k€ de pertes que ces jours auraient évitées |
-| Feu de juillet 2026 absent | Au centre du raisonnement (objectif 2, ROI) | C'est l'événement qui fait le risque |
+| Feu de juillet 2026 absent | Au centre du raisonnement (objectif C, ROI) | C'est l'événement qui fait le risque |
