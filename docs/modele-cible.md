@@ -1,7 +1,5 @@
 # Le modèle cible
 
-Dernière mise à jour : 2026-11-20
-
 Notre modèle de données local : ce qu'on prend dans chaque source, où on le range, et comment on a réglé les conflits entre sources. Le détail technique est dans `pipeline/CONCEPTION.md`, le dictionnaire des tables dans `data/gold/README.md`.
 
 ## 1. Le modèle
@@ -19,9 +17,9 @@ communes ──── feux_de_foret   suivi_journalier_departement   danger_jour
 
 | Table | Une ligne = | Questions |
 |---|---|---|
-| `feux_de_foret` | un feu de forêt | G1, G3 |
-| `suivi_journalier_departement` | un jour dans un département | G2, G4, G5 |
-| `danger_journalier_point_meteo` | un jour en un point de la grille Copernicus | G2, G5 |
+| `feux_de_foret` | un feu de forêt | Q1, Q2, Q3 |
+| `suivi_journalier_departement` | un jour dans un département | Q3, Q4 |
+| `danger_journalier_point_meteo` | un jour en un point de la grille Copernicus | Q3 |
 | `calendrier`, `departements`, `communes`, `points_meteo` | listes de référence | filtres et noms |
 
 ## 2. Ce qu'on prend dans chaque source
@@ -31,7 +29,7 @@ On ne garde que les colonnes qui servent au moins une question (minimisation).
 | Source | Colonne d'origine | Colonne cible | Table |
 |---|---|---|---|
 | BDIFF | `Année` + `Numéro` | `id_feu` | `feux_de_foret` |
-| BDIFF | `Date de première alerte` | `date` (le jour, sans l'heure) | `feux_de_foret` |
+| BDIFF | `Date de première alerte` | `date` (le jour) et `heure_alerte` (l'heure, 0 à 23) | `feux_de_foret` |
 | BDIFF | `Code INSEE`, `Nom de la commune` | `code_insee`, `nom` | `feux_de_foret`, `communes` |
 | BDIFF | `Département` | `code_departement` | `feux_de_foret` |
 | BDIFF | `Surface parcourue (m2)`, `Précision des surfaces` | `surface_m2`, `precision_surface` | `feux_de_foret` |

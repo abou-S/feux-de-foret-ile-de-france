@@ -1,7 +1,5 @@
 # La qualité de nos données, avec ISO/IEC 25012
 
-Dernière mise à jour : 2026-11-20
-
 La norme ISO/IEC 25012 ne donne pas de seuils tout faits : elle donne 15 caractéristiques pour décider nous-mêmes ce qu'est une donnée « de bonne qualité » pour notre usage. Notre usage : **aider le SDIS 77 à fixer un seuil de déclenchement et à placer ses moyens**.
 
 ## 1. Périmètre
