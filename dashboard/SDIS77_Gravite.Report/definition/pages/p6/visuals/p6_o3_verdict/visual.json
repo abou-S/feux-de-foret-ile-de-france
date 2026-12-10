@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p6_o3_verdict",
+  "position": {
+    "x": 856,
+    "y": 420,
+    "z": 11000,
+    "height": 94,
+    "width": 392,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Mise en œuvre : 0 journée de renfort payée un jour où le FWI prévu est sous 21,3.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#3E4A45"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mise en œuvre : à mesurer en 2027 · Verdict : à vérifier au 31/10/2027",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#3E4A45",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

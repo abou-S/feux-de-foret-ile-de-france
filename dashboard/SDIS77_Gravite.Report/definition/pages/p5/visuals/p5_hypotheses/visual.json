@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p5_hypotheses",
+  "position": {
+    "x": 848,
+    "y": 348,
+    "z": 8000,
+    "height": 252,
+    "width": 400,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Hypothèses (valeurs centrales)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#B5481A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1 ha brûlé = 20 000 €",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Une catastrophe de 50 M€ tous les 30 ans",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Le renfort divise par 2 la surface des feux qu'il couvre",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Risque de catastrophe : − 10 % avec R1, − 20 % avec R2",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Journée de renfort 12 h-19 h : 1 800 € ; surcoût d'un jour extrême : 5 000 €",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

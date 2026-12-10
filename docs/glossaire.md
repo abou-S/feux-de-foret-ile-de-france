@@ -1,7 +1,5 @@
 # Glossaire — Île-de-France
 
-Dernière mise à jour : 2026-11-20
-
 Les termes sont classés par ordre alphabétique, une section par terme. Toute modification passe par un ticket et une pull request relue par le chef de projet. On ne supprime jamais un terme : on le marque « obsolète », avec la raison et la date.
 
 ## Choisir la définition de référence
@@ -15,6 +13,21 @@ Quand deux sources ou deux personnes ne donnent pas le même sens à un terme :
 Exemple : « départ de feu » et « feu de végétation » ne comptent pas la même chose. La définition de référence est celle de la BDIFF, un feu de forêt (décision 006) ; les feux de végétation des statistiques SIS ne sont pas chargés dans l'entrepôt.
 
 Chaque entrée indique aussi son **registre** (terme technique, métier, administratif, acronyme, nom propre, convention du projet), son **contexte d'usage** et ses **synonymes**.
+
+## Après-midi de renfort
+
+- **Définition :** Un jour où le FWI max du 77 atteint 21,3, entre 13 h et 18 h : le créneau où partent 75 % des feux graves.
+- **Sources et colonnes :** Gold : `suivi_journalier_departement.fwi_max` (le jour), `feux_de_foret.heure_alerte` et `fwi_max_departement` (les feux).
+- **Divergences :** L'heure de la BDIFF est celle de l'alerte, pas de l'éclosion ; le renfort couvre 12 h-19 h pour garder une heure de marge.
+- **Règle retenue :** Décision 011 ; colonne calculée `apres_midi_renfort` (modèle du tableau de bord, `dashboard/SDIS77_Gravite.SemanticModel/`).
+- **Unité ou granularité :** Un jour ; l'indicateur de contexte « surface par après-midi de renfort » s'exprime en m² brûlés par après-midi de renfort.
+- **Exemple :** 2022-2025 : 144 après-midi de renfort, 113 381 m² brûlés, soit 787 m² par après-midi.
+- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Origine de la définition :** Convention du projet.
+- **Registre :** convention du projet
+- **Contexte d'usage :** objectif B, Q2, Q3
+- **Synonymes, antonymes, à distinguer :** à distinguer : jour de renfort (toute la journée)
+- **Ajouté par :** Harold, 2026-12-10
 
 ## BSPP (Brigade de sapeurs-pompiers de Paris)
 
@@ -42,7 +55,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de la variable Build-up index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien de l'indice Forêt-Météo)
-- **Contexte d'usage :** fichiers Copernicus (`fbupinx`), question G5
+- **Contexte d'usage :** fichiers Copernicus (`fbupinx`), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : BUI, indice d'accumulation, ICD (indice de combustible disponible) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -102,7 +115,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Drought code sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`drtcode`), question G5
+- **Contexte d'usage :** fichiers Copernicus (`drtcode`), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : DC, indice de sécheresse (IS chez Météo-France)
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -117,7 +130,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Duff moisture code sur la fiche Copernicus CEMS, complétée par l'extrait fourni dans la conversation.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`dufmcode`), question G5
+- **Contexte d'usage :** fichiers Copernicus (`dufmcode`), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : DMC, indice d'humus (IH chez Météo-France)
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -132,7 +145,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier
 - **Origine de la définition :** Documentation Copernicus CEMS.
 - **Registre :** nom de variable technique
-- **Contexte d'usage :** fichiers Copernicus, question G5
+- **Contexte d'usage :** fichiers Copernicus, Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : DSR, Daily Severity Rating, indice de sévérité journalière
 - **Ajouté par :** Daryl William Fabo, 2026-11-19.
 
@@ -166,6 +179,21 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Synonymes, antonymes, à distinguer :** synonyme : feu d'espace naturel. À distinguer : feu de forêt (qui en est une partie)
 - **Ajouté par :** Aboubacrine Seck, 2026-11-17
 
+## Feu grave
+
+- **Définition :** Un feu de forêt de 1 000 m² ou plus.
+- **Sources et colonnes :** BDIFF, « Surface parcourue (m2) » ; gold `feux_de_foret.surface_m2`, colonne calculée `grave`.
+- **Divergences :** Aucune définition officielle. 1 000 m² (0,1 ha) est choisi parce que ces feux, 32 % du total, font 98 % de la surface brûlée du 77.
+- **Règle retenue :** Décision 010.
+- **Unité ou granularité :** Un feu.
+- **Exemple :** 2025-05-16, Fontainebleau, 30 000 m² : feu grave. 2016-03-22, 60 m² : petit feu.
+- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Origine de la définition :** Convention du projet.
+- **Registre :** convention du projet
+- **Contexte d'usage :** Q1, Q2, objectif B
+- **Synonymes, antonymes, à distinguer :** à distinguer : grand feu (plus de 50 ha, indicateur de contexte de l'objectif C)
+- **Ajouté par :** Harold, 2026-12-10
+
 ## Fine Fuel Moisture Code (FFMC / `ffmcode`) — Indice d'humidité des combustibles fins
 
 - **Définition :** Indicateur de l'humidité des éléments végétaux fins proches de la surface, comme les aiguilles, feuilles mortes et petites brindilles, qui peuvent s'enflammer rapidement.
@@ -177,7 +205,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Fine fuel moisture code sur la fiche Copernicus CEMS et extrait détaillé fourni dans la conversation.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`ffmcode`), question G5
+- **Contexte d'usage :** fichiers Copernicus (`ffmcode`), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : FFMC, ICL (indice de combustible léger) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -192,7 +220,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Fire danger index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique
-- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), question G5
+- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonyme : FDI, indice de danger d'incendie (système différent du FWI, à vérifier)
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -201,13 +229,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indicateur météorologique synthétisant notamment la propagation initiale potentielle et l'accumulation de sécheresse pour décrire l'intensité potentielle d'un feu.
 - **Sources et colonnes :** Copernicus CEMS, variable affichée Fire weather index, variable technique dans les fichiers GRIB2 : `fwinx`.
 - **Divergences :** Le FWI est une valeur d'indice ; il ne doit pas être confondu avec un incendie constaté ni être directement interprété comme l'un des niveaux de la Météo des forêts sans règle de correspondance validée.
-- **Règle retenue :** Proposition : conserver le FWI numérique comme indicateur distinct ; modalités d'éventuelle catégorisation à décider. Lien vers le journal à ajouter.
+- **Règle retenue :** FWI numérique conservé tel quel ; on utilise le maximum des points du 77 et les classes EFFIS comme paliers (11,2, 21,3, 38), décisions 008 et 011.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
 - **Exemple :** 
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Fire weather index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`fwinx`), seuil de déclenchement (décision 008), questions G2 à G5
+- **Contexte d'usage :** fichiers Copernicus (`fwinx`), seuil de déclenchement (décision 008), Q3, Q4
 - **Synonymes, antonymes, à distinguer :** synonymes : FWI, IFM (indice Forêt-Météo) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -236,14 +264,14 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier
 - **Origine de la définition :** Documentation Copernicus CEMS.
 - **Registre :** nom de variable technique
-- **Contexte d'usage :** fichiers Copernicus, question G5
+- **Contexte d'usage :** fichiers Copernicus, Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : ISI, Initial Spread Index, IPI (indice de propagation initiale) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-19.
 
 ## Jour avec feu
 
 - **Définition :** jour où au moins un départ de feu a eu lieu dans le département.
-- **Sources et colonnes :** BDIFF (« Date de première alerte », Département). Pas dans les sources : c'est un terme du groupe pour la question G2.
+- **Sources et colonnes :** BDIFF (« Date de première alerte », Département). Pas dans les sources : c'est un terme du groupe pour l'ancienne question G2, qui n'est plus utilisée.
 - **Divergences :** la date de la Météo des forêts est celle de la publication, en UTC. L'indice du lendemain est publié la veille. Il faut fixer à quel jour du feu on rattache quel niveau.
 - **Règle retenue :** à décider (voir décision 002 du journal).
 - **Unité ou granularité :** un jour × un département.
@@ -251,9 +279,39 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** proposé
 - **Origine de la définition :** proposition du groupe.
 - **Registre :** convention du projet
-- **Contexte d'usage :** question G2, colonne `jour_avec_feu` de l'entrepôt
+- **Contexte d'usage :** colonne `jour_avec_feu` de l'entrepôt
 - **Synonymes, antonymes, à distinguer :** synonyme : jour de départ de feu. Antonyme : jour sans feu. Vide quand on ne sait pas (BSPP, 2026)
 - **Ajouté par :** Aboubacrine Seck, 2026-11-17
+
+## Jour de renfort
+
+- **Définition :** Un jour où le dispositif renforcé est déclenché. En 2027 : un jour où le FWI prévu dans le 77 atteint 21,3 (classe EFFIS « élevé »). Pour la situation de référence : un jour où la Météo des forêts atteint le niveau 2 ou plus.
+- **Sources et colonnes :** Gold `suivi_journalier_departement.fwi_max` et `niveau_mdf_j1`, `feux_de_foret.fwi_max_departement` et `niveau_mdf_j1` ; en 2027, `suivi_dispositif_2027.csv` (`fwi_prevu`, `renfort_active`).
+- **Divergences :** Le déclenchement réel du SDIS 77 n'est pas connu jour par jour ; la référence le reconstitue à partir de la Météo des forêts. Un jour où la Météo des forêts n'est pas publiée (avril-mai notamment) compte comme un jour sans renfort.
+- **Règle retenue :** Décisions 011 et 015.
+- **Unité ou granularité :** Un jour, dans le 77.
+- **Exemple :** 2022-2025 : 144 jours à 21,3 ou plus ; 2025 : 22 jours de niveau 2 ou plus à la Météo des forêts.
+- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Origine de la définition :** Convention du projet.
+- **Registre :** convention du projet
+- **Contexte d'usage :** objectifs A et B, recommandation R1
+- **Synonymes, antonymes, à distinguer :** à distinguer : après-midi de renfort (le créneau 13 h-18 h de ce jour) ; jour extrême (palier au-dessus)
+- **Ajouté par :** Aboubacrine Seck, 2026-12-11
+
+## Jour extrême
+
+- **Définition :** Un jour où le FWI prévu dans le 77 atteint 38 (classe EFFIS « très élevé ») : le palier extrême du dispositif est déclenché.
+- **Sources et colonnes :** Gold `suivi_journalier_departement.fwi_max` ; en 2027, `suivi_dispositif_2027.csv` (`fwi_prevu`, `extreme_active`).
+- **Divergences :** La Météo des forêts a ses propres niveaux (1 à 4) ; il n'existe pas de correspondance officielle avec le FWI (décision 009).
+- **Règle retenue :** Décision 011.
+- **Unité ou granularité :** Un jour, dans le 77.
+- **Exemple :** 2026 : 36 jours extrêmes, dont 8 des 9 jours avant le feu du 12 juillet.
+- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Origine de la définition :** Classe EFFIS du FWI, puis décision du groupe.
+- **Registre :** convention du projet
+- **Contexte d'usage :** recommandation R2, objectif C
+- **Synonymes, antonymes, à distinguer :** à distinguer : niveau 4 « très élevé » de la Météo des forêts
+- **Ajouté par :** Harold, 2026-12-10
 
 ## Météo des forêts
 
@@ -266,7 +324,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Message de commande du SDIS ; absence de définition équivalente identifiée sur la fiche Copernicus.
 - **Registre :** nom propre (produit Météo-France)
-- **Contexte d'usage :** commande du SDIS, question G2
+- **Contexte d'usage :** commande du SDIS, Q3
 - **Synonymes, antonymes, à distinguer :** synonymes : MdF, carte du danger feux. À distinguer : Vigilance météo, indicateurs opérationnels envoyés aux SDIS
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -285,15 +343,60 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Synonymes, antonymes, à distinguer :** synonymes : niveau, classe de danger. Valeurs : faible, modéré, élevé, très élevé (vert, jaune, orange, rouge)
 - **Ajouté par :** Aboubacrine Seck, 2026-11-17
 
+## Palier
+
+- **Définition :** Un des trois niveaux du dispositif, choisi la veille selon le FWI prévu : vigilance (11,2 à 21,3), renfort (21,3 ou plus), extrême (38 ou plus).
+- **Sources et colonnes :** Gold `fwi_max` ; colonne calculée `palier_fwi` (modèle du tableau de bord, `dashboard/SDIS77_Gravite.SemanticModel/`).
+- **Divergences :** Les bornes sont celles des classes EFFIS ; la Météo des forêts utilise une autre échelle.
+- **Règle retenue :** Décision 011.
+- **Unité ou granularité :** Un jour, dans le 77.
+- **Exemple :** 2022-2026, en moyenne par an : 43 jours de vigilance, 45 de renfort, 11 extrêmes.
+- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Origine de la définition :** Classes EFFIS, puis décision du groupe.
+- **Registre :** convention du projet
+- **Contexte d'usage :** Q3, recommandations R1 à R3
+- **Synonymes, antonymes, à distinguer :** à distinguer : niveau de danger (Météo des forêts), seuil de déclenchement
+- **Ajouté par :** Harold, 2026-12-10
+
+## Règle de lecture
+
+- **Définition :** Règle fixée avant de regarder les résultats, qui dit à quelle condition on conclut qu'un objectif est atteint, raté, ou que les données ne permettent pas de trancher. Elle fixe un volume minimum (feux, jours, hectares) pour que la cible ne puisse pas être atteinte par hasard plus de 10 fois sur 100.
+- **Sources et colonnes :** Calcul : `docs/analyse/gravite_et_roi.py` (loi binomiale pour une part de feux ou de jours, tirage au sort de saisons pour une part de surface).
+- **Divergences :** Aucune.
+- **Règle retenue :** Décision 015.
+- **Unité ou granularité :** Un objectif.
+- **Exemple :** Objectif C : verdict seulement avec au moins 15 jours extrêmes cumulés ; en dessous, bilan prolongé d'une saison.
+- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Origine de la définition :** Cours de KPI (plan d'attribution, « règle de lecture »), précisée par le groupe.
+- **Registre :** convention du projet
+- **Contexte d'usage :** objectifs A, B et C, fiches indicateurs
+- **Synonymes, antonymes, à distinguer :** à distinguer : seuil d'alerte (signal d'action, pas critère de verdict) ; cible (valeur visée par l'objectif)
+- **Ajouté par :** Aboubacrine Seck, 2026-12-11
+
+## ROI (retour sur investissement)
+
+- **Définition :** Pertes évitées divisées par le coût d'une mesure, sur un an. Dans le pitch : « pour 1 € investi, x € de pertes évitées ».
+- **Sources et colonnes :** Calcul du projet : jours par palier (gold) × coût d'une journée ; pertes évitées = surface et risque de catastrophe × valeur (hypothèses, `kpi/05_objectifs_smart_et_roi.md` §5).
+- **Divergences :** Les montants dépendent d'hypothèses (valeur d'un hectare, coût et fréquence d'une catastrophe) ; seul le classement des paliers est robuste.
+- **Règle retenue :** Décision 012.
+- **Unité ou granularité :** Sans unité (€ évités pour 1 € investi), par an.
+- **Exemple :** Renfort : 210 k€ évités pour 80 k€, soit 2,6 € pour 1 €.
+- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Origine de la définition :** Définition usuelle en gestion, appliquée par le groupe.
+- **Registre :** terme de gestion ; acronyme
+- **Contexte d'usage :** Q4, recommandations R1 à R3
+- **Synonymes, antonymes, à distinguer :** synonyme : gain pour 1 € ; à distinguer : l'ancien « ROI » du premier tableau de bord, rapport de notes sans euros
+- **Ajouté par :** Harold, 2026-12-10
+
 ## Saison de feux
 
 - **Définition :** période de l'année où le risque de feu est suivi et où le dispositif peut être renforcé.
 - **Sources et colonnes :** Météo des forêts (date), BDIFF (Date de première alerte).
 - **Divergences :** la Météo des forêts est publiée à partir du 3 juin jusqu'en septembre (2024 et 2025), du 28/05 au 05/10 en 2026. Les feux du 77 en 2025 vont d'avril à novembre. La direction parle d'été, et aussi de printemps.
-- **Règle retenue :** à décider.
+- **Règle retenue :** pour les indicateurs des objectifs A, B et C, la saison est l'année civile (1er janvier-31 décembre) : tous les feux de l'année comptent, y compris ceux d'avril-mai et d'automne (décision 015).
 - **Unité ou granularité :** une période de dates.
 - **Exemple :** MdF 2025 : du 03/06/2025 au 30/09/2025.
-- **Statut :** à vérifier
+- **Statut :** validé pour les indicateurs (décision 015, à valider par l'équipe)
 - **Origine de la définition :** fichiers des archives et présentation PDF de Météo-France.
 - **Registre :** langage métier
 - **Contexte d'usage :** commande du SDIS (« printemps et été »), période de l'indice
@@ -311,7 +414,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier
 - **Origine de la définition :** mail de la direction du SDIS 77.
 - **Registre :** terme métier ; décision
-- **Contexte d'usage :** question G2, curseur du tableau de bord
+- **Contexte d'usage :** Q3, courbe des seuils du tableau de bord
 - **Synonymes, antonymes, à distinguer :** synonymes : seuil d'alerte, niveau de déclenchement, N dans les fiches
 - **Ajouté par :** Aboubacrine Seck, 2026-11-17
 
@@ -326,6 +429,6 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** à vérifier.
 - **Origine de la définition :** Description de Spread component sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système américain)
-- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), question G5
+- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), Q3 (composante du FWI)
 - **Synonymes, antonymes, à distinguer :** synonymes : SC, composante de propagation
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.

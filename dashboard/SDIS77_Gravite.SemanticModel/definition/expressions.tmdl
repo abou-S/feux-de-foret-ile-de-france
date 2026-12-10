@@ -1,0 +1,9 @@
+expression DossierGold = "C:\Users\harro\Desktop\feux-de-foret-ile-de-france\data\gold\csv\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a7bfe923-0c72-5347-abb0-d8c250fd1ec8
+
+	annotation PBI_ResultType = Text
+
+expression DossierModeles = "C:\Users\harro\Desktop\feux-de-foret-ile-de-france\dashboard\modeles\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b039a9c5-92bc-4141-a228-a5a702e1d096
+
+	annotation PBI_ResultType = Text

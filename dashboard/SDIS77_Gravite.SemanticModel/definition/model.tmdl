@@ -1,0 +1,22 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DossierGold", "feux_de_foret", "suivi_journalier_departement", "calendrier", "departements", "communes", "suivi_dispositif_2027", "_Mesures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table feux_de_foret
+ref table suivi_journalier_departement
+ref table calendrier
+ref table departements
+ref table communes
+ref table suivi_dispositif_2027
+ref table 'Seuil FWI'
+ref table _Mesures

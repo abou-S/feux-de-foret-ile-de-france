@@ -1,7 +1,5 @@
 # Les données personnelles
 
-Dernière mise à jour : 2026-11-20
-
 Une donnée personnelle est une information qui permet d'identifier une personne, directement (nom, adresse) ou indirectement (en croisant plusieurs informations). On a vérifié chaque source qu'on utilise.
 
 ## Source par source

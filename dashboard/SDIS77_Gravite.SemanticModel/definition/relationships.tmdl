@@ -1,0 +1,19 @@
+relationship cbbf6776-0c98-5924-b78b-b7746cea3558
+	fromColumn: feux_de_foret.date
+	toColumn: calendrier.date
+
+relationship 931b0b4e-6d66-5762-83f0-36073b802674
+	fromColumn: suivi_journalier_departement.date
+	toColumn: calendrier.date
+
+relationship 8c0a6baa-df31-53cd-a305-6b587b559fe0
+	fromColumn: feux_de_foret.code_departement
+	toColumn: departements.code_departement
+
+relationship 96095584-6c79-5144-8da9-70adb04b7c7e
+	fromColumn: suivi_journalier_departement.code_departement
+	toColumn: departements.code_departement
+
+relationship 70091704-7df7-5282-9f89-ddd359d8588a
+	fromColumn: feux_de_foret.code_insee
+	toColumn: communes.code_insee

@@ -19,7 +19,7 @@ Liens :
 | Clés disponibles | `Année`, `Numéro` (code département, ou « BSPP », « BMPM ») : jointure possible seulement au grain département × année |
 | Données personnelles | Aucune : comptages agrégés |
 | Licence | Licence Ouverte (code « fr-lo ») |
-| Questions servies | Aucune complètement. Contexte pour G4 seulement |
+| Questions servies | Aucune des questions Q1 à Q4 |
 
 ## Schéma de données (71 colonnes)
 

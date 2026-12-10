@@ -1,0 +1,183 @@
+table feux_de_foret
+	lineageTag: 4627c284-9e56-532c-8e51-6bec96c0b1a5
+
+	column id_feu
+		dataType: string
+		lineageTag: 81038b30-a340-5462-96a2-55401a6489a1
+		summarizeBy: none
+		sourceColumn: id_feu
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 93149c2d-0533-5b2a-aa15-61f990304e05
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column code_insee
+		dataType: string
+		lineageTag: 16b1b4c9-6a31-569f-aff5-4a97f5e20d85
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = User
+
+	column code_departement
+		dataType: string
+		lineageTag: b2f2c1b8-44ce-5f89-adbc-4d5fcc36cf2a
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = User
+
+	column surface_m2
+		dataType: int64
+		formatString: 0
+		lineageTag: 365f8626-580d-5ab3-b495-35bcf66d06dc
+		summarizeBy: none
+		sourceColumn: surface_m2
+
+		annotation SummarizationSetBy = User
+
+	column precision_surface
+		dataType: string
+		lineageTag: ce1f53ea-3103-5440-93c8-109d62463e6e
+		summarizeBy: none
+		sourceColumn: precision_surface
+
+		annotation SummarizationSetBy = User
+
+	column cause
+		dataType: string
+		lineageTag: 434cd7ac-0242-5b05-8522-fe4c5d473385
+		summarizeBy: none
+		sourceColumn: cause
+
+		annotation SummarizationSetBy = User
+
+	column niveau_mdf_j1
+		dataType: int64
+		formatString: 0
+		lineageTag: 38c6ab87-54a2-5549-a268-888b601247cc
+		summarizeBy: none
+		sourceColumn: niveau_mdf_j1
+
+		annotation SummarizationSetBy = User
+
+	column fwi_departement
+		dataType: double
+		lineageTag: d2ad8fd9-73d8-593c-811d-f677bf19dd06
+		summarizeBy: none
+		sourceColumn: fwi_departement
+
+		annotation SummarizationSetBy = User
+
+	column heure_alerte
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f370af0-a0bc-5381-a5d4-70c433e17bdd
+		summarizeBy: none
+		sourceColumn: heure_alerte
+
+		annotation SummarizationSetBy = User
+
+	column fwi_max_departement
+		dataType: double
+		lineageTag: cc97b055-12be-500c-af39-746ce9fb097d
+		summarizeBy: none
+		sourceColumn: fwi_max_departement
+
+		annotation SummarizationSetBy = User
+
+	column annee = YEAR ( feux_de_foret[date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: c1fd784b-e85e-5eb5-a60e-3bc23cffdd9f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column grave = feux_de_foret[surface_m2] >= 1000
+		dataType: boolean
+		lineageTag: 92b54698-6d87-5339-a166-c31effd13b35
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column creneau =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( feux_de_foret[heure_alerte] ), "Inconnu",
+			    feux_de_foret[heure_alerte] < 13, "Matin (0 h-13 h)",
+			    feux_de_foret[heure_alerte] < 18, "Après-midi (13 h-18 h)",
+			    "Soir (18 h-24 h)"
+			)
+		dataType: string
+		lineageTag: b483555d-0ca7-5352-acf4-f4502951f354
+		summarizeBy: none
+		sortByColumn: creneau_ordre
+
+		annotation SummarizationSetBy = User
+
+	column creneau_ordre =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( feux_de_foret[heure_alerte] ), 9,
+			    feux_de_foret[heure_alerte] < 13, 1,
+			    feux_de_foret[heure_alerte] < 18, 2,
+			    3
+			)
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1982b023-708b-5f54-94b3-9289bfde2f18
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column palier_fwi =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( feux_de_foret[fwi_max_departement] ), "FWI inconnu (avant 2022)",
+			    feux_de_foret[fwi_max_departement] >= 38, "3 · Extrême (≥ 38)",
+			    feux_de_foret[fwi_max_departement] >= 21.3, "2 · Renfort (21,3 à 38)",
+			    feux_de_foret[fwi_max_departement] >= 11.2, "1 · Vigilance (11,2 à 21,3)",
+			    "0 · Faible (< 11,2)"
+			)
+		dataType: string
+		lineageTag: 1741fb4f-dfa2-5bd0-9a04-8dac76bb31f3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column apres_midi_renfort =
+			    NOT ISBLANK ( feux_de_foret[fwi_max_departement] )
+			        && feux_de_foret[fwi_max_departement] >= 21.3
+			        && feux_de_foret[heure_alerte] >= 13
+			        && feux_de_foret[heure_alerte] < 18
+		dataType: boolean
+		lineageTag: 03071216-3022-5d1b-9780-87d0fd1e7286
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition feux_de_foret = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierGold & "feux_de_foret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {
+				        {"id_feu", type text}, {"date", type date}, {"code_insee", type text}, {"code_departement", type text},
+				        {"surface_m2", Int64.Type}, {"precision_surface", type text}, {"cause", type text}, {"niveau_mdf_j1", Int64.Type},
+				        {"fwi_departement", type number}, {"heure_alerte", Int64.Type}, {"fwi_max_departement", type number}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

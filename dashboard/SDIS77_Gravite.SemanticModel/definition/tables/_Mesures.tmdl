@@ -1,0 +1,424 @@
+table _Mesures
+	lineageTag: 78d56aa7-0e31-5bcd-9ac0-7e5f27a368d7
+
+	measure 'Nb feux' = COUNTROWS ( feux_de_foret )
+		formatString: #,0
+		displayFolder: 1 Feux
+		lineageTag: ef2c3edb-21c5-57b8-9a00-b6b237784bde
+
+	measure 'Surface (ha)' = DIVIDE ( SUM ( feux_de_foret[surface_m2] ), 10000 )
+		formatString: 0.0
+		displayFolder: 1 Feux
+		lineageTag: 9a2b0252-1d2e-5009-abc1-87b1526f1a7e
+
+	measure 'Nb feux graves' = CALCULATE ( [Nb feux], feux_de_foret[grave] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Feux
+		lineageTag: 36208e6e-5ebf-59a9-80bc-bb694a4cbe9c
+
+	measure 'Part de feux graves' = DIVIDE ( [Nb feux graves], [Nb feux] )
+		formatString: 0%
+		displayFolder: 1 Feux
+		lineageTag: a0cadede-ddb3-5418-a527-fce3550d5e51
+
+	measure 'Part de la surface' =
+			DIVIDE (
+			    SUM ( feux_de_foret[surface_m2] ),
+			    CALCULATE (
+			        SUM ( feux_de_foret[surface_m2] ),
+			        REMOVEFILTERS (
+			            feux_de_foret[creneau], feux_de_foret[creneau_ordre],
+			            feux_de_foret[palier_fwi], feux_de_foret[grave]
+			        )
+			    )
+			)
+		formatString: 0%
+		displayFolder: 1 Feux
+		lineageTag: bf811f57-5e10-54cc-9d8f-d860a3799e05
+
+	measure 'Répartition des feux graves' =
+			DIVIDE (
+			    [Nb feux graves],
+			    CALCULATE ( [Nb feux graves], REMOVEFILTERS ( feux_de_foret[creneau], feux_de_foret[creneau_ordre] ) )
+			)
+		formatString: 0%
+		displayFolder: 1 Feux
+		lineageTag: 28fe7cdb-44bf-5533-83e3-77cf54a61b98
+
+	measure 'Part de la surface des 10 % plus grands feux' =
+			VAR k = ROUND ( [Nb feux] * 0.1, 0 )
+			VAR plus_grands = TOPN ( k, feux_de_foret, feux_de_foret[surface_m2], DESC )
+			RETURN
+			    DIVIDE ( SUMX ( plus_grands, feux_de_foret[surface_m2] ), SUM ( feux_de_foret[surface_m2] ) )
+		formatString: 0%
+		displayFolder: 1 Feux
+		lineageTag: 3c05e649-52e8-54dc-89fc-ef07fb0ad2cd
+
+	measure 'Part de la surface des feux graves' = DIVIDE ( CALCULATE ( SUM ( feux_de_foret[surface_m2] ), feux_de_foret[grave] = TRUE () ), SUM ( feux_de_foret[surface_m2] ) )
+		formatString: 0%
+		displayFolder: 1 Feux
+		lineageTag: 73c18968-921f-5490-8491-051c2776362a
+
+	measure 'Plus gros feu (ha)' = DIVIDE ( MAX ( feux_de_foret[surface_m2] ), 10000 )
+		formatString: 0.0
+		displayFolder: 1 Feux
+		lineageTag: 3a4a8513-6031-5890-b2ff-90ce320caa9a
+
+	measure 'Années avec FWI' =
+			CALCULATE (
+			    DISTINCTCOUNT ( suivi_journalier_departement[annee] ),
+			    NOT ISBLANK ( suivi_journalier_departement[fwi_max] )
+			)
+		formatString: #,0
+		displayFolder: 2 Jours de danger
+		lineageTag: 8175518a-04e0-50b5-898c-9a010f382560
+
+	measure 'Jours de vigilance' =
+			CALCULATE (
+			    COUNTROWS ( suivi_journalier_departement ),
+			    suivi_journalier_departement[fwi_max] >= 11.2,
+			    suivi_journalier_departement[fwi_max] < 21.3
+			)
+		formatString: #,0
+		displayFolder: 2 Jours de danger
+		lineageTag: 79787012-abe0-571b-96c3-82682b0809e3
+
+	measure 'Jours de renfort' = CALCULATE ( COUNTROWS ( suivi_journalier_departement ), suivi_journalier_departement[fwi_max] >= 21.3 )
+		formatString: #,0
+		displayFolder: 2 Jours de danger
+		lineageTag: 460478b7-d002-5bcb-8b1f-4546e7edf151
+
+	measure 'Jours extrêmes' = CALCULATE ( COUNTROWS ( suivi_journalier_departement ), suivi_journalier_departement[fwi_max] >= 38 )
+		formatString: #,0
+		displayFolder: 2 Jours de danger
+		lineageTag: 729e86f0-9c32-539c-91c4-57ff528db961
+
+	measure 'Jours de vigilance par an' = DIVIDE ( CALCULATE ( [Jours de vigilance], REMOVEFILTERS ( calendrier ) ), CALCULATE ( [Années avec FWI], REMOVEFILTERS ( calendrier ) ) )
+		formatString: 0.0
+		displayFolder: 2 Jours de danger
+		lineageTag: 6d8dc65e-692a-5a47-97ac-cfd11adfc699
+
+	measure 'Jours de renfort par an' = DIVIDE ( CALCULATE ( [Jours de renfort], REMOVEFILTERS ( calendrier ) ), CALCULATE ( [Années avec FWI], REMOVEFILTERS ( calendrier ) ) )
+		formatString: 0.0
+		displayFolder: 2 Jours de danger
+		lineageTag: b36ceced-77c1-554a-9bf7-2e1f5c581d31
+
+	measure 'Jours extrêmes par an' = DIVIDE ( CALCULATE ( [Jours extrêmes], REMOVEFILTERS ( calendrier ) ), CALCULATE ( [Années avec FWI], REMOVEFILTERS ( calendrier ) ) )
+		formatString: 0.0
+		displayFolder: 2 Jours de danger
+		lineageTag: 493d8d32-1fbf-5253-9f84-6f7d56bd00dc
+
+	measure 'Seuil choisi' = SELECTEDVALUE ( 'Seuil FWI'[Seuil FWI] )
+		formatString: 0.0
+		displayFolder: 3 Courbe des seuils
+		lineageTag: dac33e51-26a7-5199-964d-8a7501093290
+
+	measure 'Jours par an au seuil' =
+			VAR s = [Seuil choisi]
+			RETURN
+			    DIVIDE (
+			        CALCULATE (
+			            COUNTROWS ( suivi_journalier_departement ),
+			            suivi_journalier_departement[fwi_max] >= s,
+			            suivi_journalier_departement[annee] <= 2025
+			        ),
+			        CALCULATE ( [Années avec FWI], suivi_journalier_departement[annee] <= 2025 )
+			    )
+		formatString: 0.0
+		displayFolder: 3 Courbe des seuils
+		lineageTag: 98ca4c49-78ce-5a7f-a7da-e6891d295a2f
+
+	measure 'Part de la surface couverte au seuil' =
+			VAR s = [Seuil choisi]
+			RETURN
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( feux_de_foret[surface_m2] ),
+			            NOT ISBLANK ( feux_de_foret[fwi_max_departement] ),
+			            feux_de_foret[fwi_max_departement] >= s
+			        ),
+			        CALCULATE ( SUM ( feux_de_foret[surface_m2] ), NOT ISBLANK ( feux_de_foret[fwi_max_departement] ) )
+			    )
+		formatString: 0%
+		displayFolder: 3 Courbe des seuils
+		lineageTag: c61967a3-1155-5b1c-86ee-b2e66ee42ad4
+
+	measure 'Part de la surface des après-midi de renfort' =
+			DIVIDE (
+			    CALCULATE ( SUM ( feux_de_foret[surface_m2] ), feux_de_foret[apres_midi_renfort] = TRUE () ),
+			    CALCULATE ( SUM ( feux_de_foret[surface_m2] ), NOT ISBLANK ( feux_de_foret[fwi_max_departement] ) )
+			)
+		formatString: 0%
+		displayFolder: 3 Courbe des seuils
+		lineageTag: 83afaf09-0b5a-5b8d-867f-4797f4d9df07
+
+	measure 'Heures à risque par an' =
+			CALCULATE (
+			    DIVIDE ( [Jours de renfort], [Années avec FWI] ),
+			    REMOVEFILTERS ( calendrier ),
+			    suivi_journalier_departement[annee] <= 2025
+			) * 5
+		formatString: #,0
+		displayFolder: 3 Courbe des seuils
+		lineageTag: 8a1c0f87-60b1-568b-875d-20509defe9b2
+
+	measure 'H Coût jour renfort 12-19 h' = 1800
+		formatString: #,0" €"
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: d00e75bf-954f-50de-b1d9-489ab88d9c49
+
+	measure 'H Coût jour renfort 24 h' = 3000
+		formatString: #,0" €"
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: bdb9928a-5cd7-5352-9aba-f651430eb0f7
+
+	measure 'H Surcoût jour extrême' = 5000
+		formatString: #,0
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: 9414fe7e-7b82-506f-baed-832368364757
+
+	measure 'H Valeur ha' = 20000
+		formatString: #,0" €"
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: 74505007-86f0-5e75-b204-1fea999f15da
+
+	measure 'H Coût catastrophe' = 50000000
+		formatString: #,0" €"
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: 3ae7deeb-fcd7-522c-b5a4-bcf01153d5f5
+
+	measure 'H Période de retour (ans)' = 30
+		formatString: 0
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: a10b8d5e-7eaa-503e-9b99-4d5ac174d1fe
+
+	measure 'H Effet du renfort sur la surface' = 0.5
+		formatString: 0%
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: 8404b2b8-3ef2-521b-8a74-b30006e1fa59
+
+	measure 'H Effet R1 sur le risque de catastrophe' = 0.1
+		formatString: 0%
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: 141d3461-a059-5d97-9c06-89340774525f
+
+	measure 'H Effet R2 sur le risque de catastrophe' = 0.2
+		formatString: 0%
+		displayFolder: 4 Hypothèses du ROI
+		lineageTag: fbf854e1-70fa-580f-92ec-b1a915f263e3
+
+	measure 'Perte feux ordinaires par an' =
+			CALCULATE (
+			    DIVIDE ( [Surface (ha)], DISTINCTCOUNT ( feux_de_foret[annee] ) ),
+			    REMOVEFILTERS ( calendrier )
+			) * [H Valeur ha]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 8bea970d-f8cb-5d3e-9e9d-a92fae9ff24b
+
+	measure 'Perte catastrophe par an' = DIVIDE ( [H Coût catastrophe], [H Période de retour (ans)] )
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 08f5e215-e522-5fe5-a3d0-4d49fcf93bbe
+
+	measure 'Part de la surface au palier renfort' =
+			CALCULATE (
+			    DIVIDE (
+			        CALCULATE ( SUM ( feux_de_foret[surface_m2] ), feux_de_foret[fwi_max_departement] >= 21.3 ),
+			        CALCULATE ( SUM ( feux_de_foret[surface_m2] ), NOT ISBLANK ( feux_de_foret[fwi_max_departement] ) )
+			    ),
+			    REMOVEFILTERS ( calendrier )
+			)
+		formatString: 0%
+		displayFolder: 5 ROI
+		lineageTag: 725ee49a-7741-53dd-8e24-b159ffc0a143
+
+	measure 'Part de la surface au palier vigilance' =
+			CALCULATE (
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( feux_de_foret[surface_m2] ),
+			            feux_de_foret[fwi_max_departement] >= 11.2,
+			            feux_de_foret[fwi_max_departement] < 21.3
+			        ),
+			        CALCULATE ( SUM ( feux_de_foret[surface_m2] ), NOT ISBLANK ( feux_de_foret[fwi_max_departement] ) )
+			    ),
+			    REMOVEFILTERS ( calendrier )
+			)
+		formatString: 0%
+		displayFolder: 5 ROI
+		lineageTag: f7412cd7-86aa-5f91-99a1-ece5ce605901
+
+	measure 'R1 Coût' = [Jours de renfort par an] * [H Coût jour renfort 12-19 h]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: d43b0b8c-0467-546d-990b-9c9c9e84a6fe
+
+	measure 'R1 Pertes évitées' =
+			    [Perte feux ordinaires par an] * [Part de la surface au palier renfort] * [H Effet du renfort sur la surface]
+			        + [Perte catastrophe par an] * [H Effet R1 sur le risque de catastrophe]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 3cd6b1ae-ace7-516b-b5b3-66e0b71326ca
+
+	measure 'R1 Gain pour 1 €' = DIVIDE ( [R1 Pertes évitées], [R1 Coût] )
+		formatString: 0.0
+		displayFolder: 5 ROI
+		lineageTag: caba9a16-dcc6-52ec-8128-410fd4adbfaf
+
+	measure 'R2 Coût' = [Jours extrêmes par an] * [H Surcoût jour extrême]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: da90d9c0-52ee-5310-98e0-75a980fcdcc9
+
+	measure 'R2 Pertes évitées' = [Perte catastrophe par an] * [H Effet R2 sur le risque de catastrophe]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 2020577f-ebf7-57d8-8258-ccf57e425552
+
+	measure 'R2 Gain pour 1 €' = DIVIDE ( [R2 Pertes évitées], [R2 Coût] )
+		formatString: 0.0
+		displayFolder: 5 ROI
+		lineageTag: be164c8f-208c-5370-80c3-b19ba46e3d1c
+
+	measure 'R1+R2 Coût' = [R1 Coût] + [R2 Coût]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: bfa6bb3f-c1f6-5060-b2e2-cee5d6258f56
+
+	measure 'R1+R2 Pertes évitées' = [R1 Pertes évitées] + [R2 Pertes évitées]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 86ee64fc-05cf-5297-9b97-47a65728d2d4
+
+	measure 'R1+R2 Gain pour 1 €' = DIVIDE ( [R1+R2 Pertes évitées], [R1+R2 Coût] )
+		formatString: 0.0
+		displayFolder: 5 ROI
+		lineageTag: 2dbd7619-088a-5807-a853-5e6ccb414a6a
+
+	measure 'R3 Coût évité' = [Jours de vigilance par an] * [H Coût jour renfort 24 h]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: b2290524-d6bf-564d-8ec5-4a0a320e64e8
+
+	measure 'R3 Pertes non évitées' = [Perte feux ordinaires par an] * [Part de la surface au palier vigilance] * [H Effet du renfort sur la surface]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: f266b5f5-8662-5dbe-8c75-3140218394ed
+
+	measure 'R3 Gain pour 1 € si on renforçait' = DIVIDE ( [R3 Pertes non évitées], [R3 Coût évité] )
+		formatString: 0.00
+		displayFolder: 5 ROI
+		lineageTag: d37abd21-fd3a-5026-8522-b93d96fe3bdb
+
+	measure 'R3 Économie nette' = [R3 Coût évité] - [R3 Pertes non évitées]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: cee8e753-0c7e-5c3e-aff8-0bb5bc80934d
+
+	measure 'Coût du dispositif dans l''année' = [Jours de renfort] * [H Coût jour renfort 12-19 h] + [Jours extrêmes] * [H Surcoût jour extrême]
+		formatString: #,0" €"
+		displayFolder: 5 ROI
+		lineageTag: 5d24aec7-5871-542c-9987-a00c4a18735a
+
+	measure 'Surface par après-midi de renfort (m²)' =
+			DIVIDE (
+			    CALCULATE ( SUM ( feux_de_foret[surface_m2] ), feux_de_foret[apres_midi_renfort] = TRUE () ),
+			    [Jours de renfort]
+			)
+		formatString: #,0" m²"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 41df8bb4-56d5-5fb7-a510-018a85dac66f
+
+	measure 'O1 Départ 2022-2025' =
+			CALCULATE (
+			    [Surface par après-midi de renfort (m²)],
+			    REMOVEFILTERS ( calendrier ),
+			    calendrier[annee] >= 2022,
+			    calendrier[annee] <= 2025
+			)
+		formatString: #,0" m²"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 94b99a65-cbeb-59a6-889b-8a0675a9b7f0
+
+	measure 'O1 Cible' = 400
+		formatString: #,0" m²"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 747702ca-3019-571b-8ab1-08e0206aa112
+
+	measure 'O2 Plus gros feu (ha)' = [Plus gros feu (ha)]
+		formatString: 0.0
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 2459fb1e-e8ec-5fc7-83b2-8d137082d32e
+
+	measure 'O2 Cible (ha)' = 50
+		formatString: 0.0
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 0cf908a9-5360-59b9-87c8-c27208c42fe3
+
+	measure 'O3 Budget année moyenne' = [R1+R2 Coût]
+		formatString: #,0" €"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: be8e8d07-9c0f-5562-a015-7f031feb64ec
+
+	measure 'O3 Plafond année normale' = 140000
+		formatString: #,0" €"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: ed5e0a8f-b8ef-594e-99e1-1f87d50b6ef0
+
+	measure 'O3 Plafond année extrême' = 330000
+		formatString: #,0" €"
+		displayFolder: 6 Objectifs SMART
+		lineageTag: 958977ae-36b9-554f-8939-02ce2c15c8aa
+
+	measure 'Taux de mise en œuvre R1' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( suivi_dispositif_2027 ), suivi_dispositif_2027[fwi_prevu] >= 21.3, suivi_dispositif_2027[renfort_active] = 1 ),
+			    CALCULATE ( COUNTROWS ( suivi_dispositif_2027 ), suivi_dispositif_2027[fwi_prevu] >= 21.3 )
+			)
+		formatString: 0%
+		displayFolder: 7 Mise en œuvre 2027
+		lineageTag: c9ef8f28-8b79-5c14-b311-f0c68fa252ae
+
+	measure 'Taux de mise en œuvre R2' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( suivi_dispositif_2027 ), suivi_dispositif_2027[fwi_prevu] >= 38, suivi_dispositif_2027[extreme_active] = 1 ),
+			    CALCULATE ( COUNTROWS ( suivi_dispositif_2027 ), suivi_dispositif_2027[fwi_prevu] >= 38 )
+			)
+		formatString: 0%
+		displayFolder: 7 Mise en œuvre 2027
+		lineageTag: 87d1679e-cfd1-50a6-91a6-975eb3f39e5b
+
+	measure 'Journées de renfort hors règle' = CALCULATE ( COUNTROWS ( suivi_dispositif_2027 ), suivi_dispositif_2027[fwi_prevu] < 21.3, suivi_dispositif_2027[renfort_active] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 7 Mise en œuvre 2027
+		lineageTag: fcaabad0-8200-5e1c-84ad-03a0df7be3a7
+
+	measure 'Coût réel 2027' = SUM ( suivi_dispositif_2027[cout_eur] )
+		formatString: #,0" €"
+		displayFolder: 7 Mise en œuvre 2027
+		lineageTag: a71aa9da-f579-5db6-aed2-4109048f4077
+
+	measure 'Nb jours' = COUNTROWS ( suivi_journalier_departement )
+		formatString: #,0
+		displayFolder: 2 Jours de danger
+		lineageTag: ede0f657-b97e-541c-8867-51fd5aec300d
+
+	column x
+		dataType: string
+		isHidden
+		lineageTag: c77fb9be-a83d-5f63-915a-af3e7e1955e0
+		summarizeBy: none
+		sourceColumn: x
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [x = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

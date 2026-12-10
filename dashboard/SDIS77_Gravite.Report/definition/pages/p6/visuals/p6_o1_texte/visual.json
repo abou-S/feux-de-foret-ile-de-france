@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p6_o1_texte",
+  "position": {
+    "x": 32,
+    "y": 108,
+    "z": 3000,
+    "height": 150,
+    "width": 392,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Objectif 1 · R1 · Diviser par 2 la surface brûlée les après-midi à risque",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#B5481A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En plaçant un groupe feux de forêt près du massif de 12 h à 19 h chaque jour où le FWI prévu atteint 21,3, le SDIS 77 ramènera la surface brûlée par après-midi de renfort de 787 m² (2022-2025) à 400 m² au plus, sur la saison du 15 avril au 30 septembre 2027.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

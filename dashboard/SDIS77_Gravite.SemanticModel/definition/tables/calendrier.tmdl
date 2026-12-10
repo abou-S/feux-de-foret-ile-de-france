@@ -1,0 +1,54 @@
+table calendrier
+	lineageTag: 22322c48-61fa-5d37-b6c1-8eb5feaa0b6c
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: b86121b4-847a-5295-b792-a41232e7d091
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 9caf213e-1eb3-5544-9a30-51d160f9bedc
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: baa09c73-b53c-56c7-9911-726b45b9785e
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column saison_indice
+		dataType: boolean
+		lineageTag: 8c892fc1-0776-5a92-82ac-b29040bf9c5b
+		summarizeBy: none
+		sourceColumn: saison_indice
+
+		annotation SummarizationSetBy = User
+
+	partition calendrier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierGold & "calendrier.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {
+				        {"date", type date}, {"annee", Int64.Type}, {"mois", Int64.Type}, {"saison_indice", type logical}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,183 @@
+table suivi_journalier_departement
+	lineageTag: 51d84e8e-300c-5694-bbe7-551fd23ebe39
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 50ea46f8-eafe-59c5-9c82-6c14d7a1f839
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column code_departement
+		dataType: string
+		lineageTag: 59c49b82-b669-5182-9082-888d92e948b9
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = User
+
+	column niveau_mdf_j1
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bbd077b-e03b-5fac-8931-6e5b3b7bd725
+		summarizeBy: none
+		sourceColumn: niveau_mdf_j1
+
+		annotation SummarizationSetBy = User
+
+	column fwi_moyen
+		dataType: double
+		lineageTag: 1bde6b2f-385e-5d3e-878b-bf5d6c97bcf4
+		summarizeBy: none
+		sourceColumn: fwi_moyen
+
+		annotation SummarizationSetBy = User
+
+	column fwi_max
+		dataType: double
+		lineageTag: 74595ce5-38ce-5f2a-91f1-853da3dd9d2f
+		summarizeBy: none
+		sourceColumn: fwi_max
+
+		annotation SummarizationSetBy = User
+
+	column ffmc
+		dataType: double
+		lineageTag: c5ab8d21-06e1-5768-a755-659a3fd9620f
+		summarizeBy: none
+		sourceColumn: ffmc
+
+		annotation SummarizationSetBy = User
+
+	column dmc
+		dataType: double
+		lineageTag: 3828d952-152a-5c60-b41a-d117bbf28427
+		summarizeBy: none
+		sourceColumn: dmc
+
+		annotation SummarizationSetBy = User
+
+	column dc
+		dataType: double
+		lineageTag: 30afed29-d477-5472-871f-4b6d2b06b77a
+		summarizeBy: none
+		sourceColumn: dc
+
+		annotation SummarizationSetBy = User
+
+	column isi
+		dataType: double
+		lineageTag: 43f5f62c-0b95-5bfc-8650-33ec2073c597
+		summarizeBy: none
+		sourceColumn: isi
+
+		annotation SummarizationSetBy = User
+
+	column bui
+		dataType: double
+		lineageTag: a17f68b8-dc7c-5019-b534-1fd6efdef594
+		summarizeBy: none
+		sourceColumn: bui
+
+		annotation SummarizationSetBy = User
+
+	column nb_feux
+		dataType: int64
+		formatString: 0
+		lineageTag: 740c138f-e837-5485-8473-80a92c6c4583
+		summarizeBy: none
+		sourceColumn: nb_feux
+
+		annotation SummarizationSetBy = User
+
+	column jour_avec_feu
+		dataType: boolean
+		lineageTag: 46979b7e-755b-54ad-a9ae-262fbdee7546
+		summarizeBy: none
+		sourceColumn: jour_avec_feu
+
+		annotation SummarizationSetBy = User
+
+	column ffmc_max
+		dataType: double
+		lineageTag: fc5d6747-c3d7-5252-bdc1-673a0ed8b8dd
+		summarizeBy: none
+		sourceColumn: ffmc_max
+
+		annotation SummarizationSetBy = User
+
+	column dmc_max
+		dataType: double
+		lineageTag: 268e0f84-6b3c-5778-b46b-5fab0cb46bd1
+		summarizeBy: none
+		sourceColumn: dmc_max
+
+		annotation SummarizationSetBy = User
+
+	column dc_max
+		dataType: double
+		lineageTag: 4dc2252d-f32c-5b9e-85b2-a95ff493a7ad
+		summarizeBy: none
+		sourceColumn: dc_max
+
+		annotation SummarizationSetBy = User
+
+	column isi_max
+		dataType: double
+		lineageTag: 9fc5bd41-f918-5ddb-88ad-dfe8b153dcca
+		summarizeBy: none
+		sourceColumn: isi_max
+
+		annotation SummarizationSetBy = User
+
+	column bui_max
+		dataType: double
+		lineageTag: 8a5d3ff4-a8ee-5d5f-b8d1-4f3f1723b93a
+		summarizeBy: none
+		sourceColumn: bui_max
+
+		annotation SummarizationSetBy = User
+
+	column annee = YEAR ( suivi_journalier_departement[date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: dbe8ca31-ed0a-51e9-8217-2ba8fc9e1844
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column palier_fwi =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( suivi_journalier_departement[fwi_max] ), "FWI inconnu",
+			    suivi_journalier_departement[fwi_max] >= 38, "3 · Extrême (≥ 38)",
+			    suivi_journalier_departement[fwi_max] >= 21.3, "2 · Renfort (21,3 à 38)",
+			    suivi_journalier_departement[fwi_max] >= 11.2, "1 · Vigilance (11,2 à 21,3)",
+			    "0 · Faible (< 11,2)"
+			)
+		dataType: string
+		lineageTag: 5a2c4b18-6aa5-5fd9-821b-fe6b101bbb72
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition suivi_journalier_departement = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierGold & "suivi_journalier_departement.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {
+				        {"date", type date}, {"code_departement", type text}, {"niveau_mdf_j1", Int64.Type}, {"fwi_moyen", type number},
+				        {"fwi_max", type number}, {"ffmc", type number}, {"dmc", type number}, {"dc", type number},
+				        {"isi", type number}, {"bui", type number}, {"nb_feux", Int64.Type}, {"jour_avec_feu", type logical},
+				        {"ffmc_max", type number}, {"dmc_max", type number}, {"dc_max", type number}, {"isi_max", type number},
+				        {"bui_max", type number}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

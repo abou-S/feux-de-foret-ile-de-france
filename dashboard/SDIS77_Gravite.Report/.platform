@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SDIS77_Gravite"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c2d0eec-1d4a-59f8-b265-c81860edded2"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "SDIS 77 - Gravité",
+  "dataColors": [
+    "#E8692C",
+    "#14201C",
+    "#8FA097",
+    "#B5481A",
+    "#F08A52",
+    "#3E4A45",
+    "#C9C2B4",
+    "#5F6B66"
+  ],
+  "background": "#F6F3EC",
+  "foreground": "#14201C",
+  "tableAccent": "#E8692C",
+  "good": "#3E7D5A",
+  "neutral": "#C98A1B",
+  "bad": "#B5481A",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#14201C"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#3E4A45"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 32,
+      "color": "#B5481A"
+    }
+  }
+}
