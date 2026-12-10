@@ -20,12 +20,12 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Sources et colonnes :** Gold : `suivi_journalier_departement.fwi_max` (le jour), `feux_de_foret.heure_alerte` et `fwi_max_departement` (les feux).
 - **Divergences :** L'heure de la BDIFF est celle de l'alerte, pas de l'éclosion ; le renfort couvre 12 h-19 h pour garder une heure de marge.
 - **Règle retenue :** Décision 011 ; colonne calculée `apres_midi_renfort` (modèle du tableau de bord, `dashboard/SDIS77_Gravite.SemanticModel/`).
-- **Unité ou granularité :** Un jour ; l'indicateur O1 s'exprime en m² brûlés par après-midi de renfort.
+- **Unité ou granularité :** Un jour ; l'indicateur de contexte « surface par après-midi de renfort » s'exprime en m² brûlés par après-midi de renfort.
 - **Exemple :** 2022-2025 : 144 après-midi de renfort, 113 381 m² brûlés, soit 787 m² par après-midi.
 - **Statut :** validé (toute l'équipe, 10/12/2026)
 - **Origine de la définition :** Convention du projet.
 - **Registre :** convention du projet
-- **Contexte d'usage :** objectif O1, Q2, Q3
+- **Contexte d'usage :** objectif B, Q2, Q3
 - **Synonymes, antonymes, à distinguer :** à distinguer : jour de renfort (toute la journée)
 - **Ajouté par :** Harold, 2026-12-10
 
@@ -190,8 +190,8 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** validé (toute l'équipe, 10/12/2026)
 - **Origine de la définition :** Convention du projet.
 - **Registre :** convention du projet
-- **Contexte d'usage :** Q1, Q2, objectif O1
-- **Synonymes, antonymes, à distinguer :** à distinguer : grand feu (plus de 50 ha, objectif O2)
+- **Contexte d'usage :** Q1, Q2, objectif B
+- **Synonymes, antonymes, à distinguer :** à distinguer : grand feu (plus de 50 ha, indicateur de contexte de l'objectif C)
 - **Ajouté par :** Harold, 2026-12-10
 
 ## Fine Fuel Moisture Code (FFMC / `ffmcode`) — Indice d'humidité des combustibles fins
@@ -283,6 +283,21 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Synonymes, antonymes, à distinguer :** synonyme : jour de départ de feu. Antonyme : jour sans feu. Vide quand on ne sait pas (BSPP, 2026)
 - **Ajouté par :** Aboubacrine Seck, 2026-11-17
 
+## Jour de renfort
+
+- **Définition :** Un jour où le dispositif renforcé est déclenché. En 2027 : un jour où le FWI prévu dans le 77 atteint 21,3 (classe EFFIS « élevé »). Pour la situation de référence : un jour où la Météo des forêts atteint le niveau 2 ou plus.
+- **Sources et colonnes :** Gold `suivi_journalier_departement.fwi_max` et `niveau_mdf_j1`, `feux_de_foret.fwi_max_departement` et `niveau_mdf_j1` ; en 2027, `suivi_dispositif_2027.csv` (`fwi_prevu`, `renfort_active`).
+- **Divergences :** Le déclenchement réel du SDIS 77 n'est pas connu jour par jour ; la référence le reconstitue à partir de la Météo des forêts. Un jour où la Météo des forêts n'est pas publiée (avril-mai notamment) compte comme un jour sans renfort.
+- **Règle retenue :** Décisions 011 et 015.
+- **Unité ou granularité :** Un jour, dans le 77.
+- **Exemple :** 2022-2025 : 144 jours à 21,3 ou plus ; 2025 : 22 jours de niveau 2 ou plus à la Météo des forêts.
+- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Origine de la définition :** Convention du projet.
+- **Registre :** convention du projet
+- **Contexte d'usage :** objectifs A et B, recommandation R1
+- **Synonymes, antonymes, à distinguer :** à distinguer : après-midi de renfort (le créneau 13 h-18 h de ce jour) ; jour extrême (palier au-dessus)
+- **Ajouté par :** Aboubacrine Seck, 2026-12-11
+
 ## Jour extrême
 
 - **Définition :** Un jour où le FWI prévu dans le 77 atteint 38 (classe EFFIS « très élevé ») : le palier extrême du dispositif est déclenché.
@@ -294,7 +309,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Statut :** validé (toute l'équipe, 10/12/2026)
 - **Origine de la définition :** Classe EFFIS du FWI, puis décision du groupe.
 - **Registre :** convention du projet
-- **Contexte d'usage :** recommandation R2, objectif O2
+- **Contexte d'usage :** recommandation R2, objectif C
 - **Synonymes, antonymes, à distinguer :** à distinguer : niveau 4 « très élevé » de la Météo des forêts
 - **Ajouté par :** Harold, 2026-12-10
 
@@ -343,6 +358,21 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Synonymes, antonymes, à distinguer :** à distinguer : niveau de danger (Météo des forêts), seuil de déclenchement
 - **Ajouté par :** Harold, 2026-12-10
 
+## Règle de lecture
+
+- **Définition :** Règle fixée avant de regarder les résultats, qui dit à quelle condition on conclut qu'un objectif est atteint, raté, ou que les données ne permettent pas de trancher. Elle fixe un volume minimum (feux, jours, hectares) pour que la cible ne puisse pas être atteinte par hasard plus de 10 fois sur 100.
+- **Sources et colonnes :** Calcul : `docs/analyse/gravite_et_roi.py` (loi binomiale pour une part de feux ou de jours, tirage au sort de saisons pour une part de surface).
+- **Divergences :** Aucune.
+- **Règle retenue :** Décision 015.
+- **Unité ou granularité :** Un objectif.
+- **Exemple :** Objectif C : verdict seulement avec au moins 15 jours extrêmes cumulés ; en dessous, bilan prolongé d'une saison.
+- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Origine de la définition :** Cours de KPI (plan d'attribution, « règle de lecture »), précisée par le groupe.
+- **Registre :** convention du projet
+- **Contexte d'usage :** objectifs A, B et C, fiches indicateurs
+- **Synonymes, antonymes, à distinguer :** à distinguer : seuil d'alerte (signal d'action, pas critère de verdict) ; cible (valeur visée par l'objectif)
+- **Ajouté par :** Aboubacrine Seck, 2026-12-11
+
 ## ROI (retour sur investissement)
 
 - **Définition :** Pertes évitées divisées par le coût d'une mesure, sur un an. Dans le pitch : « pour 1 € investi, x € de pertes évitées ».
@@ -363,10 +393,10 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** période de l'année où le risque de feu est suivi et où le dispositif peut être renforcé.
 - **Sources et colonnes :** Météo des forêts (date), BDIFF (Date de première alerte).
 - **Divergences :** la Météo des forêts est publiée à partir du 3 juin jusqu'en septembre (2024 et 2025), du 28/05 au 05/10 en 2026. Les feux du 77 en 2025 vont d'avril à novembre. La direction parle d'été, et aussi de printemps.
-- **Règle retenue :** à décider.
+- **Règle retenue :** pour les indicateurs des objectifs A, B et C, la saison est l'année civile (1er janvier-31 décembre) : tous les feux de l'année comptent, y compris ceux d'avril-mai et d'automne (décision 015).
 - **Unité ou granularité :** une période de dates.
 - **Exemple :** MdF 2025 : du 03/06/2025 au 30/09/2025.
-- **Statut :** à vérifier
+- **Statut :** validé pour les indicateurs (décision 015, à valider par l'équipe)
 - **Origine de la définition :** fichiers des archives et présentation PDF de Météo-France.
 - **Registre :** langage métier
 - **Contexte d'usage :** commande du SDIS (« printemps et été »), période de l'indice
