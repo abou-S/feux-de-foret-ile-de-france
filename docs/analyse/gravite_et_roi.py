@@ -8,8 +8,10 @@ kpi/05_objectifs_smart_et_roi.md et doit être retrouvé par le tableau de bord 
 (dashboard/README.md, section « Valeurs de contrôle »).
 """
 import sys
+from math import comb
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -118,13 +120,67 @@ print(f"  R3 (renforcer aussi entre {VIGILANCE} et {RENFORT}) : coûterait {cout
 n26 = par_an.loc[2026]
 print(f"  coût dans une année comme 2026 : {(n26['renfort'] * COUT_JOUR_RENFORT + n26['extreme'] * SURCOUT_JOUR_EXTREME) / 1e3:.0f} k€")
 
-print("\n=== Valeurs de départ des objectifs SMART")
+print("\n=== Valeurs de départ des objectifs SMART (kpi/objectifs.md, section 3)")
+rng = np.random.default_rng(42)
+
+
+def binom_cdf(k, n, p):
+    """Probabilité d'avoir k succès ou moins sur n tirages."""
+    return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1))
+
+
+def part_par_hasard(surfaces, couverts, cible, n_feux=25, tirages=20_000, plancher_m2=10_000):
+    """Part des saisons tirées au sort (n_feux feux, au moins plancher_m2 brûlés) qui atteignent la cible."""
+    parts = []
+    for _ in range(tirages):
+        i = rng.integers(0, len(surfaces), n_feux)
+        s = surfaces[i]
+        if s.sum() >= plancher_m2:
+            parts.append((s * couverts[i]).sum() / s.sum())
+    parts = np.array(parts)
+    return (parts >= cible).mean(), parts.max()
+
+
+# A : part de la surface partie un jour de renfort, toute la saison
+ref = feux[feux["date"].dt.year.isin([2024, 2025])]
+ref_mdf = ref["niveau_mdf_j1"] >= 2
+print(f"  A : référence Météo des forêts >= 2 (2024-2025, {len(ref)} feux) : "
+      f"{ref.loc[ref_mdf, 'surface_m2'].sum():.0f} / {ref['surface_m2'].sum():.0f} m² = "
+      f"{ref.loc[ref_mdf, 'surface_m2'].sum() / ref['surface_m2'].sum():.1%} ; mêmes feux au FWI >= {RENFORT} : "
+      f"{pct(ref.loc[ref['fwi_max_departement'] >= RENFORT, 'surface_m2'].sum() / ref['surface_m2'].sum())}")
+renfort_fx = fx["fwi_max_departement"] >= RENFORT
+part_a = fx[renfort_fx].groupby(fx["date"].dt.year)["surface_m2"].sum() / fx.groupby(fx["date"].dt.year)["surface_m2"].sum()
+print(f"      FWI >= {RENFORT} par année : { {int(a): pct(v) for a, v in part_a.fillna(0).items()} }")
+p_mdf, max_mdf = part_par_hasard(ref["surface_m2"].values, ref_mdf.values, 0.60)
+p_fwi, _ = part_par_hasard(fx["surface_m2"].values, renfort_fx.values, 0.60)
+print(f"      cible 60 % par hasard : ancien déclenchement {pct(p_mdf)} (part max {pct(max_mdf)}) ; FWI {pct(p_fwi)}")
+
+# B : part des feux de l'après-midi à risque qui deviennent graves
+b = fx[apm_fx]
+hors = fx[renfort_fx & ~fx["heure_alerte"].between(13, 17)]
+p_b = b["grave"].mean()
+print(f"  B : {b['grave'].sum()} / {len(b)} = {pct(p_b)} ; hors créneau : {hors['grave'].sum()} / {len(hors)} = {pct(hors['grave'].mean())}")
+print(f"      par année : { {int(a): f'{d.grave.sum()}/{len(d)}' for a, d in b.groupby(b['date'].dt.year)} }")
+for cible in (0.25, 0.20, 0.15):
+    risques = [binom_cdf(int(cible * n + 1e-9), n, p_b) for n in range(10, 23)]
+    print(f"      cible {cible:.0%} : atteinte par hasard {pct(min(risques))} à {max(risques):.1%} de 10 à 22 feux")
+
+# C : part des jours extrêmes où un feu devient grave
+jours_ext = j_hist.loc[j_hist["fwi_max"] >= EXTREME, "date"].dt.normalize()
+graves_ext = fx.loc[(fx["fwi_max_departement"] >= EXTREME) & fx["grave"], "date"].dt.normalize().unique()
+p_c = len(graves_ext) / len(jours_ext)
+print(f"  C : {len(graves_ext)} jours avec un feu grave sur {len(jours_ext)} jours extrêmes = {pct(p_c)} "
+      f"({', '.join(f'{d:%d/%m/%Y}' for d in sorted(graves_ext))})")
+print(f"      0 jour par hasard : { {n: f'{(1 - p_c) ** n:.1%}' for n in (10, 15, 20)} }")
+surf_jour = fx[fx["fwi_max_departement"] >= EXTREME].groupby(fx["date"].dt.normalize())["surface_m2"].sum()
+vals = np.array([surf_jour.get(d, 0) for d in jours_ext])
+moy = np.array([vals[rng.integers(0, len(vals), 20)].mean() for _ in range(20_000)])
+print(f"      (écarté) surface par jour extrême : {vals.mean():.0f} m² ; deux plus gros jours = {pct(np.sort(vals)[-2:].sum() / vals.sum())} ; "
+      f"cible 1 900 m² atteinte par hasard sur 20 jours : {pct((moy <= 1900).mean())}")
+
 jr = j_hist.assign(renfort=j_hist["fwi_max"] >= RENFORT).groupby("annee")["renfort"].sum()
 sr = fx[apm_fx].groupby(fx["date"].dt.year)["surface_m2"].sum().reindex(jr.index, fill_value=0)
-print(f"  O1 : {sr.sum():.0f} m² brûlés en {jr.sum()} après-midi de renfort = {sr.sum() / jr.sum():.0f} m² par après-midi "
-      f"(cible : 400) ; par année : { {int(a): int(v) for a, v in (sr / jr).round(0).items()} }")
-d = feux[apm]
-print(f"  (écarté) part de feux graves l'après-midi : {pct(d['grave'].mean())} sur 2016-2025, "
-      f"mais { {int(a): pct(v) for a, v in d.groupby(d['date'].dt.year)['grave'].mean().items()} }")
-print(f"  O2 : plus gros feu 2016-2025 = {feux['surface_m2'].max() / 1e4:.1f} ha ; feux > 50 ha : {(feux['surface_m2'] > 500_000).sum()}")
-print(f"  O3 : budget année moyenne ≈ {(cout_r1 + cout_r2) / 1e3:.0f} k€")
+print(f"  (contexte) surface par après-midi de renfort : {sr.sum() / jr.sum():.0f} m² ; "
+      f"par année : { {int(a): int(v) for a, v in (sr / jr).round(0).items()} }")
+print(f"  (contexte) plus gros feu 2016-2025 = {feux['surface_m2'].max() / 1e4:.1f} ha ; "
+      f"coût du dispositif, année moyenne ≈ {(cout_r1 + cout_r2) / 1e3:.0f} k€")
