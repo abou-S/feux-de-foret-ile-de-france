@@ -8,17 +8,19 @@ La direction du SDIS 77 veut savoir deux choses :
 1. **où concentrer ses moyens** pendant la saison des feux ;
 2. **à partir de quel niveau de la Météo des forêts déclencher le dispositif renforcé**.
 
-On l'a découpée en cinq questions analytiques :
+Le feu de juillet 2026 (≈ 1 960 ha en 3 jours, contre 65 ha sur 2016-2025) a recentré l'analyse sur la **gravité** des feux plutôt que sur leur nombre (décision 010). Quatre questions analytiques :
 
 | N° | Question |
 |---|---|
-| G1 | Les départs de feu du 77 sont-ils concentrés sur quelques communes, et sont-elles toujours les mêmes d'une année à l'autre ? |
-| G2 | Pour chaque niveau de danger, quelle part des jours a connu un départ de feu, et combien de jours le dispositif serait-il déclenché selon le seuil ? |
-| G3 | Quelle part des feux part les jours d'indice bas, et ces feux ont-ils des points communs ? |
-| G4 | À niveau égal, le 77 a-t-il plus ou moins de feux que les autres départements d'Île-de-France ? |
-| G5 | Quels indices météo (FWI, FFMC, DMC, DC) étaient associés aux départs de feu et aux plus gros feux ? |
+| Q1 | Quelle part de la surface brûlée est due aux feux les plus grands ? |
+| Q2 | Qu'est-ce qui distingue les feux de 1 000 m² ou plus des autres : l'heure d'alerte, la commune, la cause ou le mois ? |
+| Q3 | Pour chaque seuil du FWI, combien de jours de renfort faudrait-il par an, et quelle part de la surface brûlée ces jours couvrent-ils ? |
+| Q4 | Pour chaque palier de renfort, les pertes évitées dépassent-elles le coût ? |
 
-Le détail, découpé en questions plus simples, est dans [docs/sources/matrice.md](docs/sources/matrice.md).
+**Notre réponse :** renforcer près du massif de Fontainebleau, de 12 h à 19 h, quand le FWI prévu atteint 21,3, avec un palier « extrême » à 38. Pour 1 € investi, environ 4 € de pertes évitées (`kpi/05_objectifs_smart_et_roi.md`).
+
+La première version (questions G1 à G5) n'est plus utilisée ; elle reste consultable dans l'historique git (commit `087c9a1`).
+Le détail, avec les questions atomiques et la matrice de priorisation, est dans [docs/sources/matrice.md](docs/sources/matrice.md) ; les objectifs SMART dans [kpi/objectifs.md](kpi/objectifs.md).
 
 ## Les sources
 
@@ -26,7 +28,7 @@ Le détail, découpé en questions plus simples, est dans [docs/sources/matrice.
 |---|---|---|
 | BDIFF (base de données sur les incendies de forêt en France) | un feu de forêt : jour, commune, surface, cause | 2016-2025 |
 | Météo des forêts (Météo-France) | un niveau de danger de 1 à 4, par département et par jour | étés 2024-2026 |
-| Copernicus (indices de danger feux) | le FWI et ses composantes, par jour, par département et par point de grille | 2024-2026, toute l'année |
+| Copernicus (indices de danger feux) | le FWI et ses composantes, par jour, par département et par point de grille | 2022 au 31/08/2026, toute l'année |
 
 Une fiche par source dans [docs/sources/](docs/sources/), et la provenance des fichiers dans [data/bronze/SOURCES.md](data/bronze/SOURCES.md).
 
@@ -39,7 +41,7 @@ Une fiche par source dans [docs/sources/](docs/sources/), et la provenance des f
 │   └── gold/          les 7 tables finales : entrepôt DuckDB, Parquet et CSV pour Power BI
 ├── pipeline/          le code qui passe de bronze à gold, avec les contrôles de qualité
 ├── tests/             les tests du pipeline
-├── notebooks/         l'étude des données, question par question
+├── dashboard/         le tableau de bord Power BI (format projet .pbip) et son mode d'emploi
 ├── kpi/               diagnostic, objectifs SMART et fiches indicateurs
 └── docs/
     ├── sources/       fiches sources, matrice questions × sources, données manquantes
@@ -63,7 +65,7 @@ pytest                           # lance les tests
 
 Le pipeline s'arrête si une règle de qualité bloquante échoue. Le résultat de chaque contrôle est dans `data/rapport_qualite.md`.
 
-Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont déjà dans le dépôt, au format du Power BI français.
+Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont déjà dans le dépôt, au format du Power BI français. Ouvrir `dashboard/SDIS77_Gravite.pbip`, puis adapter les chemins des paramètres `DossierGold` et `DossierModeles` (voir [dashboard/README.md](dashboard/README.md)).
 
 ## Les documents à lire en premier
 
@@ -71,6 +73,8 @@ Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont
 |---|---|
 | les mots du projet | [docs/glossaire.md](docs/glossaire.md) |
 | nos choix et pourquoi | [docs/journal-des-decisions.md](docs/journal-des-decisions.md) |
+| les objectifs SMART et le ROI | [kpi/objectifs.md](kpi/objectifs.md) et [kpi/05_objectifs_smart_et_roi.md](kpi/05_objectifs_smart_et_roi.md) |
+| comment ouvrir et vérifier le tableau de bord | [dashboard/README.md](dashboard/README.md) |
 | le modèle de données | [docs/modele-cible.md](docs/modele-cible.md) et [data/gold/README.md](data/gold/README.md) |
 | le fonctionnement du pipeline | [pipeline/README.md](pipeline/README.md) et [pipeline/CONCEPTION.md](pipeline/CONCEPTION.md) |
 | ce qui nous manque | [docs/sources/donnees-manquantes.md](docs/sources/donnees-manquantes.md) |
@@ -78,7 +82,8 @@ Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont
 
 ## Les limites à garder en tête
 
-- Seulement **deux saisons** (2024 et 2025) pour croiser le niveau de danger et les feux.
+- Seulement **quatre saisons** (2022-2025) pour croiser le FWI et les feux, deux (2024-2025) pour la Météo des forêts. La BDIFF 2026 n'est pas encore publiée.
+- Le **ROI** repose sur des hypothèses de coût et de valeur : le classement des paliers est solide, les montants non.
 - **Feux de forêt seulement** : les autres feux de végétation ne sont pas dans la BDIFF.
 - **Paris et la petite couronne** (BSPP) : nombre de feux inconnu. Dans les données, une case vide veut dire « on ne sait pas », jamais 0.
 
