@@ -4,11 +4,11 @@ Statut : validée le 2026-11-20.
 
 ## Pourquoi
 
-Le SDIS 77 veut un tableau de bord Power BI pour décider où mettre ses moyens et à partir de quand déclencher le dispositif renforcé. Le pipeline transforme nos sources brutes en un entrepôt **gold** qui permet de répondre aux cinq questions du groupe (G1 à G5). **Power BI ne lit que gold.**
+Le SDIS 77 veut un tableau de bord Power BI pour décider où mettre ses moyens et à partir de quand déclencher le dispositif renforcé. Le pipeline transforme nos sources brutes en un entrepôt **gold** qui permet de répondre aux quatre questions du groupe (Q1 à Q4, `docs/sources/matrice.md`). **Power BI ne lit que gold.**
 
 **Le pipeline prépare, Power BI analyse.** Gold ne contient que des données propres, typées et reliées au bon grain. Les seuils, le menu par budget, les taux et les comparaisons se calculent dans Power BI.
 
-Les notebooks (`notebooks/01`, `03`) ont servi à explorer. Le pipeline reprend ce qu'ils ont établi (formats, jointures, contrôles) sous forme de code propre, relançable.
+Les premiers notebooks (`notebooks/01`, `03`, retirés du dépôt, consultables dans l'historique git (commit `087c9a1`)) ont servi à explorer. Le pipeline reprend ce qu'ils ont établi (formats, jointures, contrôles) sous forme de code propre, relançable.
 
 ## Objectifs
 
@@ -90,14 +90,14 @@ communes ─ feux_de_foret          suivi_journalier_departement ─ departement
 
 **communes** : `code_insee`, `nom`, `code_departement`. Pas de massif (hors périmètre).
 
-**feux_de_foret** (G1, G3) : `id_feu`, `date`, `code_insee`, `code_departement`, `surface_m2`, `precision_surface`, `cause`, `niveau_mdf_j1` du jour (vide hors saison), `fwi_departement` du jour.
+**feux_de_foret** (Q1, Q2, Q3) : `id_feu`, `date`, `code_insee`, `code_departement`, `surface_m2`, `precision_surface`, `cause`, `niveau_mdf_j1` du jour (vide hors saison), `fwi_departement` du jour, `heure_alerte` (0 à 23), `fwi_max_departement` du jour.
 
-**suivi_journalier_departement** (G2, G4, G5) : `date`, `code_departement`, `niveau_mdf_j1` (vide hors saison), `fwi_moyen`, `fwi_max` (maximum des points du département), `ffmc`, `dmc`, `dc`, `isi`, `bui` (moyennes des points), `nb_feux`, `jour_avec_feu` (vide quand `nb_feux` est inconnu), puis `ffmc_max`, `dmc_max`, `dc_max`, `isi_max`, `bui_max` (maximums des points, à la fin pour ne pas décaler les colonnes lues par Power BI).
+**suivi_journalier_departement** (Q3, Q4) : `date`, `code_departement`, `niveau_mdf_j1` (vide hors saison), `fwi_moyen`, `fwi_max` (maximum des points du département), `ffmc`, `dmc`, `dc`, `isi`, `bui` (moyennes des points), `nb_feux`, `jour_avec_feu` (vide quand `nb_feux` est inconnu), puis `ffmc_max`, `dmc_max`, `dc_max`, `isi_max`, `bui_max` (maximums des points, à la fin pour ne pas décaler les colonnes lues par Power BI).
 - `nb_feux` est **vide** (inconnu) pour la BSPP et pour les années sans BDIFF (2026), **0** sinon quand aucun feu.
 
 **points_meteo** : `id_point`, `latitude`, `longitude`, `commune`, `code_departement` (les 13 points Copernicus en Île-de-France).
 
-**danger_journalier_point_meteo** (G2, G5) : `date`, `id_point`, `fwi`, `ffmc`, `dmc`, `dc`, `isi`, `bui`. Permet d'étudier dans Power BI un point précis, par exemple le plus proche de Fontainebleau (décision 008), au lieu de la moyenne du département.
+**danger_journalier_point_meteo** (Q3, vérification au point de Féricy) : `date`, `id_point`, `fwi`, `ffmc`, `dmc`, `dc`, `isi`, `bui`. Permet d'étudier dans Power BI un point précis, par exemple le plus proche de Fontainebleau (décision 008), au lieu de la moyenne du département.
 
 **Dans Power BI, pas dans gold :** le menu par budget (seuil, feux couverts, jours payés pour rien), les taux et les comparaisons.
 
