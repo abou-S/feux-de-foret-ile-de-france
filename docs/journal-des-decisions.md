@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Une entrée par décision. Les entrées 001 à 005 sont des propositions issues de la confrontation questions × sources : elles restent à valider en groupe.
+Une entrée par décision. La ligne « Auteurs » dit qui l'a prise : « décision du groupe » ou « décision de toute l'équipe » quand les quatre membres l'ont validée (006, 007, 010 à 014), sinon le nom de qui la propose.
 
 ## 001 — G1 : approximer le massif par la commune
 
@@ -94,3 +94,65 @@ Une entrée par décision. Les entrées 001 à 005 sont des propositions issues 
 - **Coût :** la comparaison entre les deux échelles demande de passer d'une page à l'autre. Les feux de printemps n'apparaissent que sur les pages FWI, la Météo des forêts n'étant publiée qu'en été.
 - **Date :** 2026-12-07
 - **Auteurs :** Aboubacrine Seck (#65, PR #71)
+
+## 010 — Recentrer l'analyse sur la gravité : quatre questions Q1 à Q4
+
+- **Question :** toutes (G1 à G5).
+- **Manque :** les questions G1 à G5 comptaient des feux ou des jours. Or 10 % des feux font 73 % de la surface brûlée sur 2016-2025, et le feu de juillet 2026 (≈ 1 960 ha) a brûlé 30 fois plus que les dix années précédentes réunies (65 ha). Les objectifs v1 avaient aussi leurs valeurs de départ « à mesurer », et aucun coût.
+- **Décision :** remplacer G1 à G5 par quatre questions sur la gravité (`docs/sources/matrice.md`, `kpi/objectifs.md`) :
+  - Q1 : quelle part de la surface est due aux feux les plus grands ?
+  - Q2 : qu'est-ce qui distingue les feux de 1 000 m² ou plus (heure, commune, cause, mois) ?
+  - Q3 : pour chaque seuil du FWI, combien de jours de renfort et quelle part de la surface couverte ?
+  - Q4 : pour chaque palier, les pertes évitées dépassent-elles le coût ?
+  - G1 est intégrée à Q2, G2 et G3 à Q3. G5 est écartée pour le rendu et G4 reste écartée (décision 007). Les choix sont notés dans la matrice de priorisation (1 à 3 : disponibilité, qualité, valeur, effort).
+- **Raison :** un dispositif réglé sur le nombre de feux protège surtout des petits feux. Ce qui coûte, ce sont les rares feux qui deviennent grands.
+- **Coût :** les notebooks et les fiches indicateurs (`kpi/02_fiches_indicateurs.md`) sont écrits pour G1 à G5 ; ils restent comme étude préalable, retirés depuis du dépôt (décision 014).
+- **Date :** 2026-12-10
+- **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
+
+## 011 — Un dispositif en trois paliers sur le FWI, l'après-midi, près du massif
+
+- **Question :** Q2 et Q3, où et à partir de quel niveau renforcer ?
+- **Manque :** la Météo des forêts de niveau 2 ou plus ne couvre que 6 % de la surface brûlée des étés 2024-2025, et elle n'est pas publiée en avril-mai (premier jour à un FWI de 21,3 en 2026 : le 22 avril).
+- **Décision :** déclencher sur le FWI prévu la veille (max du 77), en trois paliers :
+  - vigilance, de 11,2 à 21,3 : patrouilles de prévention avec l'ONF, sans renfort ;
+  - renfort, à partir de 21,3 : un groupe feux de forêt près du massif de Fontainebleau, de 12 h à 19 h ;
+  - extrême, à partir de 38 : second groupe, guet, arrêté sur les travaux en forêt, sites fermés.
+  - La Météo des forêts reste l'outil d'information du public. Cette décision confirme et précise la décision 008.
+- **Raison :** 75 % des feux graves partent de 13 h à 18 h. Au seuil 21,3, 36 jours par an couvrent 67 % de la surface ; avec le créneau de l'après-midi, 59 % de la surface tient en environ 180 heures par an. Descendre à 11,2 ajoute 47 jours pour 28 points de surface. Le FWI a dépassé 38 huit jours sur neuf avant le feu du 12 juillet 2026.
+- **Coût :** le FWI Copernicus est une reconstitution ; en opérationnel, il faut la prévision (EFFIS ou Météo-France), à faire traduire par Météo-France. 4 saisons seulement croisent le FWI et les feux.
+- **Date :** 2026-12-10
+- **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
+
+## 012 — Objectifs SMART 2027 et ROI chiffré en euros
+
+- **Question :** Q4 et les objectifs du SDIS pour 2027.
+- **Manque :** aucune source du défi ne donne de coût. L'ancien « ROI » divisait des notes entre elles. L'objectif proposé au pitch du 09/12 (« part des feux graves l'après-midi de 46 % à 30 % ») valait déjà 17 % en 2024 et 8 % en 2025 sans aucune action.
+- **Décision :**
+  - un ROI en euros, avec des hypothèses publiques et une fourchette : journée de renfort 1 800 € (12 h-19 h), surcoût d'un jour extrême 5 000 €, 1 ha brûlé = 20 000 €, catastrophe 50 M€ une fois tous les 30 ans. Résultat : 1 € investi évite environ 4 € (renfort 2,6 € ; extrême 6 €) ; sous 21,3, 1 € n'en éviterait que 0,14 € ;
+  - trois objectifs pour 2027, un par recommandation, chacun avec un indicateur de résultat et un indicateur de mise en œuvre (`kpi/05_objectifs_smart_et_roi.md`) ;
+  - l'objectif 1 rapporte la surface au nombre d'après-midi à risque (787 m² en 2022-2025, cible 400 m²), pour ne pas dépendre de la sévérité de l'année.
+- **Raison :** la commande impose un budget limité : une recommandation sans coût n'est pas utilisable. Un objectif qu'on peut atteindre par hasard n'est pas mesurable au sens SMART.
+- **Coût :** les montants dépendent des hypothèses ; seul le classement des paliers est robuste. L'essentiel du gain vient de la catastrophe évitée, événement rare. Les objectifs 2027 se vérifieront sur NexSIS, la BDIFF 2027 n'étant publiée qu'en 2028.
+- **Date :** 2026-12-10
+- **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
+
+## 013 — Ajouter l'heure de l'alerte et le FWI max du jour à la table des feux
+
+- **Question :** Q2 et Q3.
+- **Manque :** la table gold `feux_de_foret` gardait le jour du feu mais pas son heure, ni le FWI max du département ce jour-là. Power BI ne pouvait pas refaire l'analyse par créneau ni les seuils du feu.
+- **Décision :** ajouter `heure_alerte` (0 à 23) et `fwi_max_departement` **à la fin** de la table (`pipeline/gold.py`, test dans `tests/test_gold.py`).
+- **Raison :** l'heure est dans la BDIFF brute (Date de première alerte) ; les placer en fin de table ne décale pas les colonnes déjà lues par le Power BI.
+- **Coût :** l'heure est celle de l'alerte, pas de l'éclosion. Le tableau de bord a été refait pour en profiter (`dashboard/SDIS77_Gravite.pbip`).
+- **Date :** 2026-12-10
+- **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
+
+## 014 — Retirer du dépôt les anciennes questions G1 à G5
+
+- **Question :** toutes.
+- **Manque :** après la décision 010, les documents mélangeaient les anciennes questions (G1 à G5) et les nouvelles (Q1 à Q4) : on ne savait plus lesquelles faisaient foi.
+- **Décision :** ne considérer que les questions Q1 à Q4. Tout ce qui relève de G1 à G5 est retiré du dépôt et reste consultable dans l'historique git (commit `087c9a1`) : matrice, diagnostic et fiches indicateurs v1, objectifs et recommandations du premier tableau de bord (`kpi/03`, `kpi/04`), script `objectifs_smart.py`, notebooks et ancien `.pbix`. Les documents actuels ne gardent de G1 à G5 que la ligne qui dit ce qu'est devenue chaque question (matrice de priorisation, `kpi/objectifs.md`).
+- **Raison :** un rendu cohérent, où chaque pièce dit la même chose que le pitch.
+- **Coût :** les anciennes études restent lisibles, mais ne sont plus tenues à jour. Ce journal n'est pas retiré : c'est l'historique de tous les choix.
+- **Date :** 2026-12-10
+- **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
