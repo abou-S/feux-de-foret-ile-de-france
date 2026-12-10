@@ -1,77 +1,74 @@
-# Matrice questions × sources (v1)
+# Matrice questions × sources
 
-Dernière mise à jour : 2026-11-20
+L'analyse porte sur la **gravité** des feux (surface brûlée) plutôt que sur leur nombre, depuis le feu de juillet 2026. Quatre questions, Q1 à Q4. Les anciennes questions G1 à G5 restent consultables dans l'historique git (commit `087c9a1`).
 
-Degrés : **complet** / **partiel** / **absent** / **inconnu**. Chaque degré a sa raison, avec la rubrique de la fiche ou la colonne du fichier.
+Degrés : **complet** / **partiel** / **absent** / **inconnu**.
 
-Base : les analyses d'Aboubacrine, Iris et Daryl, et les fiches d'identité de l'inventaire. Les sources du défi que personne n'a ouvertes ne sont pas dans la matrice (voir plus bas).
+## 1. Questions retenues
 
-## Questions retenues
-
-| N° | Question du groupe | Posée par |
+| N° | Question | Reprend |
 |---|---|---|
-| G1 | Les départs de feu en Seine-et-Marne sont-ils concentrés sur quelques communes ou massifs, et ces zones restent-elles les mêmes d'une année à l'autre ? | Aboubacrine Q1, Iris Q1, Daryl Q1 |
-| G2 | Pour chaque niveau de la Météo des forêts, quelle part des jours a connu au moins un départ de feu dans le 77, et combien de jours par été le dispositif renforcé serait-il déclenché selon le seuil ? | Aboubacrine Q2, Iris Q2 |
-| G3 | Quelle part des feux démarre les jours d'indice bas, et ces feux ont-ils des points communs (cause, lieu, période) ? | Iris Q3, Aboubacrine Q3 (partie « jours d'indice bas ») |
-| G4 | À niveau d'indice égal, le 77 a-t-il plus ou moins de feux que les autres départements d'Île-de-France ? (comparaison limitée à la région, décision 007) | Aboubacrine Q4, Iris Q4, Daryl Q4 |
-| G5 | Quelles conditions météorologiques, mesurées par les indices de danger (Fire weather index, Drought code, Duff moisture code, Fine fuel moisture code), ont été associées aux départs de feu et aux incendies les plus importants dans le 77 ? | Daryl Q2 |
+| Q1 | Quelle part de la surface brûlée est due aux feux les plus grands ? (77, 2016-2025) | Nouvelle |
+| Q2 | Qu'est-ce qui distingue les feux de 1 000 m² ou plus des autres : l'heure d'alerte, la commune, la cause ou le mois ? | G1 (commune), G3 (cause, période) |
+| Q3 | Pour chaque seuil du FWI, combien de jours de renfort faudrait-il par an, et quelle part de la surface brûlée ces jours couvrent-ils ? | G2, G3 (jours d'indice bas), G5 (FWI) |
+| Q4 | Pour chaque palier de renfort, les pertes évitées dépassent-elles le coût ? | Nouvelle |
 
-La numérotation de Daryl n'est pas la même dans sa section 1 et dans sa section 5 : ses questions 3 (seuil et moyens) et 4 (niveau de danger face aux incendies) sont inversées. On suit ici sa section 1.
+### Questions atomiques
 
-## Questions atomiques
-
-Chaque question du groupe est découpée en questions qui ne demandent qu'une seule chose, rangées par thème. C'est à ce niveau qu'on relie une question à une donnée précise. Les numéros G1 à G5 restent ceux utilisés dans le diagnostic, les objectifs et les fiches indicateurs.
-
-| N° | Thème | Question atomique | Données nécessaires |
+| N° | Thème | Question atomique | Données nécessaires (gold) |
 |---|---|---|---|
-| G1a | Lieu | Quelle part des départs de feu du 77 part de chaque commune ? | commune de chaque feu |
-| G1b | Lieu × temps | Les communes les plus touchées sont-elles les mêmes chaque année ? | commune et année de chaque feu |
-| G1c | Lieu | Quelle surface brûle dans chaque commune ? | commune et surface de chaque feu |
-| G2a | Danger × feux | Pour chaque niveau de la Météo des forêts, quelle part des jours a eu au moins un départ de feu dans le 77 ? | niveau du jour, feux du jour |
-| G2b | Danger | Combien de jours par saison chaque niveau est-il atteint dans le 77 ? | niveau du jour |
-| G2c | Danger × feux | Pour chaque valeur du FWI, quelle part des jours a eu au moins un départ de feu dans le 77 ? | FWI du jour, feux du jour (décision 008) |
-| G3a | Danger × feux | Quelle part des feux du 77 part un jour de niveau 1, ou hors de la saison de l'indice ? | niveau du jour de chaque feu |
-| G3b | Cause | Quelles sont les causes de ces feux ? | cause de chaque feu |
-| G3c | Temps | À quels mois partent ces feux ? | date de chaque feu |
-| G4a | Comparaison | Pour chaque département d'Île-de-France, quelle part des jours a eu un feu, à chaque niveau ? | niveau et feux du jour, par département |
-| G4b | Comparaison | Combien de feux par an dans chaque département d'Île-de-France ? | département et année de chaque feu |
-| G5a | Météo | Quelle valeur prend chaque indice (FWI, FFMC, DMC, DC, ISI, BUI) les jours avec feu, et les jours sans feu ? | indices du jour, feux du jour |
-| G5b | Météo | Quelle valeur prennent ces indices les jours des plus gros feux ? | indices du jour, surface de chaque feu |
+| Q1a | Gravité | Quelle part de la surface font les 10 % de feux les plus grands ? | `feux_de_foret.surface_m2` |
+| Q1b | Gravité | Quelle part des feux, et de la surface, font les feux de 1 000 m² ou plus ? | `surface_m2` |
+| Q2a | Temps | À quelle heure partent les feux graves, et les autres ? | `heure_alerte` |
+| Q2b | Lieu | Les feux graves partent-ils plus souvent de Fontainebleau que les autres ? | `code_insee` |
+| Q2c | Cause | Les causes des feux graves sont-elles différentes ? | `cause` |
+| Q2d | Temps | À quels mois partent les feux graves ? | `date` |
+| Q3a | Danger | Combien de jours par an le FWI max du 77 dépasse-t-il 11,2, 21,3 et 38 ? | `suivi_journalier_departement.fwi_max` |
+| Q3b | Danger × gravité | Quelle part de la surface brûle les jours au-dessus de chaque seuil ? | `feux_de_foret.fwi_max_departement`, `surface_m2` |
+| Q3c | Danger × temps | Quelle part de la surface brûle l'après-midi des jours au-dessus de 21,3 ? | `fwi_max_departement`, `heure_alerte` |
+| Q3d | Danger | Quelle part de la surface brûle les jours où la Météo des forêts est au niveau 2 ou plus ? | `niveau_mdf_j1` |
+| Q4a | Coût | Combien coûte un palier par an, en année moyenne et en année comme 2026 ? | Q3a, coût d'une journée (hypothèse) |
+| Q4b | Gain | Quelles pertes évite-t-il ? | Q1, Q3b, valeur d'un hectare et d'une catastrophe (hypothèses) |
 
-Non retenues telles quelles :
-- Daryl Q3 (« quel seuil et quelle répartition des moyens offrent le meilleur compromis ») : c'est la décision de la direction, pas une question analytique. Elle demande aussi un coût que aucune source ne donne. G2 et G4 en sont la partie qu'on peut mesurer.
-- Aboubacrine Q3 (« indice par secteur du 77 ») : fondue dans G3, car l'indice n'existe pas sous le département (voir décision 003).
+### Matrice questions × sources
 
-## Matrice
+| Question | BDIFF | Interventions SIS | Météo des forêts | Copernicus (EMS) | Sources externes |
+|---|---|---|---|---|---|
+| Q1 | **partiel** : surface de chaque feu (Surface parcourue (m2)), 2016-2025. 232 surfaces sur 291 sont estimées, pas mesurées. 2026 absente | **absent** : pas de feu individuel | **absent** | **absent** | ONF et presse pour le feu de juillet 2026 (≈ 1 960 ha), sans bilan officiel |
+| Q2 | **partiel** : heure (Date de première alerte), commune (Code INSEE), cause (Nature), date. Heure de l'alerte, pas de l'éclosion ; cause inconnue pour 53 % des feux, 64 % des feux graves | **absent** | **absent** | **absent** | — |
+| Q3 | **partiel** : jour et surface de chaque feu, croisés avec le FWI sur 2022-2025 seulement (118 feux) | **absent** | **partiel** : niveau de 1 à 4, étés 2024-2026 seulement, d'où le choix du FWI (décision 008) | **partiel** : FWI max du département, chaque jour de 2022 au 31/08/2026. Reconstitution après coup, pas la prévision de la veille ; maille d'environ 30 km | — |
+| Q4 | **partiel** : la surface donne les pertes ordinaires | **absent** : aucun coût | **absent** | **partiel** : le nombre de jours par palier donne le coût | **partiel** : coût d'une journée (indemnités des volontaires), valeur d'un hectare (reconstitution, services rendus par la forêt). Ce sont des hypothèses, avec une fourchette |
 
-| Question | BDIFF | Interventions SIS | Météo des forêts | Copernicus (EMS) |
-|---|---|---|---|---|
-| G1 | **partiel** : commune de chaque feu (Code INSEE, Nom de la commune), surface (Surface parcourue (m2)), date. 2016-2025 vérifié pour le 77 (fiche Iris). Pas de massif ni de coordonnées. 2026 absente | **absent** : une ligne par département et par an (Département, Numéro) | **absent** : que le niveau de danger (niveau_j1, niveau_j2) | **absent** : grille latitude × longitude d'indices de danger, pas de feux (rubrique Grain) |
-| G2 | **partiel** : jour du feu (Date de première alerte) et Département. Seulement des feux de forêt, 2026 absente | **absent** : aucune date au jour | **partiel** : un niveau par jour et département (date, num_dep, niveau_j1), le 77 y est. Seulement 2024-2026, et le 77 est au niveau 1 les 120 jours de 2024 | **partiel** : FWI par jour, par département et par point (`fwinx`), toute l'année, vérifié dans les fichiers 2024-2026. Ce n'est pas le niveau de la Météo des forêts mais son indice de base. 2016-2023 à déposer (#46) |
-| G3 | **partiel** : cause (Nature), Code INSEE, date. Cause manquante pour 132 feux sur 251 (fiche Iris). Pas de coordonnées donc pas de proximité routes ou habitations | **absent** : pas de feu individuel | **partiel** : indice au département seulement (num_dep) | **partiel** : FWI du jour de chaque feu, y compris d'avril à mai (`fwinx`, toute l'année). Pas plus fin que les 13 points de la grille |
-| G4 | **partiel** : l'export Île-de-France 2024-2025 suffit pour la comparaison régionale (décision 007), mais « nombre d'incendies inconnu » pour 75, 92, 93, 94 (BSPP), 3 feux dans le 78 et le 91, aucun dans le 95. Pas de surface boisée | **partiel** : « Feux de végétations » par département et par an, mais aucune date, et une seule ligne pour la BSPP | **partiel** : 96 départements par jour (num_dep, niveau_j1). Le niveau dépend de la forêt de chaque département (présentation PDF), donc pas comparable tel quel | **partiel** : FWI calculé avec la même formule partout, donc comparable entre 77, 78, 91, 94 et 95. Aucun point dans le 75, le 92 et le 93 |
-| G5 | **partiel** : c'est le côté « feux » de la question : jour (Date de première alerte), commune (Code INSEE) et surface (Surface parcourue (m2)) de chaque feu, ce qui permet de trouver les plus gros. Aucune condition météo : il faut croiser avec les indices | **absent** : une ligne par département et par an, ni feu individuel ni date | **partiel** : un niveau de synthèse de 1 à 4 par jour et par département (niveau_j1), calculé d'après l'indice de danger intégré (présentation PDF). Ce n'est pas la valeur des indices eux-mêmes, et les composantes (Drought code, Duff moisture code, Fine fuel moisture code) n'y sont pas. 2024-2026 seulement | **partiel** : Fire weather index, Drought code, Duff moisture code et Fine fuel moisture code, quotidiens depuis 1940 (fiche de Daryl, rubriques Grain et Période). Aucun feu. Grille latitude × longitude ; Daryl a ajouté le département de chaque point (`code_departement`), mais pas de commune fiable. Vérifié dans les fichiers 2024-2026 (`fwinx`, `ffmcode`, `dufmcode`, `drtcode`). 2016-2023 manquent (#46), mises à jour suspendues depuis le 16/11/2026 |
+Aucune question n'a de source « complet ». Q4 est la plus fragile : ses montants dépendent d'hypothèses externes. C'est pourquoi on la garde avec ses fourchettes, et on montre que le classement des paliers ne change pas sur toute la fourchette (`kpi/05_objectifs_smart_et_roi.md`, section 5).
 
-Pour G5, ni la BDIFF ni Copernicus ne suffisent seules : il faut les croiser par la date. Le croisement par le lieu se fait au département (colonne `code_departement` des fichiers Copernicus) ; plus fin, il faudrait placer les communes de la BDIFF sur la grille.
+## 2. Matrice de priorisation
 
-Aucune question n'a de source « complet ».
+Notes de 1 à 3 (3 = le mieux ; pour l'effort, 3 = peu d'effort). **Règle :** une ligne notée 1 en disponibilité **et** en qualité est écartée. Les autres sont classées par valeur rapportée à l'effort.
 
-## Lecture dans les deux sens
+| Question | Disponibilité | Qualité | Valeur | Effort | Total /12 | Décision | Visuel |
+|---|---|---|---|---|---|---|---|
+| **Q1** Gravité concentrée | **3** : BDIFF 2016-2025 complète pour le 77 | **2** : surfaces surtout estimées | **3** : change l'indicateur de tout le projet | **3** | **11** | **Retenue** | Carte KPI (73 %) et barres : part des feux contre part de la surface |
+| **Q2** Profil des feux graves | **3** : heure, commune et date toujours remplies | **2** : heure d'alerte ; cause inconnue pour 64 % des feux graves | **3** : répond au « où » et au « quand » | **3** | **11** | **Retenue** | Barres : feux graves par créneau horaire |
+| **Q3** Seuil du FWI | **2** : 4 saisons croisées | **2** : FWI reconstitué, pas la prévision | **3** : répond au « à quel niveau » | **2** | **9** | **Retenue** | Courbe : jours par an et part de la surface couverte, selon le seuil |
+| **Q4** ROI | **2** : coûts et valeurs pris dans des sources publiques | **1** : aucun bilan officiel du feu de 2026 | **3** : répond à la contrainte de budget | **2** | **8** | **Retenue, avec fourchettes** | Cartes KPI (coût, pertes évitées, gain pour 1 €) et barres du coût par année |
+| G1 Concentration par commune | 3 | 3 | 2 : le lieu ne distingue pas les feux graves | 3 | 11 | **Intégrée à Q2** (fixe le lieu du renfort : le massif) | — |
+| G3 Feux des jours d'indice bas | 2 | 1 : cause inconnue pour 64 % | 2 | 3 | 8 | **Intégrée à Q3** comme palier « vigilance » (garde-fou) | — |
+| G5 Indices détaillés (FFMC…) | 2 | 1 : gain observé sur une seule saison | 2 : hors commande | 2 | 7 | **Écartée pour le rendu**, piste pour plus tard | — |
+| G4 Comparaison Île-de-France | 1 : 3 feux chez les voisins | 1 : BSPP inconnue | 2 | 3 | 7 | **Écartée** (décision 007), citée comme limite | — |
 
-**Questions sans source complète.** Toutes. Les manques qui reviennent :
-- les massifs (G1) : aucune source ne localise les feux plus finement que la commune ;
-- un historique de l'indice de plus de 3 saisons (G2, G4) ;
-- les feux de 2026, la saison la plus utile, pas encore diffusée par la BDIFF (G1, G2, G4) ;
-- la surface boisée par département (G4) ;
-- le lien entre les indices de Copernicus (grille de points) et les feux de la BDIFF (communes, sans coordonnées) : résolu au niveau du département (moyenne et maximum des points), pas plus fin (G5) ;
-- Copernicus avant 2024, pour tester le seuil sur dix ans (G2, #46).
+Q1 et Q2 ont le meilleur rapport valeur sur effort. Q3 et Q4 coûtent plus, mais sans elles la commande (« à quel niveau », avec un budget limité) resterait sans réponse.
 
-**Sources sans question, ou à interroger.**
-- Interventions SIS : ne répond complètement à aucune question. Elle ne sert que de contexte pour G4. Une question qu'on n'a pas posée : quelle part de l'activité du SDIS 77 représentent les feux de végétation, pour juger si un dispositif renforcé pèse lourd dans le budget ?
-- Copernicus : fichiers déposés et vérifiés (2024-2026). Seule source des indices détaillés (G5) et seul indice disponible toute l'année et sur plusieurs années (G2, décision 008).
-- Sources du défi non ouvertes, qui pourraient combler des manques : BD Forêt et Admin Express (massifs, communes, G1 ; Admin Express servirait aussi à relier la grille de Copernicus aux communes, G5), Corine Land Cover ou BD Forêt (surface boisée, G4).
+## 3. Lecture dans les deux sens
 
-## Divergences entre fiches (tranchées)
+**Les manques qui reviennent :**
+- la BDIFF 2026, qui contient le plus grand feu de l'histoire du massif (Q1, Q3) ;
+- la prévision du FWI de la veille, au lieu de sa reconstitution (Q3) ;
+- le coût réel d'une journée de renfort et le délai d'arrivée des engins (Q4), à demander au SDIS (export NexSIS) ;
+- la cause des feux graves (Q2).
+
+**Sources sans question :** les interventions SIS ne servent à aucune des questions Q1 à Q4. Elles pourraient chiffrer la part des feux de végétation dans l'activité du SDIS 77.
+
+## 4. Divergences entre fiches sources (tranchées)
 
 | Sujet | Décision |
 |---|---|
