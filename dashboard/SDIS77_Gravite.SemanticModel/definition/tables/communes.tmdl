@@ -1,0 +1,39 @@
+table communes
+	lineageTag: e51c4f80-b9d2-5620-a56f-8f9d8f58600c
+
+	column code_insee
+		dataType: string
+		lineageTag: 14fd7e39-1d88-5528-9b7c-29669587f9d4
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = User
+
+	column nom
+		dataType: string
+		lineageTag: e26894bd-6467-59a4-b4c5-71a6051e406e
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = User
+
+	column code_departement
+		dataType: string
+		lineageTag: 80904315-19a9-5210-b5c5-b87f9fcd451d
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = User
+
+	partition communes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierGold & "communes.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {
+				        {"code_insee", type text}, {"nom", type text}, {"code_departement", type text}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

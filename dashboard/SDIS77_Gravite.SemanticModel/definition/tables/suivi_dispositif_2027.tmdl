@@ -1,0 +1,69 @@
+table suivi_dispositif_2027
+	lineageTag: 8c95ec2d-f0de-5b06-a040-f9183c554d06
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8ef31a34-bdf9-5286-a09c-d7c2bf6c0f7f
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column fwi_prevu
+		dataType: double
+		lineageTag: 388a88f6-ff76-5b7b-830c-9b2c4e2b9583
+		summarizeBy: none
+		sourceColumn: fwi_prevu
+
+		annotation SummarizationSetBy = User
+
+	column renfort_active
+		dataType: int64
+		formatString: 0
+		lineageTag: c2937d6d-a021-5994-ba72-908077dd4705
+		summarizeBy: none
+		sourceColumn: renfort_active
+
+		annotation SummarizationSetBy = User
+
+	column extreme_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 18b84c40-05d4-5586-9684-6ee823c223c4
+		summarizeBy: none
+		sourceColumn: extreme_active
+
+		annotation SummarizationSetBy = User
+
+	column cout_eur
+		dataType: double
+		lineageTag: 329268eb-c881-5b03-9b56-5c609994b8c9
+		summarizeBy: none
+		sourceColumn: cout_eur
+
+		annotation SummarizationSetBy = User
+
+	column commentaire
+		dataType: string
+		lineageTag: acfbf1b6-3296-5189-919c-c8a8e1f0c070
+		summarizeBy: none
+		sourceColumn: commentaire
+
+		annotation SummarizationSetBy = User
+
+	partition suivi_dispositif_2027 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierModeles & "suivi_dispositif_2027.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {
+				        {"date", type date}, {"fwi_prevu", type number}, {"renfort_active", Int64.Type}, {"extreme_active", Int64.Type},
+				        {"cout_eur", type number}, {"commentaire", type text}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

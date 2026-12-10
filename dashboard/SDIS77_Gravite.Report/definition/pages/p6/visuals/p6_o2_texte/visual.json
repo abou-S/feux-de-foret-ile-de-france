@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p6_o2_texte",
+  "position": {
+    "x": 444,
+    "y": 108,
+    "z": 6000,
+    "height": 150,
+    "width": 392,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Objectif 2 · R2 · Aucun grand feu, même un jour extrême",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#B5481A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En déclarant « jour extrême » tous les jours où le FWI prévu atteint 38, le SDIS 77 et la préfecture feront en sorte qu'aucun feu ne dépasse 50 ha dans le 77 en 2027 (1 960 ha en juillet 2026 ; aucun feu de plus de 5 ha de 2016 à 2025).",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#14201C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+table 'Seuil FWI'
+	lineageTag: df624c71-d47a-5bb8-a075-f0f4e6883f16
+
+	column 'Seuil FWI'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 55cbe058-61b4-5262-b074-5f83afd91072
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seuil FWI]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Seuil FWI' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 500, 1 ), "Seuil FWI", [Value] / 10 )
+
+	annotation PBI_Id = dfe49018d84e5064a438ca19274f8769

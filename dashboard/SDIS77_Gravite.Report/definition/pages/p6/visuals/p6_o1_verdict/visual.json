@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p6_o1_verdict",
+  "position": {
+    "x": 32,
+    "y": 420,
+    "z": 5000,
+    "height": 94,
+    "width": 392,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Mise en œuvre : renfort en place au moins 95 % des jours où le FWI prévu atteint 21,3.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#3E4A45"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mise en œuvre : à mesurer en 2027 · Verdict : à vérifier au 31/10/2027",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#3E4A45",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
