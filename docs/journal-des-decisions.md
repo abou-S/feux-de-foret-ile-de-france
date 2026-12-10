@@ -156,3 +156,24 @@ Une entrée par décision. La ligne « Auteurs » dit qui l'a prise : « décisi
 - **Coût :** les anciennes études restent lisibles, mais ne sont plus tenues à jour. Ce journal n'est pas retiré : c'est l'historique de tous les choix.
 - **Date :** 2026-12-10
 - **Auteurs :** décision de toute l'équipe (Aboubacrine, Iris, Daryl, Harold)
+
+## 015 — Objectifs SMART A, B et C, avec des cibles fixées hors du bruit
+
+- **Question :** Q2, Q3 et Q4.
+- **Manque :**
+  - les « objectifs d'analyse » (« Mesurer, Comparer, Calculer, Chiffrer… d'ici le 11/12/2026 ») étaient les réponses aux questions, pas des résultats visés par le SDIS : ils ne pouvaient pas être ratés ;
+  - O1 (787 → 400 m² par après-midi de renfort) aurait été atteint sans action en 2023 (48 m²) et en 2024 (0 m²) ; O2 (aucun feu de plus de 50 ha) l'aurait été 9 ans sur 10 ; O3 (140 k€) partait d'un coût calculé par le plan lui-même ;
+  - le FWI n'existe dans gold que pour 2022-2025 : le bruit d'une année sur l'autre ne peut pas être mesuré de façon fiable.
+- **Décision :**
+  - trois objectifs, formulés dans `kpi/objectifs.md` (section 3), vérifiés critère par critère dans `kpi/05_objectifs_smart_et_roi.md` (section 4), mesurés dans `kpi/02_fiches_indicateurs.md` :
+    - A (Q3) : part de la surface brûlée partie un jour de renfort, de 1 % (Météo des forêts, 2024-2025) à au moins 60 %, sans renfort sous 21,3 ;
+    - B (Q2) : part des feux de l'après-midi à risque qui deviennent graves, de 36 % à 15 % au plus, sans hausse hors du créneau ;
+    - C (Q3) : part des jours extrêmes où un feu devient grave, de 17 % à 0, avec un arrêté demandé chaque jour extrême ;
+  - Q1 n'a pas d'objectif propre : elle fixe l'unité (la gravité). Q4 sert au classement et au ROI ; sa règle (aucun renfort sous 21,3) devient la condition de A ;
+  - le bruit est remplacé par la probabilité d'atteindre la cible par hasard (loi binomiale ; tirage au sort de saisons pour A). Une cible n'est retenue que si cette probabilité est inférieure à 10 %. C'est ce qui fixe 15 % pour B (25 % : jusqu'à 31 %) et le passage de C à une part de jours (la surface par jour extrême atteignait 1 900 m² par hasard 21 % du temps, deux jours faisant 95 % de la surface) ;
+  - règles de lecture : pas de verdict sous 1 ha brûlé (A), sous 10 feux cumulés (B), sous 15 jours extrêmes cumulés (C) ; en dessous, bilan prolongé d'une saison ;
+  - la référence de A est prise sur toute l'année (65 feux de 2024-2025), comme la mesure : 1 %, et non 6 % (feux d'été seulement). La saison de feux des indicateurs est l'année civile (glossaire).
+- **Raison :** un objectif est atteint ou raté ; sa cible ne doit pas pouvoir être atteinte par hasard. Tous les calculs sont dans `docs/analyse/gravite_et_roi.py`.
+- **Coût :** les cibles de B et C sont des propositions de l'équipe, à valider avec le SDIS. B et C peuvent ne se juger qu'en 2029 si 2027-2028 comptent peu de feux ou de jours extrêmes. Les mesures Power BI des anciens objectifs O1 à O3 (`dashboard/`) ne sont pas encore mises à jour.
+- **Date :** 2026-12-11
+- **Auteurs :** proposée par Aboubacrine, à valider par l'équipe
