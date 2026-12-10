@@ -51,15 +51,18 @@ def suivi_journalier_departement(mdf: pd.DataFrame, cop_points: pd.DataFrame, fe
 
 
 def feux_de_foret(feux: pd.DataFrame, mdf: pd.DataFrame, cop_points: pd.DataFrame) -> pd.DataFrame:
-    """Un feu, avec le niveau de la Météo des forêts et le FWI moyen de son département ce jour-là (vides si inconnus)."""
+    """Un feu, avec le niveau de la Météo des forêts, le FWI moyen et le FWI max de son département ce jour-là
+    (vides si inconnus), et l'heure de la première alerte (0 à 23)."""
     niveau = mdf.rename(columns={'date_concernee': 'date', 'niveau_j1': 'niveau_mdf_j1'})[['date', 'code_departement', 'niveau_mdf_j1']]
-    fwi = (_indices_departement(cop_points).rename(columns={'fwi_moyen': 'fwi_departement'})
-           [['date', 'code_departement', 'fwi_departement']])
+    fwi = (_indices_departement(cop_points).rename(columns={'fwi_moyen': 'fwi_departement', 'fwi_max': 'fwi_max_departement'})
+           [['date', 'code_departement', 'fwi_departement', 'fwi_max_departement']])
     t = (feux.merge(niveau, on=['date', 'code_departement'], how='left')
          .merge(fwi, on=['date', 'code_departement'], how='left'))
     t['niveau_mdf_j1'] = t['niveau_mdf_j1'].astype('Int64')
+    t['heure_alerte'] = pd.to_datetime(t['date_alerte']).dt.hour.astype('Int64')
+    # Les nouvelles colonnes sont à la fin : le modèle Power BI lit les premières colonnes par leur position.
     colonnes = ['id_feu', 'date', 'code_insee', 'code_departement', 'surface_m2', 'precision_surface', 'cause',
-                'niveau_mdf_j1', 'fwi_departement']
+                'niveau_mdf_j1', 'fwi_departement', 'heure_alerte', 'fwi_max_departement']
     return t[colonnes].sort_values(['date', 'id_feu']).reset_index(drop=True)
 
 

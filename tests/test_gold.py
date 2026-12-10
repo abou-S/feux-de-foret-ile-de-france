@@ -5,13 +5,14 @@ from pipeline.gold import calendrier, departements, points_meteo, feux_de_foret,
 J = pd.Timestamp
 
 
-def feux(lignes):
-    """lignes : (id, annee, date, departement, insee)"""
-    return pd.DataFrame([{'id_feu': i, 'annee': a, 'date': J(d), 'code_departement': dep, 'code_insee': insee,
+def feux(lignes, heure=14):
+    """lignes : (id, annee, date, departement, insee). Toutes les alertes sont à `heure` h 30."""
+    return pd.DataFrame([{'id_feu': i, 'annee': a, 'date_alerte': J(d) + pd.Timedelta(hours=heure, minutes=30), 'date': J(d),
+                          'code_departement': dep, 'code_insee': insee,
                           'commune': 'X', 'surface_m2': 10.0, 'precision_surface': 'Estimées', 'cause': None}
                          for i, a, d, dep, insee in lignes],
-                        columns=['id_feu', 'annee', 'date', 'code_departement', 'code_insee', 'commune', 'surface_m2',
-                                 'precision_surface', 'cause'])
+                        columns=['id_feu', 'annee', 'date_alerte', 'date', 'code_departement', 'code_insee', 'commune',
+                                 'surface_m2', 'precision_surface', 'cause'])
 
 
 def mdf(lignes):
@@ -75,6 +76,14 @@ def test_fwi_departement_est_la_moyenne_des_points():
     f = feux([('2025-1', 2025, '2025-07-01', '77', '77186')])
     t = feux_de_foret(f, mdf([]), cop_points([('2025-07-01', '77', 10.0), ('2025-07-01', '77', 20.0)]))
     assert t['fwi_departement'].tolist() == [15.0]
+
+
+def test_feu_garde_heure_alerte_et_fwi_max():
+    f = feux([('2025-1', 2025, '2025-07-01', '77', '77186')], heure=15)
+    t = feux_de_foret(f, mdf([]), cop_points([('2025-07-01', '77', 10.0), ('2025-07-01', '77', 20.0)]))
+    assert t['heure_alerte'].tolist() == [15]
+    assert t['fwi_max_departement'].tolist() == [20.0]
+    assert list(t.columns[-2:]) == ['heure_alerte', 'fwi_max_departement']  # à la fin : Power BI lit par position
 
 
 def test_fwi_max():
