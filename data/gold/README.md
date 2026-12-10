@@ -19,9 +19,9 @@ communes ──── feux_de_foret   suivi_journalier_departement   danger_jour
 
 | Table | Une ligne = | Lignes | Sert à |
 |---|---|---|---|
-| `feux_de_foret` | un feu de forêt | 291 | G1 (où partent les feux), G3 (feux des jours d'indice bas) |
-| `suivi_journalier_departement` | un jour dans un département | 6 163 | G2 (seuil), G4 (comparer les départements), G5 (indices) |
-| `danger_journalier_point_meteo` | un jour en un point de la grille Copernicus | 12 662 | G2 et G5 sur un point précis (ex. près de Fontainebleau) |
+| `feux_de_foret` | un feu de forêt | 291 | Q1 (gravité), Q2 (heure, commune, cause), Q3 (surface couverte par seuil) |
+| `suivi_journalier_departement` | un jour dans un département | 9 813 | Q3 (jours par seuil), Q4 (coût par palier) |
+| `danger_journalier_point_meteo` | un jour en un point de la grille Copernicus | 22 152 | Q3 sur un point précis (ex. Féricy, près de Fontainebleau) |
 | `calendrier` | un jour (tous les jours de 2016 à 2026, sans trou) | 4 018 | filtrer par date, année, mois, saison |
 | `departements` | un département d'Île-de-France | 8 | filtrer par département, savoir si les feux sont connus |
 | `communes` | une commune touchée par au moins un feu | 100 | afficher le nom des communes |
@@ -45,15 +45,19 @@ communes ──── feux_de_foret   suivi_journalier_departement   danger_jour
 | `precision_surface` | texte | `Estimées` (232 feux) ou `Mesurées` (59) | jamais |
 | `cause` | texte | `Involontaire (particulier)`, `Involontaire (travaux)`, `Accidentelle`, `Malveillance` | la cause est inconnue (166 feux sur 291) |
 | `niveau_mdf_j1` | entier | niveau de la Météo des forêts ce jour-là : 1 faible, 2 modéré, 3 élevé, 4 très élevé | le jour est hors de la saison de l'indice (publié de juin à septembre, depuis 2024) |
-| `fwi_departement` | décimal | indice de danger Copernicus (FWI) du département ce jour-là | pas de donnée Copernicus ce jour-là (avant 2024 pour l'instant) |
+| `fwi_departement` | décimal | indice de danger Copernicus (FWI) du département ce jour-là : moyenne des points | pas de donnée Copernicus ce jour-là (avant 2022) |
+| `heure_alerte` | entier | heure de la première alerte (0 à 23). C'est l'heure de l'alerte, pas de l'éclosion | jamais |
+| `fwi_max_departement` | décimal | FWI du point le plus dangereux du département ce jour-là (comme `fwi_max` du suivi journalier). Sert aux seuils 21,3 et 38 | comme `fwi_departement` |
 
-Exemple réel : `2025-21228 | 2025-04-09 | 77186 | 77 | 380 | Estimées | Involontaire (particulier) | (vide) | 13,9` → un feu de 380 m² à Fontainebleau le 9 avril 2025, causé par un particulier, sans niveau Météo des forêts (avril, hors saison), avec un FWI de 13,9 dans le 77 ce jour-là.
+Les deux dernières colonnes ont été ajoutées à la fin du fichier pour ne pas décaler les colonnes déjà chargées dans Power BI.
+
+Exemple réel (9 premières colonnes) : `2025-21228 | 2025-04-09 | 77186 | 77 | 380 | Estimées | Involontaire (particulier) | (vide) | 13,9` → un feu de 380 m² à Fontainebleau le 9 avril 2025, causé par un particulier, sans niveau Météo des forêts (avril, hors saison), avec un FWI de 13,9 dans le 77 ce jour-là.
 
 ---
 
 ## `suivi_journalier_departement` : chaque jour, dans chaque département
 
-**Une ligne = un jour dans un département d'Île-de-France.** Du 01/01/2024 au 06/10/2026. C'est la table centrale pour le seuil de déclenchement.
+**Une ligne = un jour dans un département d'Île-de-France.** Du 01/01/2022 au 06/10/2026 (FWI Copernicus jusqu'au 31/08/2026, Météo des forêts jusqu'au 06/10/2026). C'est la table centrale pour le seuil de déclenchement.
 
 | Colonne | Type | Ce que c'est | Vide quand… |
 |---|---|---|---|
@@ -71,7 +75,7 @@ Exemple réel : `2025-21228 | 2025-04-09 | 77186 | 77 | 380 | Estimées | Involo
 | `jour_avec_feu` | vrai/faux | vrai si au moins un feu ce jour-là | **inconnu**, mêmes cas que `nb_feux` |
 | `ffmc_max`, `dmc_max`, `dc_max`, `isi_max`, `bui_max` | décimal | le même indice au point le plus dangereux du département ce jour-là | comme `fwi_max` |
 
-Les moyennes et les maximums sont calculés par le pipeline à partir des points de `danger_journalier_point_meteo`. Pour comparer les indices entre eux (G5), comparez des maximums entre eux, ou des moyennes entre elles. Les colonnes `*_max` sont à la fin du fichier pour ne pas décaler les colonnes déjà chargées dans Power BI.
+Les moyennes et les maximums sont calculés par le pipeline à partir des points de `danger_journalier_point_meteo`. Pour comparer les indices entre eux, comparez des maximums entre eux, ou des moyennes entre elles. Les colonnes `*_max` sont à la fin du fichier pour ne pas décaler les colonnes déjà chargées dans Power BI.
 
 Plus le FWI est haut, plus le danger météorologique est fort. Il est continu et sans unité : dans le 77, il va de 0 à environ 40. Classes EFFIS de référence : moins de 11,2 faible ; 11,2 à 21,3 modéré ; 21,3 à 38 élevé ; 38 à 50 très élevé.
 
@@ -79,7 +83,7 @@ Plus le FWI est haut, plus le danger météorologique est fort. Il est continu e
 
 ## `danger_journalier_point_meteo` : chaque jour, en chaque point de la grille
 
-**Une ligne = un jour en un point de la grille Copernicus.** Les points sont espacés d'environ 30 km. Du 01/01/2024 au 31/08/2026.
+**Une ligne = un jour en un point de la grille Copernicus.** Les points sont espacés d'environ 30 km. Du 01/01/2022 au 31/08/2026.
 
 | Colonne | Type | Ce que c'est | Vide quand… |
 |---|---|---|---|
