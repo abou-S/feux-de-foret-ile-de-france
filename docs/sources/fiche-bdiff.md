@@ -23,7 +23,7 @@ Fichier de référence : `data/bronze/bdiff/Incendies_2016_2025.csv` (export du 
 | Clés disponibles | `Code INSEE` (commune), `Département`, `Date de première alerte` (jour, pour croiser avec la Météo des forêts et Copernicus), `Année` + `Numéro` (identifiant du feu) |
 | Données personnelles | Pas de nom ni d'adresse. Les colonnes décès et bâtiments détruits existent mais sont à 0 ou vides pour tous nos feux d'Île-de-France (voir `docs/qualite/donnees-personnelles.md`) |
 | Licence | Licence Ouverte v2.0, d'après la fiche data.gouv.fr. Les mentions légales du portail n'en parlent pas |
-| Questions servies | G1 (où partent les feux), G2 et G3 (jour du feu, à croiser avec l'indice), G4 (comparaison des départements), G5 (côté « feux ») |
+| Questions servies | Q1 (surface de chaque feu), Q2 (heure, commune, cause, date), Q3 (jour du feu, à croiser avec le FWI), Q4 (surface brûlée, base des pertes) |
 
 ## Schéma de données (24 colonnes)
 

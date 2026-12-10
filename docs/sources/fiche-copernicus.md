@@ -17,7 +17,7 @@ Lien : https://ewds.climate.copernicus.eu/datasets/cems-fire-historical-v1 (« F
 | Clés disponibles | `time` (jour), `latitude` + `longitude` (point), `code_departement` (ajouté par Daryl) |
 | Données personnelles | Aucune : données météorologiques |
 | Licence | Creative Commons Attribution (CC BY) |
-| Questions servies | G2 (seuil sur le FWI, décision 008), G3 (danger les jours des feux), G4 (FWI comparable d'un département à l'autre), G5 (les indices détaillés) |
+| Questions servies | Q3 (seuil sur le FWI, décisions 008 et 011 ; jours par seuil), Q4 (nombre de jours, base du coût) |
 
 ## Schéma de données
 

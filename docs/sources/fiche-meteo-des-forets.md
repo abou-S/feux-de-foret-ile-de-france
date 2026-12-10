@@ -22,7 +22,7 @@ Fichiers : `data/bronze/meteo_des_forets/mdf_2024.csv`, `mdf_2025.csv`, `mdf_202
 | Clés disponibles | `num_dep` (département) et `date` (publication) : jour concerné = date de publication + 1 jour pour `niveau_j1` |
 | Données personnelles | Aucune |
 | Licence | Licence Ouverte v2.0 |
-| Questions servies | G2 (le niveau du seuil), G3 (jours de niveau bas), G4 (comparaison des départements, avec réserve) |
+| Questions servies | Q3 (comparaison : niveau 2 ou plus = 6 % de la surface ; reste l'outil d'information du public, décision 011) |
 
 ## Schéma de données (5 colonnes)
 
