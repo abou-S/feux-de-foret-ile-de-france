@@ -8,14 +8,7 @@ Ces fichiers sont produits par `python -m pipeline` et lus par Power BI. Ils son
 
 ## Vue d'ensemble
 
-```
-                                   calendrier
-                    ┌──────────────────┼────────────────────────┐
-                    │                  │                        │
-communes ──── feux_de_foret   suivi_journalier_departement   danger_journalier_point_meteo ──── points_meteo
-                    │                  │
-                    └─── departements ─┘
-```
+Le [modèle cible](../../docs/modele-cible.md#1-le-modèle) présente le schéma en étoile et le rôle de ses relations.
 
 | Table | Une ligne = | Lignes | Sert à |
 |---|---|---|---|
