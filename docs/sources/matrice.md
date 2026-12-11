@@ -19,10 +19,10 @@ Degrés : **complet** / **partiel** / **absent** / **inconnu**.
 |---|---|---|---|
 | Q1a | Gravité | Quelle part de la surface font les 10 % de feux les plus grands ? | `feux_de_foret.surface_m2` |
 | Q1b | Gravité | Quelle part des feux, et de la surface, font les feux de 1 000 m² ou plus ? | `surface_m2` |
-| Q2a | Temps | À quelle heure partent les feux graves, et les autres ? | `heure_alerte` |
+| Q2a | Temps | À quelle heure les feux graves et les autres feux sont-ils signalés pour la première fois ? | `heure_alerte` |
 | Q2b | Lieu | Les feux graves partent-ils plus souvent de Fontainebleau que les autres ? | `code_insee` |
 | Q2c | Cause | Les causes des feux graves sont-elles différentes ? | `cause` |
-| Q2d | Temps | À quels mois partent les feux graves ? | `date` |
+| Q2d | Temps | Au cours de quels mois les feux graves sont-ils signalés ? | `date` |
 | Q3a | Danger | Combien de jours par an le FWI max du 77 dépasse-t-il 11,2, 21,3 et 38 ? | `suivi_journalier_departement.fwi_max` |
 | Q3b | Danger × gravité | Quelle part de la surface brûle les jours au-dessus de chaque seuil ? | `feux_de_foret.fwi_max_departement`, `surface_m2` |
 | Q3c | Danger × temps | Quelle part de la surface brûle l'après-midi des jours au-dessus de 21,3 ? | `fwi_max_departement`, `heure_alerte` |

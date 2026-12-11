@@ -76,7 +76,7 @@ Chaque cible est choisie pour avoir une **probabilité estimée inférieure à 1
 |---|---|
 | Action | Placer un groupe feux de forêt près du massif de Fontainebleau, de 12 h à 19 h, les jours où le FWI prévu atteint 21,3. |
 | Objectif | Que moins de feux de l'après-midi à risque deviennent graves. |
-| **SMART** | **D'ici la fin de la saison 2028 (bilan sur au moins 10 feux cumulés depuis 2027), faire passer de 36 % à 15 % au plus la part des feux qui deviennent graves (1 000 m² ou plus) parmi ceux partis entre 13 h et 18 h un jour où le FWI atteint 21,3, sans que cette part augmente pour les feux partis le matin ou le soir.** |
+| **SMART** | **D'ici la fin de la saison 2028 (bilan sur au moins 10 feux cumulés depuis 2027), faire passer de 36 % à 15 % au plus la part des feux qui deviennent graves (1 000 m² ou plus) parmi les feux signalés de 13 h (incluse) à 18 h (exclue) un jour où le FWI atteint 21,3, sans que cette part augmente pour les feux partis le matin ou le soir.** |
 
 - **Situation de référence :** 36 % (8 feux graves sur 22, 2022-2025). Mesurée. Condition : 12 % hors du créneau (3 sur 26).
 - **Cible :** 15 %. Des cibles testées (15, 20 et 25 %), c'est la seule dont la probabilité estimée reste sous 10 % sur toute la plage testée : 7,3 % au plus, de 10 à 22 feux (25 % : jusqu'à 31 %). À valider avec le SDIS.
