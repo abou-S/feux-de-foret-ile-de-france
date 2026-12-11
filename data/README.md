@@ -9,4 +9,4 @@
 | `journal_chargement.csv` | Une ligne par fichier lu et par exécution (empreinte, lignes lues) | Non |
 | `.env` | Les clés d'API (Météo-France…) | **Jamais** |
 
-Tout ce qui est hors de `bronze/` reste sur ton poste : fichiers de travail, téléchargements intermédiaires, exports personnels.
+Les fichiers de travail, téléchargements intermédiaires et exports personnels restent sur ton poste. Le tableau indique les fichiers partagés dans le dépôt.
