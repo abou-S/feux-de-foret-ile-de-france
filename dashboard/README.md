@@ -1,6 +1,6 @@
 # Tableau de bord Power BI
 
-Le tableau de bord est au format projet Power BI : `SDIS77_Gravite.pbip`. Le modèle (tables, relations, mesures DAX) est dans `SDIS77_Gravite.SemanticModel/`, le rapport (pages et visuels) dans `SDIS77_Gravite.Report/`. Les objectifs et recommandations qu'il présente sont expliqués dans `kpi/05_objectifs_smart_et_roi.md`.
+Le tableau de bord est au format projet Power BI : `SDIS77_Gravite.pbip`. Le modèle (tables, relations, mesures DAX) est dans `SDIS77_Gravite.SemanticModel/`, le rapport (pages et visuels) dans `SDIS77_Gravite.Report/`. Les recommandations sont détaillées dans [la note SMART et ROI](../kpi/05_objectifs_smart_et_roi.md). Les [objectifs A, B et C](../kpi/objectifs.md#3-les-objectifs-smart) font référence pour le projet. La page 6 présente les anciennes mesures O1 à O3 et sert d'historique.
 
 ## Ouvrir le tableau de bord
 

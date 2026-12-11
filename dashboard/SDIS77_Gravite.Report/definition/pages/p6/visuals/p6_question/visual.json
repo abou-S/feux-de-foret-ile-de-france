@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Question : ",
+                    "value": "Objectifs actuels : ",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#3E4A45",
@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "comment saura-t-on si le dispositif a marché ?",
+                    "value": "consulter les objectifs A, B et C dans kpi/objectifs.md.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#3E4A45"

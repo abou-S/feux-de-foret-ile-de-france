@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Conclusion",
+                    "value": "Suivi actuel",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#B5481A",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Chaque objectif a un indicateur de résultat et un indicateur de mise en œuvre : sans lui, un échec ne dit pas si c'est l'idée ou son exécution qui a manqué.",
+                    "value": "Les cartes ci-dessus documentent les anciennes cibles. Les règles de suivi des objectifs A, B et C figurent dans kpi/02_fiches_indicateurs.md.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#14201C"
