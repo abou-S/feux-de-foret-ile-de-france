@@ -24,7 +24,7 @@ Avec une contrainte : il ne peut pas renforcer partout, tout le temps. Chaque jo
 
 ### La courbe des seuils (FWI max du jour dans le 77, feux 2022-2025)
 
-| Seuil FWI | Classe EFFIS | Jours par an (2022-2025) | Jours en 2026 | Surface couverte |
+| Seuil FWI | Classe EFFIS | Jours par an (2022-2025) | Jours en 2026 (au 31/08) | Surface couverte (2022–2025) |
 |---|---|---|---|---|
 | 11,2 | Modéré | 83 | 108 | 95 % |
 | **21,3** | **Élevé** | **36** | **79** | **67 %** |
@@ -40,11 +40,13 @@ Passer de 21,3 à 11,2 ajoute 47 jours par an pour 28 points de surface, soit en
 
 ## 3. Le dispositif proposé
 
-| Palier | Déclencheur (FWI prévu la veille) | Jours par an, 2022-2026 (2026) | Moyens |
+| Palier | Déclencheur (FWI prévu la veille) | Moyenne des décomptes de 2022 à 2026 (décompte 2026) | Moyens |
 |---|---|---|---|
 | Vigilance | 11,2 inclus à 21,3 exclu | ≈ 43 (29) | Patrouilles de prévention avec l'ONF, sans renfort |
 | Renfort | 21,3 ou plus. Dès 38, le palier extrême ajoute des moyens au renfort | ≈ 45 (79) | Un groupe feux de forêt près du massif de Fontainebleau, de 12 h à 19 h |
 | Extrême | 38 ou plus | ≈ 11 (36) | Second groupe, guet, arrêté préfectoral sur les travaux en forêt, sites fermés |
+
+Les décomptes 2022–2025 portent sur des années complètes. Celui de 2026 s'arrête au 31 août et entre tel quel dans la moyenne de budget utilisée pour le ROI. Cette moyenne combine donc quatre années complètes et une période partielle.
 
 ## 4. Les objectifs SMART
 

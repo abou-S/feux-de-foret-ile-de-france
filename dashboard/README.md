@@ -42,8 +42,8 @@ Avec le filtre « 77 » (appliqué à toutes les pages) et sans autre filtre, le
 | `[Part de la surface des après-midi de renfort]` | 59 % |
 | `[Heures à risque par an]` | 180 |
 | `[Jours de vigilance par an]` / `[Jours de renfort par an]` / `[Jours extrêmes par an]` | 43 / 45 / 11 (43,4 / 44,6 / 10,8) |
-| `[Jours de renfort]` par année 2022 à 2026 | 63, 42, 2, 37, 79 |
-| `[Jours extrêmes]` par année 2022 à 2026 | 15, 1, 0, 2, 36 |
+| `[Jours de renfort]` de 2022 à 2026 (2026 au 31 août) | 63, 42, 2, 37, 79 |
+| `[Jours extrêmes]` de 2022 à 2026 (2026 au 31 août) | 15, 1, 0, 2, 36 |
 | `[Perte feux ordinaires par an]` | 130 089 € |
 | `[Perte catastrophe par an]` | 1 666 667 € |
 | `[R1 Coût]` / `[R1 Pertes évitées]` / `[R1 Gain pour 1 €]` | 80 280 € / 210 158 € / 2,6 |
@@ -51,7 +51,7 @@ Avec le filtre « 77 » (appliqué à toutes les pages) et sans autre filtre, le
 | `[R1+R2 Gain pour 1 €]` | 4,0 |
 | `[R3 Coût évité]` / `[R3 Pertes non évitées]` / `[R3 Économie nette]` | 130 200 € / 18 245 € / 111 955 € |
 | `[R3 Gain pour 1 € si on renforçait]` | 0,14 |
-| `[Coût du dispositif dans l'année]`, 2026 | 322 200 € |
+| `[Coût du dispositif dans l'année]`, 2026 au 31 août | 322 200 € |
 | `[O1 Départ 2022-2025]` | 787 m² |
 | `[Plus gros feu (ha)]` | 5,0 |
 
