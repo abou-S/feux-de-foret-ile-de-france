@@ -34,7 +34,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** service de pompiers militaires qui défend Paris et la petite couronne (75, 92, 93, 94). Il remplace le SDIS sur ces quatre départements.
 - **Sources et colonnes :** Interventions SIS (ligne Numéro = « BSPP », Département = « Paris »). BDIFF (« nombre d'incendies inconnu » pour 75, 92, 93, 94 en 2025).
 - **Divergences :** dans les interventions SIS, les quatre départements tiennent sur une seule ligne. Dans la Météo des forêts, ils ont chacun leur ligne, avec les mêmes niveaux.
-- **Règle retenue :** à décider (voir décision 004 du journal).
+- **Règle retenue :** les quatre départements restent distincts et leur nombre de feux est inconnu dans la BDIFF (décision 007).
 - **Unité ou granularité :** un service, quatre départements.
 - **Exemple :** interventions SIS 2024, BSPP : 223 feux de végétations pour Paris et la petite couronne.
 - **Statut :** validé
@@ -64,10 +64,10 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** le moment et l'endroit où un feu commence, même s'il est éteint tout de suite.
 - **Sources et colonnes :** BDIFF (une ligne par incendie de forêt, « Date de première alerte »). Interventions SIS (« Feux de végétations », un total par département et par an).
 - **Divergences :** la BDIFF ne compte que les incendies de forêt, avec la date et l'heure où l'info arrive au CODIS. Les interventions SIS comptent aussi les feux de champs ou de broussailles, sans date. Pour le 77, 55 feux dans la BDIFF en 2025 contre 225 feux de végétations dans le fichier SIS 2024 : deux années différentes, mais l'écart de définition est net.
-- **Règle retenue :** à décider. Proposition : un départ de feu = une fiche de la BDIFF.
+- **Règle retenue :** un départ de feu correspond à une fiche BDIFF de feu de forêt (décision 006).
 - **Unité ou granularité :** un feu, à la commune.
 - **Exemple :** BDIFF, fiche 2025-694, Pont-Scorff (56), alerte le 01/01/2025 à 01h08.
-- **Statut :** proposé
+- **Statut :** définition retenue dans le projet (décision 006)
 - **Origine de la définition :** page « Définitions » du portail BDIFF, puis proposition du groupe.
 - **Registre :** terme métier (pompiers)
 - **Contexte d'usage :** commande du SDIS, BDIFF, toutes les questions qui comptent des feux
@@ -79,11 +79,11 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** territoire identifié par un code (77 pour la Seine-et-Marne). Pour les pompiers, il peut aussi désigner le territoire d'un service d'incendie.
 - **Sources et colonnes :** BDIFF (Département), Météo des forêts (num_dep, de 01 à 95 plus 2A et 2B), interventions SIS (Numéro, Département).
 - **Divergences :** la Météo des forêts compte 96 départements, avec une ligne pour chacun des quatre départements de la BSPP. Les interventions SIS les regroupent sur une seule ligne « Paris ». Les codes sont du texte (`01`, `2B`), pas des nombres.
-- **Règle retenue :** à décider.
+- **Règle retenue :** un code département sur deux caractères, représenté en texte ; les quatre départements BSPP restent distincts (décision 007).
 - **Unité ou granularité :** un département.
 - **Exemple :** 77 = Seine-et-Marne.
-- **Statut :** à vérifier
-- **Origine de la définition :** fichiers des trois sources, à confirmer avec le COG de l'INSEE.
+- **Statut :** convention utilisée dans le pipeline
+- **Origine de la définition :** codes présents dans les fichiers des trois sources.
 - **Registre :** terme administratif
 - **Contexte d'usage :** code INSEE dans les trois sources, filtres du tableau de bord
 - **Synonymes, antonymes, à distinguer :** synonymes : code département, `num_dep`, `code_departement`. À distinguer : territoire d'un service d'incendie (la BSPP couvre 4 départements)
@@ -273,11 +273,11 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** jour où au moins un départ de feu a eu lieu dans le département.
 - **Sources et colonnes :** BDIFF (« Date de première alerte », Département). Pas dans les sources : c'est un terme du groupe pour l'ancienne question G2, qui n'est plus utilisée.
 - **Divergences :** la date de la Météo des forêts est celle de la publication, en UTC. L'indice du lendemain est publié la veille. Il faut fixer à quel jour du feu on rattache quel niveau.
-- **Règle retenue :** à décider (voir décision 002 du journal).
+- **Règle retenue :** au moins un feu BDIFF alerté ce jour dans le département ; valeur inconnue lorsque les données de feux sont absentes (décisions 006 et 007).
 - **Unité ou granularité :** un jour × un département.
 - **Exemple :** le 77 a un feu le 08/04/2025 (Le Vaudoué, 04h07) : jour avec feu.
-- **Statut :** proposé
-- **Origine de la définition :** proposition du groupe.
+- **Statut :** convention utilisée dans l'entrepôt
+- **Origine de la définition :** convention du groupe.
 - **Registre :** convention du projet
 - **Contexte d'usage :** colonne `jour_avec_feu` de l'entrepôt
 - **Synonymes, antonymes, à distinguer :** synonyme : jour de départ de feu. Antonyme : jour sans feu. Vide quand on ne sait pas (BSPP, 2026)
@@ -336,7 +336,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Règle retenue :** à décider.
 - **Unité ou granularité :** un niveau de 1 à 4, par département et par jour.
 - **Exemple :** Seine-et-Marne, 17/06/2026 : niveau 2.
-- **Statut :** à vérifier (sens de niveau_j1 et niveau_j2 non confirmé par la documentation)
+- **Statut :** défini dans le pipeline ; j1 désigne le lendemain et j2 le surlendemain.
 - **Origine de la définition :** présentation PDF de Météo-France, jointe au jeu « Archives de la Météo des forêts ».
 - **Registre :** terme technique (échelle Météo-France)
 - **Contexte d'usage :** Météo des forêts, colonne `niveau_mdf_j1`
@@ -408,7 +408,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** niveau de la Météo des forêts à partir duquel le SDIS 77 met en place le dispositif renforcé (patrouilles, guet…).
 - **Sources et colonnes :** aucune. Le seuil actuel n'est pas dans la commande.
 - **Divergences :** les chefs de centre n'ont pas tous la même idée du niveau « élevé ».
-- **Règle retenue :** à décider.
+- **Règle retenue :** utiliser le niveau prévu pour le lendemain, rattaché à sa date concernée dans le pipeline.
 - **Unité ou granularité :** un niveau de 1 à 4.
 - **Exemple :** non disponible.
 - **Statut :** à vérifier
