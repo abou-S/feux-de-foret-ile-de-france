@@ -60,7 +60,7 @@ Sur les seuls feux de l'été (juin-septembre, quand la Météo des forêts est 
 - **Bruit :** sur 20 000 saisons tirées au sort parmi les feux de 2024-2025 avec l'ancien déclenchement, la part ne dépasse jamais 8 % ; 60 % n'est jamais atteint. Avec le FWI, une saison atteint 60 % environ 6 fois sur 10 (une saison avec un gros feu un jour sous 21,3 la fait chuter, comme 2023 : 30 %).
 - **Seuil d'alerte :** une part de 10 % ou moins avec le FWI. L'ancien déclenchement n'a jamais dépassé 8 % ; en dessous de 10 %, le FWI ne fait pas mieux que la Météo des forêts : revoir l'indice.
 - **Règle de lecture :** pas de verdict sur une saison de moins de 1 ha brûlé. Le verdict 2027 est confirmé sur 2027-2028 cumulées.
-- **L'écart visé dépasse-t-il le bruit ?** Oui : 60 % n'est jamais atteint par hasard avec l'ancien déclenchement.
+- **L'écart visé dépasse-t-il le bruit ?** Oui dans les simulations : aucune saison tirée au sort avec la règle Météo des forêts n'atteint 60 %.
 
 ### Changer un paramètre
 

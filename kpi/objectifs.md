@@ -51,7 +51,7 @@ La notation qui justifie ces choix est dans la matrice de priorisation (`docs/so
 
 Trois objectifs pour le SDIS 77. Chacun part d'une question analytique et de la décision qu'elle nourrit. Les questions Q1 et Q4 n'ont pas d'objectif propre : Q1 fixe l'unité de mesure de tous les objectifs (la gravité des feux, pas leur nombre) ; Q4 sert au classement et au ROI (`kpi/05_objectifs_smart_et_roi.md`, section 5), et la règle de budget devient la condition de l'objectif A.
 
-Chaque cible est choisie pour **ne pas pouvoir être atteinte par hasard** : moins de 10 % de chances sans changement, d'après l'historique (décision 015). Le détail critère par critère (S, M, A, R, T) est dans `kpi/05_objectifs_smart_et_roi.md`, section 4 ; le calcul de chaque indicateur, son bruit et sa règle de lecture dans `kpi/02_fiches_indicateurs.md`. Les valeurs de départ sont calculées par `python docs/analyse/gravite_et_roi.py`.
+Chaque cible est choisie pour avoir une **probabilité estimée inférieure à 10 % d'être atteinte sans changement**, selon les hypothèses et l'échantillon historiques (décision 015). Le détail critère par critère (S, M, A, R, T) est dans `kpi/05_objectifs_smart_et_roi.md`, section 4 ; le calcul de chaque indicateur, son bruit et sa règle de lecture dans `kpi/02_fiches_indicateurs.md`. Les valeurs de départ sont calculées par `python docs/analyse/gravite_et_roi.py`.
 
 ### Objectif A · Q3 · Renforcer les jours où la surface brûle
 
@@ -79,7 +79,7 @@ Chaque cible est choisie pour **ne pas pouvoir être atteinte par hasard** : moi
 | **SMART** | **D'ici la fin de la saison 2028 (bilan sur au moins 10 feux cumulés depuis 2027), faire passer de 36 % à 15 % au plus la part des feux qui deviennent graves (1 000 m² ou plus) parmi ceux partis entre 13 h et 18 h un jour où le FWI atteint 21,3, sans que cette part augmente pour les feux partis le matin ou le soir.** |
 
 - **Situation de référence :** 36 % (8 feux graves sur 22, 2022-2025). Mesurée. Condition : 12 % hors du créneau (3 sur 26).
-- **Cible :** 15 %. Des cibles testées (15, 20 et 25 %), c'est la seule qu'on ne peut pas atteindre par hasard : 7,3 % de chances au plus, de 10 à 22 feux (25 % : jusqu'à 31 %). À valider avec le SDIS.
+- **Cible :** 15 %. Des cibles testées (15, 20 et 25 %), c'est la seule dont la probabilité estimée reste sous 10 % sur toute la plage testée : 7,3 % au plus, de 10 à 22 feux (25 % : jusqu'à 31 %). À valider avec le SDIS.
 - **Mise en œuvre :** la même que l'objectif A (le groupe est le même).
 
 ### Objectif C · Q3 · Aucun feu grave les jours extrêmes
@@ -94,7 +94,7 @@ Chaque cible est choisie pour **ne pas pouvoir être atteinte par hasard** : moi
 | **SMART** | **D'ici la fin de la saison 2028 (bilan sur au moins 15 jours extrêmes cumulés depuis 2027), faire passer la part des jours extrêmes (FWI de 38 ou plus) où un feu devient grave (1 000 m² ou plus) de 17 % à 0, avec un arrêté « jour extrême » demandé par le SDIS à la préfecture pour chacun de ces jours.** |
 
 - **Situation de référence :** 17 % (3 jours sur 18, 2022-2025 : le 18 juin, le 18 et le 19 juillet 2022). Mesurée.
-- **Cible :** 0 sur au moins 15 jours, qu'on ne peut pas atteindre par hasard (6,5 % de chances). À valider avec le SDIS.
+- **Cible :** 0 sur au moins 15 jours. Sans changement, la probabilité estimée est de 6,5 % pour 15 jours. À valider avec le SDIS.
 - **Mise en œuvre :** arrêté demandé au plus tard la veille à 18 h, 100 % des jours extrêmes.
 
 ## 4. Test de cohérence : peut-on atteindre l'objectif sans servir la stratégie ?

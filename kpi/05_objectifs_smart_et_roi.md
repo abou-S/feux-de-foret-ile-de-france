@@ -64,7 +64,7 @@ Part de la surface brûlée partie un jour de renfort : de **1 % à au moins 60 
 | Critère | Contenu |
 |---|---|
 | Spécifique | Un résultat (la part de la surface couverte par les jours de renfort), un déclencheur (FWI prévu de 21,3), une condition (aucun renfort sous 21,3) |
-| Mesurable | Surface des feux partis un jour de renfort / surface de tous les feux de la saison. Départ : 1 % avec la Météo des forêts de niveau 2 ou plus (524 m² sur 39 957 m², 65 feux de 2024-2025). Hors du bruit : avec l'ancien déclenchement, aucune saison simulée n'atteint 60 % (8 % au plus) |
+| Mesurable | Surface des feux partis un jour de renfort / surface de tous les feux de la saison. Départ : 1 % avec la Météo des forêts de niveau 2 ou plus (524 m² sur 39 957 m², 65 feux de 2024-2025). Hors du bruit : aucune des saisons simulées avec la règle Météo des forêts n'atteint la cible de 60 % ; la part de surface couverte ne dépasse pas 8 % dans ces simulations |
 | Atteignable | Sur les mêmes feux de 2024-2025, le seuil de 21,3 aurait couvert 83 % ; sur 2022-2025, 67 %. Une saison au FWI atteint 60 % environ 6 fois sur 10 : le bilan est confirmé sur deux saisons |
 | Réaliste | Le nombre de jours dépend du FWI : 36 par an en moyenne sur 2022-2025, 79 en 2026. Le coût suit (section 5) |
 | Temporel | Saison 2027 (année civile, décision 015), bilan au 31 décembre 2027, confirmé sur 2027-2028 |
@@ -77,7 +77,7 @@ Part des feux graves parmi les feux partis de 13 h à 18 h un jour à 21,3 ou pl
 | Critère | Contenu |
 |---|---|
 | Spécifique | Une population (les feux de l'après-midi un jour à risque), un seuil de gravité (1 000 m²), une condition (pas de hausse le matin et le soir) |
-| Mesurable | Feux de 1 000 m² ou plus / feux partis de 13 h à 18 h un jour où le FWI atteint 21,3. Départ : 36 % (8 sur 22, 2022-2025) ; hors créneau : 12 % (3 sur 26). Hors du bruit : sur 10 feux ou plus, 15 % n'est atteint par hasard que 7,3 % du temps au plus |
+| Mesurable | Feux de 1 000 m² ou plus / feux partis de 13 h à 18 h un jour où le FWI atteint 21,3. Départ : 36 % (8 sur 22, 2022-2025) ; hors créneau : 12 % (3 sur 26). Hors du bruit : sur 10 à 22 feux, la probabilité estimée d'atteindre 15 % ou moins sans changement culmine à 7,3 % |
 | Atteignable | Le groupe placé près du massif raccourcit le délai d'attaque, ce qui empêche une partie des feux de dépasser 1 000 m². Cible ambitieuse : il faut diviser la part par plus de 2. Proposition de l'équipe, à valider avec le SDIS |
 | Réaliste | Le même groupe que l'objectif A, sans coût supplémentaire |
 | Temporel | Bilan au 31 décembre 2028, sur au moins 10 feux cumulés depuis 2027 (environ 5 par an) ; prolongé d'une saison s'il en manque |
