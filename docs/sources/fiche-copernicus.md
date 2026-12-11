@@ -10,7 +10,7 @@ Lien : https://ewds.climate.copernicus.eu/datasets/cems-fire-historical-v1 (« F
 | Mode d'accès et format | API avec compte (Early Warning Data Store). Format d'origine NetCDF ou GRIB (multidimensionnel). Daryl l'a converti en CSV pour l'Île-de-France |
 | Grain (une ligne = ?) | Fichier natif : un jour × un point de grille (environ 30 km d'écart). Fichiers déposés : un jour × un point (`_idf`, `_77`) et un jour × un département (`_idf_dept_jour`, moyenne des points du département) |
 | Emprise géographique | Monde. Fichiers déposés : Île-de-France, 13 points (6 dans le 77). Aucun point dans le 75, le 92 et le 93 (trop petits) |
-| Période réellement couverte | Annoncée : depuis 1940. Fichiers déposés : du 01/01/2024 au 31/08/2026, **toute l'année** (pas seulement l'été). 2016-2023 à déposer (#46) |
+| Période réellement couverte | Annoncée : depuis 1940. Fichiers déposés : du 01/01/2022 au 31/08/2026, avec quatre années complètes (2022–2025) et une année partielle (2026). Les années 2016–2021 restent à déposer (#46) |
 | Date de dernière mise à jour affichée | 16/11/2026 ; un avis annonce une suspension des mises à jour à partir de cette date |
 | Fréquence de mise à jour | Quotidienne (suspendue depuis le 16/11/2026) |
 | Volumétrie | Fichier complet téléchargé : plus de 1 Go. Fichiers Île-de-France : 4 745 lignes (points) et 1 825 lignes (départements) par an |

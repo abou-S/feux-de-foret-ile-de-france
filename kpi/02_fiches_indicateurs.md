@@ -4,7 +4,7 @@ Une fiche par objectif (A, B et C, formulés dans `kpi/objectifs.md`, section 3,
 
 Chiffres recalculés par `python docs/analyse/gravite_et_roi.py` à partir des tables gold, y compris les tests de bruit.
 
-**Méthode du bruit, commune aux trois fiches.** Le FWI n'existe dans gold que pour 2022-2025 (4 saisons) : on ne peut pas mesurer le bruit d'une année sur l'autre de façon fiable. On mesure donc **la probabilité d'atteindre la cible par hasard**, sans aucun changement :
+**Méthode du bruit, commune aux trois fiches.** Les feux et le FWI sont disponibles conjointement dans gold sur 2022–2025 (quatre saisons) : on ne peut pas mesurer le bruit d'une année sur l'autre de façon fiable. On mesure donc **la probabilité d'atteindre la cible par hasard**, sans aucun changement :
 
 - pour une part de feux ou de jours (B et C), avec la loi binomiale, à partir de la part observée sur 2022-2025 ;
 - pour une part de surface (A), en tirant au sort 20 000 saisons parmi les feux observés.

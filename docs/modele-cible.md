@@ -58,7 +58,7 @@ Laissées de côté : les 15 autres colonnes de la BDIFF (dont décès et bâtim
 | 7 | **Feu de forêt ou feu de végétation ?** La BDIFF ne compte que les feux de forêt, le fichier SIS tous les feux de végétation | BDIFF, SIS | Définition de référence : un départ de feu = une fiche BDIFF. Le fichier SIS n'est pas chargé | décision 006, glossaire |
 | 8 | **Niveau de danger ou indice ?** La Météo des forêts donne un niveau de 1 à 4, ajusté à la forêt de chaque département ; Copernicus donne le FWI, une valeur continue calculée pareil partout | Météo des forêts, Copernicus | Les deux sont gardés dans des colonnes séparées, jamais convertis l'un dans l'autre | décision 008, glossaire « FWI » |
 | 9 | **Indice au département** : la valeur Copernicus du département est une moyenne de points, qui dilue le danger | Copernicus | On garde aussi le maximum (`fwi_max`) et la valeur de chaque point | `suivi_journalier_departement`, `danger_journalier_point_meteo` |
-| 10 | **Périodes différentes** : feux 2016-2025, Météo des forêts juin-septembre 2024-2026, Copernicus toute l'année 2024-2026 | les trois | Un calendrier continu de 2016 à 2026. Vide quand une source n'a rien ce jour-là, jamais 0 | `calendrier`, `data/gold/README.md` |
+| 10 | **Périodes différentes** : feux 2016-2025, Météo des forêts juin-septembre 2024-2026, Copernicus du 01/01/2022 au 31/08/2026 | les trois | Calendrier continu de 2016 à 2026. Les analyses croisées retiennent les dates communes aux sources nécessaires. Les valeurs inconnues restent vides | `calendrier`, `data/gold/README.md` |
 
 ## 4. Ce qui contrôle l'alignement
 

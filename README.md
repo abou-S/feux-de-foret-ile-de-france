@@ -28,7 +28,7 @@ Le détail, avec les questions atomiques et la matrice de priorisation, est dans
 |---|---|---|
 | BDIFF (base de données sur les incendies de forêt en France) | un feu de forêt : jour, commune, surface, cause | 2016-2025 |
 | Météo des forêts (Météo-France) | un niveau de danger de 1 à 4, par département et par jour | étés 2024-2026 |
-| Copernicus (indices de danger feux) | le FWI et ses composantes, par jour, par département et par point de grille | 2022 au 31/08/2026, toute l'année |
+| Copernicus (indices de danger feux) | le FWI et ses composantes, par jour, par département et par point de grille | 2022–2025 en années complètes, puis du 01/01 au 31/08/2026 |
 
 Une fiche par source dans [docs/sources/](docs/sources/), et la provenance des fichiers dans [data/bronze/SOURCES.md](data/bronze/SOURCES.md).
 
@@ -82,7 +82,7 @@ Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont
 
 ## Les limites à garder en tête
 
-- Seulement **quatre saisons** (2022-2025) pour croiser le FWI et les feux, deux (2024-2025) pour la Météo des forêts. La BDIFF 2026 n'est pas encore publiée.
+- Les dates communes à la BDIFF et au FWI couvrent **2022–2025**. Les croisements avec la Météo des forêts sont limités aux dates où un bulletin est disponible en **2024–2025**. La BDIFF 2026 n'est pas encore publiée.
 - Le **ROI** repose sur des hypothèses de coût et de valeur : le classement des paliers est solide, les montants non.
 - **Feux de forêt seulement** : les autres feux de végétation ne sont pas dans la BDIFF.
 - **Paris et la petite couronne** (BSPP) : nombre de feux inconnu. Dans les données, une case vide veut dire « on ne sait pas », jamais 0.

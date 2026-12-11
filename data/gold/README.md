@@ -155,7 +155,7 @@ Pour tester un seuil de FWI, créez un **paramètre de simulation** (Modélisati
 
 ## Les limites à afficher sur le tableau de bord
 
-- Seulement **2024 et 2025** pour croiser l'indice et les feux. 2026 n'a pas encore de feux publiés.
+- Le FWI peut être croisé avec les feux sur **2022–2025**. La Météo des forêts peut être croisée avec les feux et le FWI sur les dates de **2024–2025** couvertes par un bulletin applicable. Les feux de 2026 ne figurent pas encore dans la BDIFF.
 - **Feux de forêt seulement** (BDIFF), pas les autres feux de végétation (décision 006).
 - **BSPP (75, 92, 93, 94) :** nombre de feux inconnu.
 - Le FWI Copernicus est une **reconstitution après coup**, pas la prévision que le SDIS reçoit la veille.
