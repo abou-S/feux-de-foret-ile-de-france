@@ -17,7 +17,7 @@ Le feu de juillet 2026 (≈ 1 960 ha en 3 jours, contre 65 ha sur 2016-2025) a r
 | Q3 | Pour chaque seuil du FWI, combien de jours de renfort faudrait-il par an, et quelle part de la surface brûlée ces jours couvrent-ils ? |
 | Q4 | Pour chaque palier de renfort, les pertes évitées dépassent-elles le coût ? |
 
-**Notre réponse :** renforcer près du massif de Fontainebleau, de 12 h à 19 h, quand le FWI prévu atteint 21,3, avec un palier « extrême » à 38. Pour 1 € investi, environ 4 € de pertes évitées (`kpi/05_objectifs_smart_et_roi.md`).
+**Notre réponse :** renforcer près du massif de Fontainebleau, de 12 h à 19 h, quand le FWI prévu atteint 21,3, avec un palier « extrême » à 38. Dans le scénario central, le modèle estime environ 4 € de pertes évitées pour 1 € investi ([hypothèses du ROI](kpi/05_objectifs_smart_et_roi.md#5-les-recommandations-et-leur-roi)).
 
 La première version (questions G1 à G5) n'est plus utilisée ; elle reste consultable dans l'historique git (commit `087c9a1`).
 Le détail, avec les questions atomiques et la matrice de priorisation, est dans [docs/sources/matrice.md](docs/sources/matrice.md) ; les objectifs SMART dans [kpi/objectifs.md](kpi/objectifs.md).
@@ -83,7 +83,7 @@ Pour le tableau de bord, pas besoin de Python : les CSV de `data/gold/csv/` sont
 ## Les limites à garder en tête
 
 - Les dates communes à la BDIFF et au FWI couvrent **2022–2025**. Les croisements avec la Météo des forêts sont limités aux dates où un bulletin est disponible en **2024–2025**. La BDIFF 2026 n'est pas encore publiée.
-- Le **ROI** repose sur des hypothèses de coût et de valeur : le classement des paliers est solide, les montants non.
+- Le **ROI** repose sur des hypothèses de coût et de valeur : les montants et le classement s'interprètent dans le cadre des hypothèses étudiées.
 - **Feux de forêt seulement** : les autres feux de végétation ne sont pas dans la BDIFF.
 - **Paris et la petite couronne** (BSPP) : nombre de feux inconnu. Dans les données, une case vide veut dire « on ne sait pas », jamais 0.
 
