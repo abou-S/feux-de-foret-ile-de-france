@@ -22,7 +22,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Règle retenue :** Décision 011 ; colonne calculée `apres_midi_renfort` (modèle du tableau de bord, `dashboard/SDIS77_Gravite.SemanticModel/`).
 - **Unité ou granularité :** Un jour ; l'indicateur de contexte « surface par après-midi de renfort » s'exprime en m² brûlés par après-midi de renfort.
 - **Exemple :** 2022-2025 : 144 après-midi de renfort, 113 381 m² brûlés, soit 787 m² par après-midi.
-- **Statut :** validé (toute l'équipe, 10/12/2026)
+- **Statut :** validé 
 - **Origine de la définition :** Convention du projet.
 - **Registre :** convention du projet
 - **Contexte d'usage :** objectif B, Q2, Q3
