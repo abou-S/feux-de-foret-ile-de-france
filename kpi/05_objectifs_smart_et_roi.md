@@ -20,7 +20,7 @@ Avec une contrainte : il ne peut pas renforcer partout, tout le temps. Chaque jo
 | Q1 | La gravité est-elle concentrée sur quelques feux ? | **Oui.** 10 % des feux font 73 % de la surface brûlée. Les feux de 1 000 m² ou plus (32 % des feux) font 98 % de la surface. | `feux_de_foret`, 251 feux du 77, 2016-2025 |
 | Q2 | Qu'ont en commun les feux graves ? | **L'heure de première alerte.** 75 % des feux graves sont signalés entre 13 h (incluse) et 18 h (exclue), contre 43 % des feux sous 1 000 m². Le lieu (Fontainebleau : 49 % dans les deux groupes) et le mois ne les distinguent pas. La cause un peu : quand elle est connue, travaux et malveillance font 49 % des feux graves contre 21 % des petits, mais sur 29 feux graves seulement (64 % de causes inconnues). | `heure_alerte`, `code_insee`, `cause`, `date` |
 | Q3 | À partir de quel niveau de danger renforcer ? | **Renfort proposé de 12 h à 19 h dès un FWI prévu de 21,3.** Dans l'historique, les alertes entre 13 h et 18 h les jours à 21,3 ou plus représentent 59 % de la surface brûlée et un créneau d'environ 180 heures par an. La Météo des forêts de niveau 2 ou plus n'en couvre que 6 % l'été, 1 % sur toute la saison (2024-2025). | `fwi_max_departement`, `suivi_journalier_departement.fwi_max` |
-| Q4 | Le renfort est-il rentable ? | **Oui, au-dessus de 21,3 ; non en dessous.** 1 € investi évite environ 4 € de pertes. En dessous de 21,3, 1 € n'en éviterait que 0,14. | Hypothèses de la section 5 |
+| Q4 | Le renfort est-il rentable ? | **Oui à partir de 21,3 dans le scénario central.** 1 € investi évite environ 4 € de pertes. En dessous de 21,3, 1 € n'en éviterait que 0,14. | Hypothèses de la section 5 |
 
 ### La courbe des seuils (FWI max du jour dans le 77, feux 2022-2025)
 
@@ -42,8 +42,8 @@ Passer de 21,3 à 11,2 ajoute 47 jours par an pour 28 points de surface, soit en
 
 | Palier | Déclencheur (FWI prévu la veille) | Jours par an, 2022-2026 (2026) | Moyens |
 |---|---|---|---|
-| Vigilance | 11,2 à 21,3 | ≈ 43 (29) | Patrouilles de prévention avec l'ONF, sans renfort |
-| Renfort | 21,3 ou plus | ≈ 45 (79) | Un groupe feux de forêt près du massif de Fontainebleau, de 12 h à 19 h |
+| Vigilance | 11,2 inclus à 21,3 exclu | ≈ 43 (29) | Patrouilles de prévention avec l'ONF, sans renfort |
+| Renfort | 21,3 ou plus. Dès 38, le palier extrême ajoute des moyens au renfort | ≈ 45 (79) | Un groupe feux de forêt près du massif de Fontainebleau, de 12 h à 19 h |
 | Extrême | 38 ou plus | ≈ 11 (36) | Second groupe, guet, arrêté préfectoral sur les travaux en forêt, sites fermés |
 
 ## 4. Les objectifs SMART

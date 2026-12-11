@@ -23,9 +23,9 @@ Degrés : **complet** / **partiel** / **absent** / **inconnu**.
 | Q2b | Lieu | Les feux graves partent-ils plus souvent de Fontainebleau que les autres ? | `code_insee` |
 | Q2c | Cause | Les causes des feux graves sont-elles différentes ? | `cause` |
 | Q2d | Temps | Au cours de quels mois les feux graves sont-ils signalés ? | `date` |
-| Q3a | Danger | Combien de jours par an le FWI max du 77 dépasse-t-il 11,2, 21,3 et 38 ? | `suivi_journalier_departement.fwi_max` |
-| Q3b | Danger × gravité | Quelle part de la surface brûle les jours au-dessus de chaque seuil ? | `feux_de_foret.fwi_max_departement`, `surface_m2` |
-| Q3c | Danger × temps | Quelle part de la surface brûle l'après-midi des jours au-dessus de 21,3 ? | `fwi_max_departement`, `heure_alerte` |
+| Q3a | Danger | Combien de jours par an le FWI max du 77 atteint-il ou dépasse-t-il chacun des seuils (11,2, 21,3 et 38) ? | `suivi_journalier_departement.fwi_max` |
+| Q3b | Danger × gravité | Quelle part de la surface brûle les jours où le FWI atteint ou dépasse chaque seuil ? | `feux_de_foret.fwi_max_departement`, `surface_m2` |
+| Q3c | Danger × temps | Quelle part de la surface brûle l'après-midi des jours où le FWI atteint ou dépasse 21,3 ? | `fwi_max_departement`, `heure_alerte` |
 | Q3d | Danger | Quelle part de la surface brûle les jours où la Météo des forêts est au niveau 2 ou plus ? | `niveau_mdf_j1` |
 | Q4a | Coût | Combien coûte un palier par an, en année moyenne et en année comme 2026 ? | Q3a, coût d'une journée (hypothèse) |
 | Q4b | Gain | Quelles pertes évite-t-il ? | Q1, Q3b, valeur d'un hectare et d'une catastrophe (hypothèses) |
