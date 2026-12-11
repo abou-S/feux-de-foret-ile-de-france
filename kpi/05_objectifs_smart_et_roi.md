@@ -64,7 +64,7 @@ Part de la surface brûlée partie un jour de renfort : de **1 % à au moins 60 
 | Critère | Contenu |
 |---|---|
 | Spécifique | Un résultat (la part de la surface couverte par les jours de renfort), un déclencheur (FWI prévu de 21,3), une condition (aucun renfort sous 21,3) |
-| Mesurable | Surface des feux partis un jour de renfort / surface de tous les feux de la saison. Départ : 1 % avec la Météo des forêts de niveau 2 ou plus (524 m² sur 39 957 m², 65 feux de 2024-2025). Hors du bruit : aucune des saisons simulées avec la règle Météo des forêts n'atteint la cible de 60 % ; la part de surface couverte ne dépasse pas 8 % dans ces simulations |
+| Mesurable | Surface des feux partis un jour de renfort / surface de tous les feux de la saison. Référence simulée : 1 % avec la règle Météo des forêts de niveau 2 ou plus (524 m² sur 39 957 m², 65 feux de 2024-2025). Hors du bruit : aucune des saisons simulées avec la règle Météo des forêts n'atteint la cible de 60 % ; la part de surface couverte ne dépasse pas 8 % dans ces simulations |
 | Atteignable | Sur les mêmes feux de 2024-2025, le seuil de 21,3 aurait couvert 83 % ; sur 2022-2025, 67 %. Une saison au FWI atteint 60 % environ 6 fois sur 10 : le bilan est confirmé sur deux saisons |
 | Réaliste | Le nombre de jours dépend du FWI : 36 par an en moyenne sur 2022-2025, 79 en 2026. Le coût suit (section 5) |
 | Temporel | Saison 2027 (année civile, décision 015), bilan au 31 décembre 2027, confirmé sur 2027-2028 |

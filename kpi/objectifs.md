@@ -62,9 +62,9 @@ Chaque cible est choisie pour avoir une **probabilité estimée inférieure à 1
 |---|---|
 | Action | Déclencher le renfort sur le FWI prévu au lieu de la Météo des forêts. |
 | Objectif | Que les jours de renfort tombent les jours où la surface brûle. |
-| **SMART** | **D'ici la fin de la saison 2027 (bilan confirmé sur 2027-2028), faire passer la part de la surface brûlée partie un jour de renfort de 1 % (déclenchement actuel sur la Météo des forêts, 2024-2025) à au moins 60 %, sans renforcer aucun jour où le FWI prévu est sous 21,3.** |
+| **SMART** | **D'ici la fin de la saison 2027 (bilan confirmé sur 2027-2028), faire passer la part de la surface brûlée partie un jour de renfort de 1 % (règle simulée Météo des forêts ≥ 2, 2024-2025) à au moins 60 %, sans renforcer aucun jour où le FWI prévu est sous 21,3.** |
 
-- **Situation de référence :** 1 % (524 m² sur 39 957 m², les 65 feux de 2024-2025). Mesurée. Sur ces mêmes feux, le seuil de 21,3 aurait couvert 83 %.
+- **Situation de référence :** 1 % (524 m² sur 39 957 m², les 65 feux de 2024-2025). Estimée sous cette règle. Sur les mêmes 65 feux de l'année civile, le FWI aurait couvert 83 %. En se limitant aux dates où les deux indicateurs sont renseignés, les parts sont de 6 % et 37 %.
 - **Mise en œuvre :** renfort en place au moins 95 % des jours où le FWI prévu atteint 21,3.
 
 ### Objectif B · Q2 · Moins de feux qui deviennent graves l'après-midi

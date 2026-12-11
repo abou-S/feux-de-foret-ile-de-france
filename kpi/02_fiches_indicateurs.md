@@ -52,11 +52,11 @@ Indicateur : **part de la surface brûlée partie un jour de renfort** (%), avec
 | FWI ≥ 21,3, 2025 | 55 | 37 438 | 33 238 | 89 % |
 | **FWI ≥ 21,3, 2022-2025** | **118** | **192 098** | **128 443** | **67 %** |
 
-Sur les seuls feux de l'été (juin-septembre, quand la Météo des forêts est publiée), la Météo des forêts couvre 6 % de la surface et le FWI 37 % : une grande part du gain vient d'avril et mai.
+Sur les dates communes où les deux indicateurs sont renseignés en 2024–2025, les règles simulées couvrent respectivement 6 % et 37 % de la surface. La comparaison annuelle (1 % et 83 %) inclut les feux des dates sans bulletin Météo des forêts.
 
 ### Référence, bruit, règle de lecture
 
-- **Référence :** 1 %, le déclenchement actuel sur la Météo des forêts, sur toute la saison 2024-2025. Choisie avant de regarder les résultats 2027.
+- **Référence :** 1 % sur les années civiles 2024 et 2025, en simulant un renfort les jours où la Météo des forêts atteint le niveau 2 ou plus. Les jours sans bulletin sont comptés hors renfort dans ce scénario. Choisie avant de regarder les résultats 2027.
 - **Bruit :** sur 20 000 saisons tirées au sort parmi les feux de 2024-2025 avec l'ancien déclenchement, la part ne dépasse jamais 8 % ; 60 % n'est jamais atteint. Avec le FWI, une saison atteint 60 % environ 6 fois sur 10 (une saison avec un gros feu un jour sous 21,3 la fait chuter, comme 2023 : 30 %).
 - **Seuil d'alerte :** une part de 10 % ou moins avec le FWI. L'ancien déclenchement n'a jamais dépassé 8 % ; en dessous de 10 %, le FWI ne fait pas mieux que la Météo des forêts : revoir l'indice.
 - **Règle de lecture :** pas de verdict sur une saison de moins de 1 ha brûlé. Le verdict 2027 est confirmé sur 2027-2028 cumulées.
