@@ -49,13 +49,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indicateur combinant l'état d'humidité de la couche organique intermédiaire et celui des couches organiques profondes pour représenter l'accumulation de conditions favorables à la combustion.
 - **Sources et colonnes :** Copernicus CEMS, jeu « Fire danger indices historical data », variable affichée Build-up index, variable technique dans les fichiers GRIB2 : `fbupinx`.
 - **Divergences :** À distinguer du Drought Code et du Duff Moisture Code, qui décrivent séparément des couches de matières organiques. Aucune divergence entre sources vérifiée, car une seule source est retenue.
-- **Règle retenue :** Proposition : garder cet indicateur séparé des deux composantes, sans les assimiler. Décision du groupe non prise ; lien vers le journal à ajouter.
+- **Règle retenue :** Conserver séparément le BUI et ses composantes DMC et DC.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** 
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, BUI = 1,75 dans le fichier Copernicus 2025.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Description de la variable Build-up index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien de l'indice Forêt-Météo)
-- **Contexte d'usage :** fichiers Copernicus (`fbupinx`), Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus (`fbupinx`), indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : BUI, indice d'accumulation, ICD (indice de combustible disponible) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -94,10 +94,10 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Ensemble des moyens supplémentaires de surveillance et de prévention mentionnés dans la commande du SDIS, notamment les patrouilles et le guet.
 - **Sources et colonnes :** Message de commande du SDIS transmis dans le projet ; aucune variable correspondante identifiée dans le jeu Copernicus CEMS.
 - **Divergences :** La commande ne précise ni le nombre de personnes et d'engins engagés, ni les actions nécessaires pour qu'un dispositif soit considéré comme « renforcé ».
-- **Règle retenue :** À décider avec le groupe et le SDIS : établir les critères d'activation et les moyens inclus. Lien vers la décision à ajouter au journal.
-- **Unité ou granularité :** À définir (activation par jour, département ou secteur ; moyens humains et matériels).
-- **Exemple :**  « patrouilles » et le « guet » ; 
-- **Statut :** à vérifier.
+- **Règle retenue :** Le projet propose un groupe près du massif de 12 h à 19 h dès un FWI prévu de 21,3 ; les moyens supplémentaires du palier extrême sont décrits dans la décision 011.
+- **Unité ou granularité :** Un jour de renfort dans le 77, avec les moyens définis dans la proposition du projet.
+- **Exemple :** Renfort proposé pour un FWI prévu de 25.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Message de commande du SDIS transmis au groupe ; non défini par Copernicus CEMS.
 - **Registre :** terme métier (SDIS)
 - **Contexte d'usage :** commande du SDIS : ce qu'on déclenche à partir du seuil
@@ -109,13 +109,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indicateur de l'humidité présente dans les couches organiques profondes et compactes du sol forestier.
 - **Sources et colonnes :** Copernicus CEMS, variable affichée Drought code, variable technique dans les fichiers GRIB2 : `drtcode`.
 - **Divergences :** À ne pas confondre avec le Duff Moisture Code, associé à une couche organique moins profonde. Aucune divergence entre producteurs étudiée.
-- **Règle retenue :** Proposition : décrire la sécheresse profonde indépendamment de la sécheresse des couches intermédiaires. Lien vers une décision validée à ajouter.
+- **Règle retenue :** Conserver DC comme indice distinct des autres composantes.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** .
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, DC = 25,75.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Description de Drought code sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`drtcode`), Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus (`drtcode`), indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : DC, indice de sécheresse (IS chez Météo-France)
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -124,13 +124,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indicateur de l'humidité de matières organiques forestières moyennement profondes et peu compactées, situées approximativement entre 5 et 10 cm de profondeur selon la description fournie.
 - **Sources et colonnes :** Copernicus CEMS, variable affichée Duff moisture code, variable technique dans les fichiers GRIB2 : `dufmcode`.
 - **Divergences :** Ne caractérise pas la même couche que le Fine Fuel Moisture Code (combustibles superficiels) ou le Drought Code (couches profondes).
-- **Règle retenue :** Proposition : utiliser le DMC pour la couche intermédiaire uniquement ; décision collective et lien au journal à ajouter.
+- **Règle retenue :** Conserver DMC comme indice distinct de FFMC et DC.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** 
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, DMC = 1,0.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Description de Duff moisture code sur la fiche Copernicus CEMS, complétée par l'extrait fourni dans la conversation.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`dufmcode`), Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus (`dufmcode`), indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : DMC, indice d'humus (IH chez Météo-France)
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
@@ -139,13 +139,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indice qui estime la difficulté potentielle à maîtriser un incendie selon les conditions de danger du jour.
 - **Sources et colonnes :** Copernicus CEMS — `fdsrte`.
 - **Divergences :** Aucune identifiée.
-- **Règle retenue :** À définir.
+- **Règle retenue :** Conserver cet indice dans les fichiers bruts ; il ne fait pas partie des colonnes retenues en gold.
 - **Unité ou granularité :** Indice numérique sans unité, quotidien.
-- **Exemple :** Valeur réelle non vérifiée.
-- **Statut :** à vérifier
+- **Exemple :** Le 01/01/2025 à Étrépilly, DSR = 0,01953125.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Documentation Copernicus CEMS.
 - **Registre :** nom de variable technique
-- **Contexte d'usage :** fichiers Copernicus, Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus, indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : DSR, Daily Severity Rating, indice de sévérité journalière
 - **Ajouté par :** Daryl William Fabo, 2026-11-19.
 
@@ -154,10 +154,10 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Incendie touchant une zone forestière.
 - **Sources et colonnes :** Message de commande du SDIS ;
 - **Divergences :** Le SDIS parle de « départs de feu », tandis que la fiche Copernicus décrit des conditions favorables aux incendies ; ces notions ne désignent pas la même mesure.
-- **Règle retenue :** À décider : préciser quels incendies et départs de feu entrent dans le comptage. Lien vers la décision du journal à ajouter.
-- **Unité ou granularité :** Événement individuel (proposé) ; critères de dénombrement à confirmer.
-- **Exemple :** .
-- **Statut :** à vérifier.
+- **Règle retenue :** Un feu de forêt correspond à une fiche BDIFF dans le projet (décision 006).
+- **Unité ou granularité :** Une fiche BDIFF par feu de forêt.
+- **Exemple :** Le 09/04/2025, un feu de 380 m² est enregistré à Fontainebleau.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Formulation de la commande du SDIS ; limites établies à partir de l'objet du jeu Copernicus CEMS.
 - **Registre :** terme métier ; défini par la BDIFF
 - **Contexte d'usage :** BDIFF, commande du SDIS, toutes les questions
@@ -169,10 +169,10 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** feu qui touche de la végétation (forêt, mais aussi champs, broussailles, bords de route). Plus large qu'un feu de forêt.
 - **Sources et colonnes :** Interventions SIS (« Feux de végétations »).
 - **Divergences :** la BDIFF ne garde que les feux qui démarrent ou se propagent en forêt. Le fichier SIS ne définit pas la colonne, on ne sait pas ce qu'elle inclut.
-- **Règle retenue :** à décider.
+- **Règle retenue :** Les interventions SIS sont conservées comme contexte et ne sont pas additionnées aux feux BDIFF (décision 006).
 - **Unité ou granularité :** un nombre d'interventions par département et par an.
 - **Exemple :** SIS 2024, Seine-et-Marne : 225.
-- **Statut :** à vérifier
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** déduite du nom de la colonne, pas confirmée par la documentation.
 - **Registre :** terme métier (pompiers)
 - **Contexte d'usage :** statistiques des interventions SIS (colonne `Feux de végétations`)
@@ -199,29 +199,29 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indicateur de l'humidité des éléments végétaux fins proches de la surface, comme les aiguilles, feuilles mortes et petites brindilles, qui peuvent s'enflammer rapidement.
 - **Sources et colonnes :** Copernicus CEMS, variable affichée Fine fuel moisture code, variable technique dans les fichiers GRIB2 : `ffmcode`.
 - **Divergences :** Mesure un compartiment de combustible plus superficiel que le Duff Moisture Code et le Drought Code.
-- **Règle retenue :** Proposition : réserver ce terme à l'état des combustibles fins superficiels, sans l'utiliser comme nombre de départs de feu. Décision et lien au journal à ajouter.
+- **Règle retenue :** Conserver FFMC comme indice distinct des autres composantes.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** 
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, FFMC = 72,99609.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Description de Fine fuel moisture code sur la fiche Copernicus CEMS et extrait détaillé fourni dans la conversation.
 - **Registre :** acronyme ; terme technique (système canadien)
-- **Contexte d'usage :** fichiers Copernicus (`ffmcode`), Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus (`ffmcode`), indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : FFMC, ICL (indice de combustible léger) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
 ## Fire Danger Index (FDI) — Indice de danger d'incendie
 
 - **Définition :** Indicateur synthétique associé aux conditions favorables à l'apparition d'un feu et à sa propagation ; il ne compte pas les incendies réellement survenus.
-- **Sources et colonnes :** Copernicus CEMS, variable affichée Fire danger index. Nom technique dans le fichier : à vérifier.
+- **Sources et colonnes :** Copernicus CEMS, système australien McArthur : `fdimrk` dans les fichiers 2022–2025.
 - **Divergences :** Ne doit pas être assimilé au Fire Weather Index ou aux catégories de la Météo des forêts sans vérifier leurs méthodes et échelles respectives.
-- **Règle retenue :** Proposition : utiliser le nom complet FDI pour éviter les confusions avec FWI ; comparaison des seuils à décider et documenter dans le journal.
+- **Règle retenue :** Distinguer ce FDI australien du FWI canadien ; il reste dans les fichiers bruts.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** .
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, `fdimrk` = 0,94140625.
+- **Statut :** Défini par la documentation Copernicus.
 - **Origine de la définition :** Description de Fire danger index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique
-- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), Q3 (composante du FWI)
-- **Synonymes, antonymes, à distinguer :** synonyme : FDI, indice de danger d'incendie (système différent du FWI, à vérifier)
+- **Contexte d'usage :** Fichiers bruts Copernicus ; indice distinct du FWI.
+- **Synonymes, antonymes, à distinguer :** FDI McArthur ; à distinguer du FWI canadien.
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
 ## Fire Weather Index (FWI / `fwinx`) — Indice forêt-météo
@@ -231,8 +231,8 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Divergences :** Le FWI est une valeur d'indice ; il ne doit pas être confondu avec un incendie constaté ni être directement interprété comme l'un des niveaux de la Météo des forêts sans règle de correspondance validée.
 - **Règle retenue :** FWI numérique conservé tel quel ; on utilise le maximum des points du 77 et les classes EFFIS comme paliers (11,2, 21,3, 38), décisions 008 et 011.
 - **Unité ou granularité :** Sans unité ; estimation quotidienne sur une grille géographique.
-- **Exemple :** 
-- **Statut :** à vérifier.
+- **Exemple :** Le 01/01/2025 à Étrépilly, FWI = 0,84765625.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Description de Fire weather index sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système canadien)
 - **Contexte d'usage :** fichiers Copernicus (`fwinx`), seuil de déclenchement (décision 008), Q3, Q4
@@ -244,13 +244,14 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Valeur calculée à partir de conditions météorologiques et/ou de l'état des combustibles, destinée à représenter une dimension du danger d'incendie.
 - **Sources et colonnes :** Commande du SDIS (« indice ») ; fiche Copernicus CEMS présentant plusieurs indices, dont FDI et FWI. Aucune colonne générique unique « indice » identifiée.
 - **Divergences :** Dans la commande, le mot peut renvoyer aux niveaux annoncés par la Météo des forêts ; dans Copernicus, il désigne plusieurs variables numériques distinctes.
-- **Règle retenue :** À décider : toujours nommer l'indice utilisé et son échelle dans les analyses. Lien vers la décision du journal à ajouter.
+- **Règle retenue :** Nommer explicitement l’indice et son échelle dans les analyses (décision 008).
 - **Unité ou granularité :** Dépend de l'indice ; FDI et FWI sont affichés sans unité, à résolution quotidienne et spatiale quadrillée.
-- **Exemple :**
+- **Exemple :** Le FWI est un indice numérique ; 21,3 est un seuil retenu dans le projet.
+- **Statut :** définition utilisée dans le projet.
 - **Origine de la définition :** Message du SDIS et intitulés des variables de Copernicus CEMS.
 - **Registre :** langage courant, ambigu
 - **Contexte d'usage :** commande du SDIS (« l'indice annonce un danger élevé »)
-- **Synonymes, antonymes, à distinguer :** peut désigner le niveau de la Météo des forêts ou l'IFM : à faire préciser par le SDIS
+- **Synonymes, antonymes, à distinguer :** à distinguer : niveau de la Météo des forêts et indice FWI
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
 
 ## `infsinx` — Indice de propagation initiale
@@ -258,13 +259,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** Indice qui estime la vitesse potentielle de propagation d'un incendie au début de son développement.
 - **Sources et colonnes :** Copernicus CEMS — `infsinx`.
 - **Divergences :** Aucune identifiée.
-- **Règle retenue :** À définir.
+- **Règle retenue :** Conserver ISI comme indice distinct des autres composantes.
 - **Unité ou granularité :** Indice numérique sans unité, quotidien.
-- **Exemple :** Valeur réelle non vérifiée.
-- **Statut :** à vérifier
+- **Exemple :** Le 01/01/2025 à Étrépilly, ISI = 2,890625.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Documentation Copernicus CEMS.
 - **Registre :** nom de variable technique
-- **Contexte d'usage :** fichiers Copernicus, Q3 (composante du FWI)
+- **Contexte d'usage :** fichiers Copernicus, indices Copernicus
 - **Synonymes, antonymes, à distinguer :** synonymes : ISI, Initial Spread Index, IPI (indice de propagation initiale) chez Météo-France
 - **Ajouté par :** Daryl William Fabo, 2026-11-19.
 
@@ -291,7 +292,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Règle retenue :** Décisions 011 et 015.
 - **Unité ou granularité :** Un jour, dans le 77.
 - **Exemple :** 2022-2025 : 144 jours à 21,3 ou plus ; 2025 : 22 jours de niveau 2 ou plus à la Météo des forêts.
-- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Statut :** proposé dans la décision 015, validation de l'équipe en attente
 - **Origine de la définition :** Convention du projet.
 - **Registre :** convention du projet
 - **Contexte d'usage :** objectifs A et B, recommandation R1
@@ -315,13 +316,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 
 ## Météo des forêts
 
-- **Définition :** Information utilisée par le SDIS pour qualifier le niveau de danger d'incendie
+- **Définition :** Information publique de Météo-France sur le danger prévu de feux de forêt et de végétation.
 - **Sources et colonnes :** Message du SDIS ; aucune variable intitulée « Météo des forêts » dans le jeu Copernicus CEMS retenu.
 - **Divergences :** La Météo des forêts citée par le SDIS et les indices météorologiques Copernicus ne doivent pas être traités comme identiques sans correspondance démontrée.
-- **Règle retenue :** À décider : déterminer l'indicateur opérationnel exact et les niveaux utilisés par le SDIS, puis consigner la décision dans le journal.
-- **Unité ou granularité :** Niveau de danger par territoire et période ; échelle opérationnelle précise à vérifier.
-- **Exemple :** 
-- **Statut :** à vérifier.
+- **Règle retenue :** Utiliser les niveaux publiés par Météo-France, distincts des indices Copernicus (décisions 008 et 009).
+- **Unité ou granularité :** Un niveau de 1 à 4 par département, pour le lendemain et le surlendemain.
+- **Exemple :** Seine-et-Marne, 17/06/2026 : niveau 2.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** Message de commande du SDIS ; absence de définition équivalente identifiée sur la fiche Copernicus.
 - **Registre :** nom propre (produit Météo-France)
 - **Contexte d'usage :** commande du SDIS, Q3
@@ -333,7 +334,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Définition :** niveau de danger de feu prévu pour un département : 1 faible (vert), 2 modéré (jaune), 3 élevé (orange), 4 très élevé (rouge).
 - **Sources et colonnes :** Météo des forêts (niveau_j1, niveau_j2).
 - **Divergences :** la direction parle de « danger élevé » sans préciser le niveau : 3, ou 3 et 4 ? Le niveau tient compte de la forêt et des zones sensibles de chaque département : un niveau 3 n'a pas le même sens partout.
-- **Règle retenue :** à décider.
+- **Règle retenue :** Utiliser le niveau `niveau_j1`, prévision pour le lendemain, rattaché à sa date concernée.
 - **Unité ou granularité :** un niveau de 1 à 4, par département et par jour.
 - **Exemple :** Seine-et-Marne, 17/06/2026 : niveau 2.
 - **Statut :** défini dans le pipeline ; j1 désigne le lendemain et j2 le surlendemain.
@@ -345,12 +346,12 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 
 ## Palier
 
-- **Définition :** Un des trois niveaux du dispositif, choisi la veille selon le FWI prévu : vigilance (11,2 à 21,3), renfort (21,3 ou plus), extrême (38 ou plus).
+- **Définition :** Un des trois niveaux du dispositif, choisi la veille selon le FWI prévu : vigilance (11,2 inclus à 21,3 exclu), renfort (21,3 ou plus), extrême (38 ou plus, avec les moyens du renfort).
 - **Sources et colonnes :** Gold `fwi_max` ; colonne calculée `palier_fwi` (modèle du tableau de bord, `dashboard/SDIS77_Gravite.SemanticModel/`).
 - **Divergences :** Les bornes sont celles des classes EFFIS ; la Météo des forêts utilise une autre échelle.
 - **Règle retenue :** Décision 011.
 - **Unité ou granularité :** Un jour, dans le 77.
-- **Exemple :** 2022-2026, en moyenne par an : 43 jours de vigilance, 45 de renfort, 11 extrêmes.
+- **Exemple :** Moyenne des décomptes 2022–2026 : 43 jours de vigilance, 45 de renfort, 11 extrêmes ; 2026 est arrêtée au 31 août.
 - **Statut :** validé (toute l'équipe, 10/12/2026)
 - **Origine de la définition :** Classes EFFIS, puis décision du groupe.
 - **Registre :** convention du projet
@@ -360,13 +361,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 
 ## Règle de lecture
 
-- **Définition :** Règle fixée avant de regarder les résultats, qui dit à quelle condition on conclut qu'un objectif est atteint, raté, ou que les données ne permettent pas de trancher. Elle fixe un volume minimum (feux, jours, hectares) pour que la cible ne puisse pas être atteinte par hasard plus de 10 fois sur 100.
+- **Définition :** Règle fixée avant de regarder les résultats, qui dit à quelle condition on conclut qu'un objectif est atteint, raté, ou que les données ne permettent pas de trancher. Elle fixe un volume minimum (feux, jours, hectares) pour que la probabilité estimée d'atteindre la cible sans changement soit inférieure à 10 %, selon les hypothèses du modèle.
 - **Sources et colonnes :** Calcul : `docs/analyse/gravite_et_roi.py` (loi binomiale pour une part de feux ou de jours, tirage au sort de saisons pour une part de surface).
 - **Divergences :** Aucune.
 - **Règle retenue :** Décision 015.
 - **Unité ou granularité :** Un objectif.
 - **Exemple :** Objectif C : verdict seulement avec au moins 15 jours extrêmes cumulés ; en dessous, bilan prolongé d'une saison.
-- **Statut :** validé (décision 015, à valider par l'équipe)
+- **Statut :** proposé dans la décision 015, validation de l'équipe en attente
 - **Origine de la définition :** Cours de KPI (plan d'attribution, « règle de lecture »), précisée par le groupe.
 - **Registre :** convention du projet
 - **Contexte d'usage :** objectifs A, B et C, fiches indicateurs
@@ -377,7 +378,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 
 - **Définition :** Pertes évitées divisées par le coût d'une mesure, sur un an. Dans le pitch : « pour 1 € investi, x € de pertes évitées ».
 - **Sources et colonnes :** Calcul du projet : jours par palier (gold) × coût d'une journée ; pertes évitées = surface et risque de catastrophe × valeur (hypothèses, `kpi/05_objectifs_smart_et_roi.md` §5).
-- **Divergences :** Les montants dépendent d'hypothèses (valeur d'un hectare, coût et fréquence d'une catastrophe) ; seul le classement des paliers est robuste.
+- **Divergences :** Les montants dépendent d'hypothèses (valeur d'un hectare, coût et fréquence d'une catastrophe) ; les résultats et le classement dépendent des hypothèses étudiées.
 - **Règle retenue :** Décision 012.
 - **Unité ou granularité :** Sans unité (€ évités pour 1 € investi), par an.
 - **Exemple :** Renfort : 210 k€ évités pour 80 k€, soit 2,6 € pour 1 €.
@@ -396,7 +397,7 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 - **Règle retenue :** pour les indicateurs des objectifs A, B et C, la saison est l'année civile (1er janvier-31 décembre) : tous les feux de l'année comptent, y compris ceux d'avril-mai et d'automne (décision 015).
 - **Unité ou granularité :** une période de dates.
 - **Exemple :** MdF 2025 : du 03/06/2025 au 30/09/2025.
-- **Statut :** validé pour les indicateurs (décision 015, à valider par l'équipe)
+- **Statut :** proposé pour les indicateurs dans la décision 015, validation de l'équipe en attente
 - **Origine de la définition :** fichiers des archives et présentation PDF de Météo-France.
 - **Registre :** langage métier
 - **Contexte d'usage :** commande du SDIS (« printemps et été »), période de l'indice
@@ -405,13 +406,13 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 
 ## Seuil de déclenchement
 
-- **Définition :** niveau de la Météo des forêts à partir duquel le SDIS 77 met en place le dispositif renforcé (patrouilles, guet…).
+- **Définition :** valeur d'un indice ou niveau de danger à partir duquel un dispositif est déclenché.
 - **Sources et colonnes :** aucune. Le seuil actuel n'est pas dans la commande.
 - **Divergences :** les chefs de centre n'ont pas tous la même idée du niveau « élevé ».
-- **Règle retenue :** utiliser le niveau prévu pour le lendemain, rattaché à sa date concernée dans le pipeline.
-- **Unité ou granularité :** un niveau de 1 à 4.
-- **Exemple :** non disponible.
-- **Statut :** à vérifier
+- **Règle retenue :** Le projet propose un renfort dès un FWI prévu de 21,3 et un palier extrême dès 38 (décision 011).
+- **Unité ou granularité :** une valeur de FWI ou un niveau de danger.
+- **Exemple :** Un FWI prévu de 25 déclenche le renfort proposé.
+- **Statut :** défini pour le projet.
 - **Origine de la définition :** mail de la direction du SDIS 77.
 - **Registre :** terme métier ; décision
 - **Contexte d'usage :** Q3, courbe des seuils du tableau de bord
@@ -421,14 +422,21 @@ Chaque entrée indique aussi son **registre** (terme technique, métier, adminis
 ## Spread Component (SC) — Composante de propagation
 
 - **Définition :** Indicateur de la vitesse potentielle de propagation du front principal d'un incendie.
-- **Sources et colonnes :** Copernicus CEMS, variable affichée Spread component. Nom technique dans le fichier : à vérifier.
+- **Sources et colonnes :** Copernicus CEMS, système américain NFDRS : `scnfdr` dans le catalogue. Cette colonne est absente des fichiers locaux.
 - **Divergences :** Décrit une propagation potentielle, et non la vitesse effectivement observée lors d'un incendie ; à distinguer aussi du Fire Weather Index, plus synthétique.
-- **Règle retenue :** Proposition : l'utiliser exclusivement comme indicateur de propagation potentielle. Décision et lien vers le journal à ajouter.
+- **Règle retenue :** Distinguer SC du FWI canadien et de l’indice ISI ; aucune valeur SC ne figure dans les fichiers du projet.
 - **Unité ou granularité :** Sans unité selon la fiche Copernicus ; estimation quotidienne sur une grille géographique.
-- **Exemple :** Aucune valeur réelle inspectée ; à compléter après consultation des observations.
-- **Statut :** à vérifier.
+- **Exemple :** Le code Copernicus de Spread Component est `scnfdr`. Les fichiers locaux contiennent `infsinx` (ISI), un autre indice de propagation.
+- **Statut :** Défini par la documentation Copernicus ; variable absente des fichiers locaux.
 - **Origine de la définition :** Description de Spread component sur la fiche Copernicus CEMS.
 - **Registre :** acronyme ; terme technique (système américain)
-- **Contexte d'usage :** fichiers Copernicus (colonne à confirmer), Q3 (composante du FWI)
+- **Contexte d'usage :** Catalogue Copernicus ; non utilisé par le pipeline.
 - **Synonymes, antonymes, à distinguer :** synonymes : SC, composante de propagation
 - **Ajouté par :** Daryl William Fabo, 2026-11-17.
+
+## Sources documentaires
+
+- [Copernicus CEMS — codes GRIB des indices de danger](https://confluence.ecmwf.int/spaces/CEMS/pages/304223946/Fire+danger+Grib+codes).
+- [Copernicus CEMS — guide des indices historiques de danger](https://confluence.ecmwf.int/spaces/CEMS/pages/340779714/User+Guide+for+Fire+danger+indices+historical+data+from+the+Copernicus+Emergency+Management+Service).
+- [Météo-France — Météo des forêts](https://mobile.meteofrance.com/meteo-des-forets).
+- [Inventaire et provenance des fichiers du projet](../data/bronze/SOURCES.md).
